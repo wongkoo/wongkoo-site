@@ -1,0 +1,96 @@
+{
+  "origin": "https://wongkoo.group",
+  "brandName": "WongKoo",
+  "founder": "ZhenHui Wang",
+  "contactEmail": "petterdays.app@gmail.com",
+  "githubURL": "https://github.com/wongkoo",
+  "icpNumber": "",
+  "updatedDate": "2026-12-19",
+  "homeCampaignToken": "wk_home",
+  "petterDays": {
+    "name": "Petter Days",
+    "siteOrigin": "https://petterdays.app",
+    "appStoreAppleID": "6802897091",
+    "providerToken": "117877977"
+  },
+  "channels": [
+    {
+      "slug": "app",
+      "campaignToken": "wk_app",
+      "labelZh": "通用下载入口",
+      "labelEn": "App Store Download",
+      "noteZh": "如果你在 iPhone 或 iPad 上打开此页面，我们会自动尝试拉起 App Store；若未跳转，请点击下方按钮。",
+      "noteEn": "On iPhone or iPad, this page opens the App Store automatically. If nothing happens, tap the button below."
+    },
+    {
+      "slug": "xhs",
+      "campaignToken": "wk_xhs",
+      "labelZh": "来自小红书",
+      "labelEn": "From Xiaohongshu",
+      "noteZh": "感谢从笔记点进来。小红书内置浏览器可能会拦截商店跳转，请按提示在 Safari 中打开下载。",
+      "noteEn": "Thanks for visiting from Xiaohongshu. In-app browsers may block App Store redirects—open in Safari to continue."
+    },
+    {
+      "slug": "wx",
+      "campaignToken": "wk_wx",
+      "labelZh": "来自微信",
+      "labelEn": "From WeChat",
+      "noteZh": "微信内置浏览器不支持直接跳转 App Store，点击右上角 ⋯ 选择「在默认浏览器中打开」即可。",
+      "noteEn": "WeChat cannot open the App Store directly. Tap the menu in the top-right corner and choose Open in Browser."
+    },
+    {
+      "slug": "bili",
+      "campaignToken": "wk_bili",
+      "labelZh": "来自 B 站",
+      "labelEn": "From Bilibili",
+      "noteZh": "感谢观看视频。点击下方按钮前往 App Store 免费下载 Petter Days，核心记录能力永久免费。",
+      "noteEn": "Thanks for watching. Download Petter Days free from the App Store—core local tracking stays free."
+    },
+    {
+      "slug": "dy",
+      "campaignToken": "wk_dy",
+      "labelZh": "来自抖音",
+      "labelEn": "From Douyin",
+      "noteZh": "抖音内置浏览器可能会阻止直接跳往商店，请按提示在 Safari / 系统浏览器中打开。",
+      "noteEn": "Douyin's in-app browser may block App Store redirects. Open this page in Safari or your system browser."
+    },
+    {
+      "slug": "jike",
+      "campaignToken": "wk_jike",
+      "labelZh": "来自即刻",
+      "labelEn": "From Jike",
+      "noteZh": "感谢来自即刻的朋友。点击下方前往 App Store，或先到官网了解设计细节与开发者故事。",
+      "noteEn": "Thanks for visiting from Jike. Open the App Store below or explore our guides and story first."
+    },
+    {
+      "slug": "x",
+      "campaignToken": "wk_x",
+      "labelZh": "来自 X",
+      "labelEn": "From X",
+      "noteZh": "本地优先、无需账号、零第三方广告与追踪 SDK 的 iOS 宠物健康与照护记录工具。",
+      "noteEn": "Local-first, account-free pet health & daily care tracking for iPhone and iPad, with no ads or tracking SDKs."
+    },
+    {
+      "slug": "nfc",
+      "campaignToken": "wk_nfc",
+      "labelZh": "NFC 贴纸与卡片",
+      "labelEn": "NFC Stickers & Tags",
+      "noteZh": "把 NFC 贴纸贴在猫砂盆、药盒或粮桶旁，iPhone 轻碰一下即可直达对应记录页。",
+      "noteEn": "Place NFC tags near the litter box, med kit, or food bin to launch the exact log sheet with a tap.",
+      "secondaryHref": "https://petterdays.app/guide/nfc/",
+      "secondaryLabelZh": "查看 NFC 使用指南",
+      "secondaryLabelEn": "Read NFC Guide"
+    },
+    {
+      "slug": "srr-app",
+      "campaignToken": "wk_srr",
+      "labelZh": "静息呼吸计时器导流",
+      "labelEn": "From SRR Timer",
+      "noteZh": "在 Petter Days 中按宠物保存每次静息呼吸记录，查看长期趋势，并在就诊前一键整理兽医资料包。",
+      "noteEn": "Save every resting respiratory rate check inside Petter Days, review trends over time, and export a vet summary pack.",
+      "secondaryHref": "https://wongkoo.group/tools/srr/",
+      "secondaryLabelZh": "返回呼吸计时器",
+      "secondaryLabelEn": "Back to SRR Timer"
+    }
+  ]
+}

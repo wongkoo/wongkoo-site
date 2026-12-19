@@ -1,0 +1,208 @@
+import assert from "node:assert/strict";
+import { readdir, readFile, stat } from "node:fs/promises";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { detectInAppBrowser } from "../static/assets/go.js";
+import { calculateBpm, evaluateSrr, formatResultText } from "../static/assets/srr.js";
+
+const root = dirname(dirname(fileURLToPath(import.meta.url)));
+const dist = join(root, "dist");
+const config = JSON.parse(await readFile(join(root, "site.config.json"), "utf8"));
+
+async function exists(path) {
+  try {
+    await stat(path);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+async function listFiles(dir) {
+  const entries = await readdir(dir, { withFileTypes: true });
+  const results = [];
+  for (const entry of entries) {
+    const full = join(dir, entry.name);
+    if (entry.isDirectory()) {
+      results.push(...(await listFiles(full)));
+    } else {
+      results.push(full);
+    }
+  }
+  return results;
+}
+
+// 1. Verify required core files exist
+const requiredFiles = [
+  "index.html",
+  "en/index.html",
+  "tools/srr/index.html",
+  "en/tools/srr/index.html",
+  "404.html",
+  "sitemap.xml",
+  "robots.txt",
+  "llms.txt",
+  "_headers",
+  "_redirects",
+  "assets/styles.css",
+  "assets/go.js",
+  "assets/srr.js",
+  "assets/brand/wongkoo-mark.svg",
+  "assets/brand/petterdays-icon.png",
+  "assets/brand/petterdays-touch-icon.png",
+];
+for (const ch of config.channels) {
+  requiredFiles.push(`${ch.slug}/index.html`);
+}
+for (const rel of requiredFiles) {
+  assert.ok(await exists(join(dist, rel)), `Missing built file: ${rel}`);
+}
+
+// 2. Validate sitemap.xml, robots.txt, llms.txt, _headers, _redirects
+const sitemap = await readFile(join(dist, "sitemap.xml"), "utf8");
+assert.ok(sitemap.includes("<loc>https://wongkoo.group/</loc>"), "sitemap missing root");
+assert.ok(sitemap.includes("<loc>https://wongkoo.group/en/</loc>"), "sitemap missing /en/");
+assert.ok(sitemap.includes("<loc>https://wongkoo.group/tools/srr/</loc>"), "sitemap missing /tools/srr/");
+assert.ok(sitemap.includes("<loc>https://wongkoo.group/en/tools/srr/</loc>"), "sitemap missing /en/tools/srr/");
+for (const ch of config.channels) {
+  assert.ok(!sitemap.includes(`/${ch.slug}/</loc>`), `noindex channel /${ch.slug}/ must not be in sitemap`);
+}
+
+const robots = await readFile(join(dist, "robots.txt"), "utf8");
+assert.ok(robots.includes("Sitemap: https://wongkoo.group/sitemap.xml"), "robots.txt missing sitemap");
+
+const llms = await readFile(join(dist, "llms.txt"), "utf8");
+assert.ok(llms.includes("https://petterdays.app/llms.txt"), "llms.txt missing petterdays.app/llms.txt");
+
+const headers = await readFile(join(dist, "_headers"), "utf8");
+assert.ok(headers.includes("Content-Security-Policy:"), "_headers missing CSP");
+assert.ok(headers.includes("connect-src 'none'"), "_headers CSP must block external connect");
+for (const ch of config.channels) {
+  assert.ok(headers.includes(`/${ch.slug}/*`), `_headers missing rule for /${ch.slug}/*`);
+}
+
+const redirects = await readFile(join(dist, "_redirects"), "utf8");
+assert.ok(redirects.includes("/srr /tools/srr/ 301"), "_redirects missing /srr");
+assert.ok(redirects.includes("/download /app/ 301"), "_redirects missing /download");
+
+// 3. Scan every generated HTML file for CSP hygiene, JSON-LD validity, local links, and campaign URLs
+const allFiles = await listFiles(dist);
+const htmlFiles = allFiles.filter((f) => f.endsWith(".html"));
+assert.ok(htmlFiles.length >= 5 + config.channels.length, "Unexpectedly low HTML page count");
+
+const channelRelSet = new Set(config.channels.map((ch) => `${ch.slug}/index.html`));
+let campaignLinkCount = 0;
+
+for (const file of htmlFiles) {
+  const rel = file.slice(dist.length + 1);
+  const html = await readFile(file, "utf8");
+
+  // No inline event handlers
+  assert.ok(!/\son[a-z]+\s*=/i.test(html), `Inline event handler found in ${rel}`);
+  // No inline style attributes
+  assert.ok(!/\sstyle\s*=/i.test(html), `Inline style attribute found in ${rel}`);
+
+  // Check script tags: only external src or application/ld+json
+  const scriptRe = /<script\b([^>]*)>([\s\S]*?)<\/script>/gi;
+  let match;
+  while ((match = scriptRe.exec(html)) !== null) {
+    const attrs = match[1];
+    const body = match[2].trim();
+    if (/type\s*=\s*["']application\/ld\+json["']/i.test(attrs)) {
+      const parsed = JSON.parse(body);
+      assert.ok(parsed && typeof parsed === "object", `Invalid JSON-LD object in ${rel}`);
+    } else if (/\bsrc\s*=\s*["'][^"']+["']/i.test(attrs)) {
+      assert.equal(body, "", `External script tag must have empty body in ${rel}`);
+    } else {
+      assert.fail(`Forbidden inline script tag in ${rel}`);
+    }
+  }
+
+  // Check local href="/..." and src="/..." resolve in dist
+  const localRefRe = /\b(?:href|src)\s*=\s*["'](\/(?!\/)[^"'#?]*)/gi;
+  while ((match = localRefRe.exec(html)) !== null) {
+    const refPath = match[1];
+    if (refPath === "/") {
+      assert.ok(await exists(join(dist, "index.html")), `Broken root link in ${rel}`);
+      continue;
+    }
+    const clean = refPath.replace(/^\//, "");
+    const foundFile = await exists(join(dist, clean));
+    const foundIndex = await exists(join(dist, clean, "index.html"));
+    assert.ok(foundFile || foundIndex, `Broken local reference "${refPath}" in ${rel}`);
+  }
+
+  // Check App Store campaign links
+  const storeRe = /href\s*=\s*["'](https:\/\/apps\.apple\.com\/[^"']+)["']/gi;
+  while ((match = storeRe.exec(html)) !== null) {
+    const url = match[1].replaceAll("&amp;", "&");
+    assert.ok(url.includes(`id${config.petterDays.appStoreAppleID}`), `Missing App Store ID in ${rel}: ${url}`);
+    assert.ok(url.includes(`pt=${config.petterDays.providerToken}`), `Missing provider token in ${rel}: ${url}`);
+    assert.ok(url.includes("mt=8"), `Missing mt=8 in ${rel}: ${url}`);
+    assert.ok(/[?&]ct=wk_[a-z0-9_]+/.test(url), `Invalid campaign token in ${rel}: ${url}`);
+    campaignLinkCount += 1;
+  }
+
+  // Ensure channel relay pages are noindex
+  if (channelRelSet.has(rel)) {
+    assert.ok(
+      html.includes('<meta name="robots" content="noindex,nofollow">'),
+      `Channel relay page ${rel} missing noindex,nofollow`
+    );
+  }
+}
+
+assert.ok(campaignLinkCount > config.channels.length, "Expected campaign links on home, SRR, and channel pages");
+
+// 4. Unit test detectInAppBrowser (go.js)
+{
+  const wechat = detectInAppBrowser("Mozilla/5.0 (iPhone; CPU iPhone OS 18_2 like Mac OS X) MicroMessenger/8.0.50");
+  assert.equal(wechat.isInApp, true);
+  assert.equal(wechat.appKey, "wechat");
+  assert.equal(wechat.isIOS, true);
+
+  const xhs = detectInAppBrowser("Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) discover/8.42 XiaoHongShu");
+  assert.equal(xhs.isInApp, true);
+  assert.equal(xhs.appKey, "xiaohongshu");
+
+  const douyin = detectInAppBrowser("Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) Aweme_31.0.0 BytedanceWebview");
+  assert.equal(douyin.isInApp, true);
+  assert.equal(douyin.appKey, "douyin");
+
+  const weibo = detectInAppBrowser("Mozilla/5.0 (iPhone; CPU iPhone OS 17_6 like Mac OS X) Weibo (iPhone16,1__weibo__14.8.0)");
+  assert.equal(weibo.isInApp, true);
+  assert.equal(weibo.appKey, "weibo");
+
+  const safari = detectInAppBrowser("Mozilla/5.0 (iPhone; CPU iPhone OS 18_2 like Mac OS X) AppleWebKit/605.1.15 Version/18.2 Mobile/15E148 Safari/604.1");
+  assert.equal(safari.isInApp, false);
+  assert.equal(safari.isIOS, true);
+
+  const macChrome = detectInAppBrowser("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36");
+  assert.equal(macChrome.isInApp, false);
+  assert.equal(macChrome.isIOS, false);
+}
+
+// 5. Unit test calculateBpm, evaluateSrr, formatResultText (srr.js)
+{
+  assert.equal(calculateBpm(0, 30), 0);
+  assert.equal(calculateBpm(10, 30), 20);
+  assert.equal(calculateBpm(15, 30), 30);
+  assert.equal(calculateBpm(16, 30), 32);
+  assert.equal(calculateBpm(20, 30), 40);
+  assert.equal(calculateBpm(7, 15), 28);
+  assert.equal(calculateBpm(24, 60), 24);
+
+  assert.equal(evaluateSrr(0, 0, "cat").band, "incomplete");
+  assert.equal(evaluateSrr(6, 3, "cat").band, "incomplete");
+  assert.equal(evaluateSrr(30, 15, "cat").band, "normal");
+  assert.equal(evaluateSrr(32, 16, "dog").band, "elevated");
+  assert.equal(evaluateSrr(39, 39, "dog").band, "elevated");
+  assert.equal(evaluateSrr(40, 20, "cat").band, "high");
+
+  const zhText = formatResultText({ lang: "zh", species: "cat", bpm: 24, count: 12, durationSec: 30, timestamp: "22:15:00" });
+  assert.ok(zhText.includes("24 次/分") && zhText.includes("猫咪"), "Chinese result formatting failed");
+  const enText = formatResultText({ lang: "en", species: "dog", bpm: 28, count: 14, durationSec: 30, timestamp: "22:15:00" });
+  assert.ok(enText.includes("28 breaths/min") && enText.includes("Dog"), "English result formatting failed");
+}
+
+console.log(`Checks passed: ${htmlFiles.length} HTML files, ${campaignLinkCount} campaign links, CSP/JSON-LD/links clean, JS unit tests green.`);
