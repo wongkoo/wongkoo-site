@@ -3,17 +3,17 @@
   const $ = id => document.getElementById(id);
   const cases = [
     ['零食失踪案','柜子里少了三包，嘴上还有渣。','我赶到的时候，袋子已经空了！',
-      ['无罪，渣是证物','罚它当场卖萌','人类没藏好，负全责'],'/town/assets/story-snack-mystery.webp'],
+      ['无罪，渣是证物','罚它当场卖萌','人类没藏好，负全责'],'/town/assets/editorial/court.webp','乔治举起法槌，饼干嘴边还沾着碎屑'],
     ['半夜跑酷案','凌晨三点，楼上楼下都醒了。','白天场地被人类占用了。',
-      ['准许夜间训练','罚它白天陪跑','判拖鞋做消音垫'],'tuxedo'],
+      ['准许夜间训练','罚它白天陪跑','判拖鞋做消音垫'],'/town/assets/editorial/parkour.webp','乔治半夜在家跑酷'],
     ['枕头侵占案','双人床，我只分到一个床角。','我还给你留了个角呢。',
-      ['床归先睡的','退还半个枕头','人类搬去睡猫窝'],'ginger'],
+      ['床归先睡的','退还半个枕头','人类搬去睡猫窝'],'/town/assets/editorial/pillow.webp','乔治摊在枕头上'],
     ['拖鞋绑架案','左脚拖鞋又失踪，只剩一只。','扣下一只，你就不用去上班了。',
-      ['动机感人，无罪','罚它叼回原配','判人类今天休假'],'/town/assets/dog-sitting.svg'],
+      ['动机感人，无罪','罚它叼回原配','判人类今天休假'],'/town/assets/editorial/slipper.webp','饼干叼走了一只拖鞋'],
     ['键盘乱码案','它给老板发了八十个句号。','你说不想聊了，我在帮你收尾。',
-      ['无罪，标点规范','罚它代写周报','升任发言人'],'/town/assets/story-midnight-build.webp'],
+      ['无罪，标点规范','罚它代写周报','升任发言人'],'/town/assets/editorial/night.webp','乔治还在写代码，饼干枕着键盘睡着了'],
     ['纸箱拆迁案','一千块的窝不睡，撕了五个箱子。','新房要通风，我多开几扇窗。',
-      ['无罪，采光很好','罚它打包碎纸','封为首席设计师'],'calico']
+      ['无罪，采光很好','罚它打包碎纸','封为首席设计师'],'/town/assets/editorial/box.webp','乔治给纸箱开了窗']
   ];
   let story = 0, docket, busy=false, epoch=0;
   const valid = /^[0-9a-f]{16}$/;
@@ -36,20 +36,13 @@
   }
   function scene(n) {
     story=n;
-    const [title,charge,defense,,art]=cases[n];
+    const [title,charge,defense,,art,alt]=cases[n];
     $('title').textContent=title;
     $('charge').textContent=charge;
     $('defense').textContent=defense;
     document.title=title+' · 宠物法庭 · Petter Days';
-    const cover=art.endsWith('.webp');
-    $('portrait').hidden=cover;
-    $('photo').hidden=!cover;
-    if(cover) $('photo').src=art;
-    else if(art.startsWith('/')) {
-      const img=new Image();
-      img.src=art;img.alt='';
-      $('portrait').replaceChildren(img);
-    } else $('portrait').innerHTML=window.coatCat(art);
+    $('photo').src=art;
+    $('photo').alt=alt;
     Array.from($('cases').children).forEach((el,i)=>el.setAttribute('aria-pressed',i===n?'true':'false'));
   }
   cases.forEach(([title],n)=>{
@@ -174,7 +167,7 @@
     const decision=leader===-1?'平票通知书':'判决书';
     const info={
       label:'宠物法庭'+(isVerdict?decision:'传票'),
-      art:art.startsWith('/')?art:window.coatCat(art),cover:art.endsWith('.webp'),
+      art,cover:true,
       tag:'第 '+docket.key.slice(-4).toUpperCase()+' 号 · '+(isVerdict?total+' 票，暂判如下':'传唤你担任陪审员'),
       title,
       lines:isVerdict?[verdict,leader===-1?'再来一票，打破僵局！':'已有 '+docket.votes[leader]+' 票支持，陪审席仍开放。']:['诉 · '+charge,'辩 · '+defense],

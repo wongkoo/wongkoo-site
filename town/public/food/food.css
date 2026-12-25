@@ -14,11 +14,10 @@
 }
 .food :where(h1,h2,p) { margin:0 }
 .food h1,.food h2,.food-grid b { font-family: var(--rounded); font-weight: 800; line-height: 1.25 }
-.food-intro,.food-tools,.food-ration,.food-input { display:flex; align-items:center }
-.food-intro { justify-content:space-between; margin-bottom: 24px }
+.food-tools,.food-ration,.food-input { display:flex; align-items:center }
+.food-intro { margin-bottom: 24px }
 .food-intro h1 { font-size: clamp(36px, 5vw, 56px); letter-spacing:-.03em }
 .food-intro p { color:var(--muted); margin-top:8px; font-size:clamp(15px, 2vw, 18px); line-height:1.55 }
-.food-intro img { width:clamp(92px, 21vw, 170px); height:auto; flex:none; margin-right:2% }
 .food-layout { display:grid; grid-template-columns:minmax(0, 1.17fr) minmax(0, 1fr); gap:24px; align-items:start }
 .food-entry,.food-ticket { border:1px solid #e0e4dc; border-radius:26px; background:var(--paper); box-shadow:0 5px 0 #e8e9df; padding:28px; min-width:0 }
 .food-tools { gap:14px; margin-bottom:14px }
@@ -72,7 +71,6 @@
 @media(max-width:790px) {
   .food.wrap { max-width:550px }
   .food-intro { margin-bottom:16px }
-  .food-intro img { margin-right:0 }
   .food-intro p { font-size:14px; margin-top:5px }
   .food-layout { grid-template-columns:minmax(0,1fr); gap:20px }
   .food-tools { margin-bottom:6px }
@@ -90,7 +88,6 @@
   .food.wrap { --label:3.9rem; --gap:8px }
   .food-input { padding:0 7px; gap:1px }
   .food-intro h1 { font-size:32px }
-  .food-intro img { width:85px }
   .food-input select { font-size:14px }
   .food-ration label span { font-size:12px }
   .food-summary .food-grid { --label:4rem }
@@ -98,7 +95,6 @@
 @media(max-width:355px) {
   .food.wrap { --label:3.45rem; --gap:6px }
   .food-entry,.food-summary { padding-left:10px; padding-right:10px }
-  .food-intro img { width:72px }
   .food-tools { gap:10px }
   .food-tools h2 { font-size:17px }
   .food-input { padding:0 5px }

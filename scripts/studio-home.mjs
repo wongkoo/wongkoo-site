@@ -42,7 +42,7 @@ export function studioHome({lang, name, github, store, product, email, icp}) {
           </div>
         </div>
         <a class="cover illustration" href="${product}/" tabindex="-1" aria-label="Petter Days">
-          <img src="/assets/brand/story-off-duty.webp" data-asset-id="story-off-duty" width="1536" height="1024" fetchpriority="high" alt="${t('乔治和饼干在沙发上陪着主人','George and Biscuit on the sofa')}">
+          <img src="/assets/editorial/meal.webp" data-asset-id="editorial-meal" width="1536" height="1024" fetchpriority="high" alt="${t('饼干叼来空碗，乔治指着日记里打过勾的喂食记录','Biscuit brings an empty bowl. George points to the meal already checked off in the diary.')}">
         </a>
       </section>
       <section class="wrap directory" id="lab" aria-labelledby="tools-title">
@@ -52,29 +52,22 @@ export function studioHome({lang, name, github, store, product, email, icp}) {
         </div>
         <div class="projects">
           <a href="/town/join/">
-            <div class="cover pass" aria-hidden="true">
-              <div class="badge">
-                <div class="clasp"></div>
-                <div class="portrait"><img src="/town/assets/cat-sitting-v3.svg" data-asset-id="cat-sitting-v3" width="1254" height="1254" alt=""></div>
-                <strong>George</strong><span>Petter Days</span>
-                <i></i>
-              </div>
+            <div class="cover illustration">
+              <img src="/town/assets/editorial/night.webp" data-asset-id="editorial-night" width="1536" height="1024" loading="lazy" alt="">
             </div>
             <div><h3>${t('深夜开发部','The night shift')}</h3>
             <p>${t('给它找份工作，领张工牌。','Find a job for your pet and make an ID badge.')}</p></div>
           </a>
           <a href="${root}tools/srr/" class="timer">
-            <div class="cover breath" aria-hidden="true">
-              <svg viewBox="0 0 360 360" fill="none" stroke="#fff" stroke-width="1.3">
-                ${Array.from({length:64},(_,i)=>`<ellipse cx="180" cy="146" rx="79" ry="98" transform="rotate(${i*360/64} 180 180)"/>`).join('')}
-              </svg>
+            <div class="cover illustration">
+              <img src="/assets/editorial/breath.webp" data-asset-id="editorial-breath" width="1536" height="1024" loading="lazy" alt="">
             </div>
             <div><h3>${t('呼吸计时器','Breathing timer')}</h3>
             <p>${t('数一数它熟睡时的呼吸。','Count breaths while your pet sleeps.')}</p></div>
           </a>
           <a href="/town/court/">
             <div class="cover illustration">
-              <img src="/town/assets/story-snack-mystery.webp" data-asset-id="story-snack-mystery" width="1536" height="1024" loading="lazy" alt="">
+              <img src="/town/assets/editorial/court.webp" data-asset-id="editorial-court" width="1536" height="1024" loading="lazy" alt="">
             </div>
             <div><h3>${t('宠物法庭','Pet court')}</h3>
             <p>${t('谁偷吃了零食？请朋友评理。','The treats are missing. Invite friends to join the jury.')}</p></div>

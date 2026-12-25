@@ -49,7 +49,10 @@ const requiredFiles = [
   "assets/go.js",
   "assets/srr.js",
   "assets/brand/initials-180.png", "assets/brand/initials-32.png",
-  "assets/brand/studio-cover.jpg", "assets/brand/story-off-duty.webp",
+  "assets/editorial/studio-cover.jpg",
+  "assets/editorial/breath-cover-zh.jpg", "assets/editorial/breath-cover-en.jpg",
+  "assets/editorial/meal.webp", "assets/editorial/breath.webp",
+  "town/assets/editorial/night.webp", "town/assets/editorial/court.webp",
   "assets/studio.css", "assets/studio.js",
   "assets/brand/petterdays-icon.png",
   "assets/brand/petterdays-touch-icon.png",
@@ -112,9 +115,21 @@ for (const file of htmlFiles) {
   const content = html.replace(/https?:\/\/[^"<>\s]+/g, "");
   assert.doesNotMatch(content, /WongKoo/i, "Unexpected old brand on "+rel);
   assert.ok(html.includes('property="og:site_name" content="ZhenHui Wang"'));
-  if (rel === "index.html" || rel === "en/index.html") {
-    assert.ok(html.includes(`property="og:image" content="${config.origin}/assets/brand/studio-cover.jpg"`));
+  const home = rel === "index.html" || rel === "en/index.html";
+  const srr = rel === "tools/srr/index.html" || rel === "en/tools/srr/index.html";
+  if (home || srr) {
+    const cover = home ? "studio-cover" : rel.startsWith("en/") ? "breath-cover-en" : "breath-cover-zh";
+    const url = `${config.origin}/assets/editorial/${cover}.jpg`;
+    assert.ok(html.includes(`property="og:image" content="${url}"`), `Unexpected share image on ${rel}`);
+    assert.ok(html.includes(`name="twitter:image" content="${url}"`));
     assert.ok(html.includes('name="twitter:card" content="summary_large_image"'));
+    assert.ok(html.includes('src="/assets/editorial/breath.webp"'));
+  }
+  if (home) {
+    for (const art of ["/assets/editorial/meal.webp", "/town/assets/editorial/night.webp", "/town/assets/editorial/court.webp"]) {
+      assert.ok(html.includes(`src="${art}"`), `Missing ${art} on ${rel}`);
+    }
+    assert.doesNotMatch(html, /story-off-duty|story-snack-mystery|class="cover (?:pass|breath)"/);
     assert.ok(html.includes('src="/assets/studio.js"'));
     assert.ok(html.includes('class="signature"'));
     assert.doesNotMatch(html, /<canvas|sculpture|Zhenhui wang/);

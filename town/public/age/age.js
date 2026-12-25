@@ -111,7 +111,7 @@
     byId('pet-age').hidden = birthMode
     byId('pet-label').textContent = birthMode ? '它的生日' : '它的年龄'
     byId('mode').textContent = birthMode ? '改填年龄' : '改填生日'
-    byId('mascot').src = byId('waiting').querySelector('img').src = art[animal].src
+    byId('waiting').querySelector('img').src = art[animal].src
     form.querySelectorAll('[data-animal]').forEach(b => b.setAttribute('aria-pressed', b.dataset.animal === animal))
     form.querySelectorAll('[data-size]').forEach(b => b.setAttribute('aria-pressed', b.dataset.size === size))
   }

@@ -126,7 +126,7 @@
     openLink()
   }
   el('print-price').onclick = () => window.pdPrint(el('print-price'),{
-    label:'宠粮比价小票',art:'/town/food/bags.svg',tag:el('gap').textContent,title:el('verdict').textContent,
+    label:'宠粮比价小票',art:'/town/assets/editorial/food.webp',cover:true,tag:el('gap').textContent,title:el('verdict').textContent,
     lines:shops.map(s=>s+' 款    '+el('total'+s).textContent+'    '+el('kg'+s).textContent+' / kg'),
     tint:'#dceddb',action:'扫码看明细，接着比',url:shareUrl
   });

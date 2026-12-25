@@ -13,7 +13,6 @@
   ];
   const grid = $('grid');
   let seed, opponent, level, misses, score, lastCat, layout, elapsed, since, interval, next, locked;
-  document.querySelector('.lineup').innerHTML = ['ginger','point','ginger'].map(id => '<span>'+cat(id)+'</span>').join('');
   function show(id) {
     for (const stage of ['splash','play','finish']) $(stage).hidden = stage!==id;
     if ($(id).getBoundingClientRect().top<0 || $(id).getBoundingClientRect().bottom>innerHeight) {

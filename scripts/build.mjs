@@ -44,11 +44,14 @@ function headHtml({
   alternates = [],
   robots = "",
   smartBannerArg = "",
-  ogImage = `${origin}/assets/brand/petterdays-icon.png`,
+  socialCover = "",
   jsonLd = null,
   moduleScript = "",
   studio = false,
 }) {
+  const ogImage = socialCover
+    ? `${origin}/assets/editorial/${socialCover}.jpg`
+    : `${origin}/assets/brand/petterdays-icon.png`;
   const altLinks = alternates
     .map((item) => `<link rel="alternate" hreflang="${esc(item.hreflang)}" href="${esc(item.href)}">`)
     .join("");
@@ -77,10 +80,10 @@ function headHtml({
   <meta property="og:description" content="${esc(description)}">
   <meta property="og:url" content="${esc(canonical)}">
   <meta property="og:image" content="${esc(ogImage)}">
-  ${studio ? `<meta property="og:image:width" content="1200">
+  ${socialCover ? `<meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="${esc(title)}">` : ""}
-  <meta name="twitter:card" content="${studio ? 'summary_large_image' : 'summary'}">
+  <meta name="twitter:card" content="${socialCover ? 'summary_large_image' : 'summary'}">
   <meta name="twitter:title" content="${esc(title)}">
   <meta name="twitter:description" content="${esc(description)}">
   <meta name="twitter:image" content="${esc(ogImage)}">
@@ -195,7 +198,7 @@ function renderHome(lang) {
   const storeHref = campaignURL(homeCampaignToken);
   return headHtml({
     lang: isEn ? "en" : "zh-Hans", title, description, canonical, alternates,
-    jsonLd, studio: true, moduleScript: "/assets/studio.js", ogImage: `${origin}/assets/brand/studio-cover.jpg`
+    jsonLd, studio: true, moduleScript: "/assets/studio.js", socialCover: "studio-cover"
   }) + studioHome({
     lang, name:esc(brandName), github:esc(githubURL), store:esc(storeHref),
     product:esc(petterDays.siteOrigin) + (isEn ? "/en" : ""),
@@ -250,13 +253,15 @@ function renderSrr(lang) {
     smartBannerArg: canonical,
     jsonLd,
     moduleScript: "/assets/srr.js",
+    socialCover: isEn ? "breath-cover-en" : "breath-cover-zh",
   })}
 <body>
   ${headerHtml({ lang, current: "srr" })}
   <main id="main" class="container">
     <section class="hero-narrow">
+      <img class="srr-art" src="/assets/editorial/breath.webp" data-asset-id="editorial-breath" width="1536" height="1024" alt="">
       <p class="eyebrow">${isEn ? "Free Pet Utility · Runs Locally" : "免费小工具 · 纯本地计算"}</p>
-      <h1>${isEn ? "Resting Respiratory Rate Timer" : "宠物静息呼吸频率（SRR）计时器"}</h1>
+      <h1>${isEn ? "Resting Respiratory Rate Timer" : "<span>宠物静息呼吸频率</span><span>（SRR）计时器</span>"}</h1>
       <p class="lead">${isEn
         ? "Measure your sleeping cat or dog's breathing rate quietly with one hand. Nothing is uploaded, stored on a server, or tracked."
         : "在宠物熟睡时单手轻点记录呼吸起伏，自动换算每分钟呼吸次数。无需登录，不上传任何数据。"}</p>

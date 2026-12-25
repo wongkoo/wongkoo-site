@@ -53,36 +53,13 @@ h1 { font-size:clamp(46px,5.25vw,78px);letter-spacing:-.063em;line-height:1.08 }
 .actions { gap:28px;font-size:16px;font-weight:500;flex-wrap:wrap }
 .actions a { gap:7px;min-height:46px }
 .download { background:#111;color:white;padding:0 20px 0 22px;border-radius:32px }
-.cover { display:grid;place-items:center;position:relative;overflow:hidden;width:100%;aspect-ratio:1.55;background:#f5f5f5;border-radius:14px }
-.featured .cover { aspect-ratio:1.68 }
-.illustration img { width:100%;height:100%;position:absolute;object-fit:cover;object-position:50% 52%;transition:transform .65s cubic-bezier(.22,.61,.36,1) }
+.cover { display:block;width:100%;aspect-ratio:3/2;overflow:hidden;background:#f5f5f5;border-radius:14px }
+.illustration img { width:100%;height:100%;object-fit:contain }
 
 /* Tools and games */
 .projects { display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gutter);margin-bottom:50px }
 .projects h3 { font-size:21px;letter-spacing:-.025em;margin:17px 0 6px }
 .projects p { font-size:15px;color:var(--muted);text-wrap:pretty }
-.breath { background:radial-gradient(ellipse at 55% 120%,#c4e8ff 7%,transparent 62%),linear-gradient(160deg,#3982ed,#74baff 65%,#bddcf5) }
-.breath svg { position:absolute;height:90%;width:auto;transition:transform .9s cubic-bezier(.16,.8,.45,1) }
-.pass { background:linear-gradient(130deg,#f2e0ce,#f5d3bf 80%);container-type:inline-size }
-.badge {
-  width:29.5%;aspect-ratio:.736;position:absolute;
-  top:20%;background:#fffef9;
-  display:flex;align-items:center;flex-direction:column;
-  transform:rotate(10deg);
-  transform-origin:50% 4%;
-  box-shadow:0 1px 2px #74432a29,1px 3px 0 #f1eae4,5px 12px 18px #81451c24;
-  border-radius:2.09cqw;
-  transition:transform .55s cubic-bezier(.22,.61,.36,1);
-}
-.portrait { width:65%;margin-top:21%;aspect-ratio:1;position:relative;overflow:hidden;background:#f5eadd;border-radius:50% }
-.portrait img { position:absolute;width:185%;height:auto;left:-47%;top:-15% }
-.badge strong { font-size:3.69cqw;letter-spacing:-.055em;line-height:1.12;margin-top:1.11cqw }
-.badge span { font-size:1.97cqw;color:#606060;letter-spacing:-.02em }
-.badge i { width:60%;height:1.97cqw;margin-top:1.66cqw;background:repeating-linear-gradient(90deg,#242424 0 .7%,transparent .7% 2.7%,#242424 2.7% 5%,transparent 5% 6%,#242424 6% 7%,transparent 7% 9%) }
-.clasp { position:absolute;top:7%;background:#3e3431;width:27%;height:3.5%;border-radius:10px }
-.clasp:before,.clasp:after { content:"";position:absolute }
-.clasp:before { height:28.29cqw;width:69%;bottom:40%;left:15%;background:repeating-linear-gradient(0deg,#9b301326 0 1px,transparent 1px 2px),linear-gradient(90deg,#bb361e,#f85132 12%,#ee3c1b 85%,#c73216);box-shadow:2px 4px 6px #8c361b26 }
-.clasp:after { width:70%;height:5.54cqw;bottom:20%;left:15%;background:linear-gradient(100deg,#72665e,#e7e3df 17%,#a69e96 36%,#edeae6 63%,#b3aba3);border-radius:0.46cqw }
 
 /* Index, biography and footer */
 .directory,.about { margin-top:clamp(76px,7.25vw,112px) }
@@ -108,16 +85,13 @@ h2 { font-size:clamp(26px,2.4vw,36px) }
   #primary a:hover,.lang:hover,.details:hover,.section-top a:hover,.tools a:hover,.email a:hover { color:var(--muted) }
   .download:hover { background:#393939 }
   .contact:hover,#copy:hover { background:#eaeaea }
-  a:hover .illustration img,.featured .illustration:hover img { transform:scale(1.027) }
-  .timer:hover svg { transform:scale(1.08) }
-  a:hover .badge { transform:rotate(-4deg) }
+  .projects a:hover h3 { color:var(--muted) }
   .tools a:hover svg { transform:translateX(4px) }
   .foot a:hover { color:var(--ink) }
 }
 @media(max-width:1000px) {
   .mast,#primary { gap:20px }
   .featured { gap:30px;grid-template-columns:43fr 57fr }
-  .featured .cover { aspect-ratio:1.42 }
   .intro p { margin:16px 0 23px;font-size:16px }
   .actions { gap:18px;font-size:14px }
   .download { padding-inline:16px }
@@ -137,7 +111,6 @@ h2 { font-size:clamp(26px,2.4vw,36px) }
   #primary.open { display:grid }
   #primary a { padding-block:13px;font-size:17px }
   .featured { display:flex;flex-direction:column-reverse;gap:25px;align-items:stretch;margin-top:23px }
-  .featured .cover { aspect-ratio:1.65 }
   .cover { border-radius:11px }
   h1 { font-size:clamp(38px,10vw,48px) }
   .intro p { margin:13px 0 19px;max-width:28em }
@@ -147,12 +120,9 @@ h2 { font-size:clamp(26px,2.4vw,36px) }
   .directory,.about,.foot { margin-top:64px }
   .projects { display:flex;flex-direction:column;gap:21px;margin-bottom:34px }
   .projects>a { display:grid;grid-template-columns:clamp(104px,32vw,186px) 1fr;align-items:center;gap:clamp(15px,4.5vw,26px) }
-  .projects .cover { aspect-ratio:1.3;border-radius:9px }
+  .projects .cover { border-radius:9px }
   .projects h3 { font-size:18px;margin:0 0 6px }
   .projects p { font-size:14px }
-  .badge { width:36% }
-  .badge strong { font-size:4.4cqw }
-  .badge span { font-size:2.6cqw }
   .section-top { margin-bottom:18px }
   .section-top a { font-size:14px }
   .tools a { grid-template-columns:1fr 20px;gap:4px;padding-block:17px;font-size:17px }

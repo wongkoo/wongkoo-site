@@ -2,12 +2,9 @@
 .match{width:min(100%,680px);border-radius:34px;background:#eae6fa;padding:46px 24px;box-shadow:0 7px 0 #ddd6f1}
 .match h1,.match h2{font-size:clamp(28px,5vw,40px);letter-spacing:-.025em}
 .match p{margin:16px 0 26px;color:#494e54;line-height:1.8;font-size:17px}
-.lineup{position:relative;display:flex;justify-content:center;align-items:end;max-width:380px;margin:0 auto 16px}
-.lineup>span{width:35%;position:relative}
-.lineup>span:first-child{transform:rotate(-14deg)}
-.lineup>span:last-child{transform:rotate(12deg)}
-.lineup>span:nth-child(2){width:44%;margin:0 -7%;z-index:1}
-.lineup::after,.winner::before,.winner::after{content:'';position:absolute;background:#ef9053;clip-path:polygon(50% 0,65% 38%,100% 50%,65% 62%,50% 100%,35% 62%,0 50%,35% 38%);width:23px;height:34px;top:0;right:21%}
+.lineup{width:min(100%,375px);height:auto;border-radius:20px;margin:0 auto 24px}
+#splash{padding-top:24px}
+.winner::before,.winner::after{content:'';position:absolute;background:#ef9053;clip-path:polygon(50% 0,65% 38%,100% 50%,65% 62%,50% 100%,35% 62%,0 50%,35% 38%);width:23px;height:34px;top:0;right:21%}
 #rival{width:fit-content;margin:-8px auto 22px;font:700 17px/1.4 var(--rounded);color:#624796}
 #begin{gap:22px;font-size:18px;min-height:54px;padding-inline:34px}
 #play{width:min(100%,492px,calc(100svh - 198px));min-width:min(100%,288px);scroll-margin-top:22px}
@@ -40,7 +37,8 @@
   .game{margin:20px auto 32px;flex:0 0 auto}
   .match{padding:45px 18px;border-radius:28px}
   .match p{font-size:15px}
-  .lineup{margin-bottom:12px}
+  #splash{padding:14px 14px 30px}
+  .lineup{margin-bottom:19px}
   #finish{padding:28px 14px}
   .repeat .btn{padding:12px 19px}
   #found{font-size:15px}

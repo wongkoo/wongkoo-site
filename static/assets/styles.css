@@ -95,7 +95,21 @@ a.skip-link:focus { left: 12px; color: #fff; background: var(--ink); padding: 10
 .lead { max-width: 660px; color: var(--secondary); line-height: 1.75; text-wrap: pretty; }
 
 /* Respiratory counter */
-.hero-narrow { padding: clamp(36px, 5vw, 68px) 0 clamp(24px, 3vw, 38px); }
+.hero-narrow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 24%;
+  column-gap: 4%;
+  align-content: center;
+  padding: clamp(36px, 5vw, 68px) 0 clamp(24px, 3vw, 38px);
+}
+.srr-art {
+  grid-area: 1 / 2 / 4;
+  align-self: center;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+}
+.hero-narrow h1 span { display: inline-block; }
 .hero-narrow .eyebrow { margin-bottom: 14px; color: var(--muted); font-size: 14px; }
 .hero-narrow .lead { margin-top: 14px; max-width: 710px; }
 .srr-panel:first-child {
@@ -307,7 +321,8 @@ a.skip-link:focus { left: 12px; color: #fff; background: var(--ink); padding: 10
   .hero-narrow { padding-block: 26px 24px; }
   .hero-narrow .eyebrow { margin-bottom: 9px; font-size: 12px; }
   .hero-narrow h1 { font-size: clamp(19px, 6vw, 32px); }
-  .hero-narrow .lead { font-size: 15px; margin-top: 9px; text-wrap: balance; }
+  .srr-art { grid-row-end: 3; border-radius: 9px; }
+  .hero-narrow .lead { grid-column: 1 / -1; font-size: 15px; margin-top: 9px; text-wrap: balance; }
   .srr-panel:first-child { display: block; padding-block: 20px; }
   .srr-controls { gap: 8px; }
   .control-label { margin-bottom: 5px; font-size: 13px; }

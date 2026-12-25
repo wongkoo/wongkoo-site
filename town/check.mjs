@@ -34,6 +34,13 @@ export async function checkTown(dist, host) {
       assert.ok(files.includes(file), path+' missing '+file);
     }
   }
+  // These illustrations load from JavaScript when a case or receipt opens.
+  const cases = [...(await get('court/court.js')).matchAll(/['"]\/town\/assets\/editorial\/([\w-]+)\.webp['"]/g)].map(m=>m[1]);
+  assert.deepEqual(cases,['court','parkour','pillow','slipper','night','box']);
+  assert.ok((await get('food/food.js')).includes('/town/assets/editorial/food.webp'));
+  for (const name of cases) {
+    assert.ok(files.includes('assets/editorial/'+name+'.webp'), 'Missing court illustration '+name);
+  }
   function load(origin, lang='zh-CN', userAgent='', via='join') {
     const context = {window:{}, URL, location:new URL(origin+'/town/?via='+via), document:{documentElement:{lang}},navigator:{userAgent}};
     runInNewContext(code, context);

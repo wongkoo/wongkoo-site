@@ -1,6 +1,3 @@
-for (const face of document.querySelectorAll('[data-cat]')) {
-  face.innerHTML = window.coatCat(face.dataset.cat);
-}
 const examples = {
   today:['01-today','日常记录','按宠物分开记下吃喝、体重和护理，今天做过什么一眼就能看清。'],
   custom:['03-custom-record','自定义记录','量了颈围、胸围和背长？把这三个项目设成自己常用的记录。'],

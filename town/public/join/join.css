@@ -18,7 +18,7 @@
 #join h1 {font-size:clamp(32px,3.5vw,46px);letter-spacing:-.02em;line-height:1.25}
 #join h2 {font-size:clamp(21px,2vw,28px);line-height:1.47; outline:none}
 .scene {position:relative}
-.scene img {display:block;width:100%;aspect-ratio:1.52;object-fit:cover;border-radius:30px}
+.scene img {display:block;width:100%;height:auto;border-radius:30px}
 .scene span {position:absolute; bottom:18px;left:18px;border-radius:24px;color:#fff8df; background:#194836;padding:7px 14px;display:flex;align-items:center;gap:8px;font-size:14px;transform:rotate(-4deg)}
 .scene i {width:8px;height:8px;background:#ffc65d;border-radius:50%}
 .intro {padding:26px 4px 0}
@@ -81,7 +81,7 @@
 }
 @media(max-width:760px) {
   #join {display:block;max-width:490px;margin-top:18px}
-  .scene img {border-radius:20px;aspect-ratio:2.27;object-position:50% 38%}
+  .scene img {border-radius:20px}
   .scene span {font-size:12px;bottom:10px;left:10px;padding:5px 10px}
   .intro {padding:18px 3px}
   #join h1 {font-size:clamp(26px,7.6vw,34px)}
@@ -95,7 +95,6 @@
   #join .portraits button {font-size:14px}
   #join.playing .intro {display:none}
   #join.playing .scene, #join.on-duty .scene {margin-bottom:16px}
-  #join.playing .scene img, #join.on-duty .scene img {aspect-ratio:2.55}
   #join.done {margin-top:14px}
   #join #brief {font-size:15px}
   #join .shift-info {margin-bottom:12px}

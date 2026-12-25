@@ -106,8 +106,10 @@ window.pdIllustrated = async ({label,art,cover=false,tag,title,lines,action,url,
   c.save();rect(94,86,76,76,19,'#ffce74');c.clip();c.drawImage(logo,94,86,76,76);c.restore();
   text('Petter Days',190,124,43,385,'left');
   text(label,981,124,39,380,'right');
-  c.save();rect(92,201,896,480,36,tint);c.clip();
-  const scale=(cover?Math.max(896/picture.width,480/picture.height):Math.min(682/picture.width,402/picture.height));
+  // Keep the 3:2 artwork intact on both court papers and food receipts.
+  const [w,h]=cover?[768,512]:[896,480];
+  c.save();rect(540-w/2,441-h/2,w,h,36,tint);c.clip();
+  const scale=cover?Math.min(w/picture.width,h/picture.height):Math.min(682/picture.width,402/picture.height);
   c.drawImage(picture,540-picture.width*scale/2,441-picture.height*scale/2,picture.width*scale,picture.height*scale);
   if(!cover){
     for(const [x,y,w] of [[211,344,35],[850,479,29],[801,314,14],[264,530,18]]) {
