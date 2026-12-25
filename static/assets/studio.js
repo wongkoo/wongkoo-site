@@ -1,4 +1,4 @@
-import {createSculpture} from './sculpture.js';
+import {normalize, rank} from './search.js';
 const $=id=>document.getElementById(id);
 const en=document.documentElement.lang==='en';
 function menu(open){
@@ -18,9 +18,10 @@ document.addEventListener('keydown',ev=>{
     $('menu').focus();
   }
 });
+$('copy').hidden=false;
 let timeout;
 $('copy').onclick=async()=>{
-  const email=$('copy').dataset.email;
+  const email=document.querySelector('.email a').textContent;
   let copied=false;
   try{await navigator.clipboard.writeText(email); copied=true}
   catch{
@@ -37,100 +38,81 @@ $('copy').onclick=async()=>{
   timeout=setTimeout(()=>{$('copied').textContent=''},2200);
 };
 
-const stars=document.querySelector('.field');
-let seed=24713;
-function random(){
-  seed=seed*16807%2147483647;
-  return seed/2147483647;
+// Index only the links in the template. A query never becomes part of a URL.
+const input = $('q');
+const form = $('search');
+const list = $('results');
+const popup = list.parentElement;
+const directory = Array.from($('directory').content.children, (option,index) => {
+  option.id = 'option-'+index;
+  const title = normalize(option.querySelector('span').textContent);
+  const note = normalize(option.querySelector('small').textContent);
+  return {option, title, note, tags:option.dataset.search.split(' ').map(normalize)};
+});
+let cursor = -1;
+function hide(){
+  popup.hidden = true;
+  input.setAttribute('aria-expanded','false');
+  input.removeAttribute('aria-activedescendant');
+  cursor=-1;
 }
-for(let i=0;i<165;i++){
-  const star=document.createElement('i');
-  star.style.left=random()*100+'%';
-  star.style.top=random()*100+'%';
-  star.style.opacity=.24+.73*random();
-  star.style.transform='scale('+(random()*.93+.2)+')';
-  if(i%7===0)star.style.boxShadow='0 0 8px 1px currentColor';
-  stars.appendChild(star);
+function highlight(index){
+  if(list.children[cursor]) list.children[cursor].setAttribute('aria-selected','false');
+  cursor=index;
+  const option = list.children[cursor];
+  if(!option) return input.removeAttribute('aria-activedescendant');
+  option.setAttribute('aria-selected','true');
+  input.setAttribute('aria-activedescendant',option.id);
+  if(option.offsetTop < list.scrollTop)list.scrollTop=option.offsetTop;
+  else if(option.offsetTop+option.offsetHeight > list.scrollTop+list.clientHeight) list.scrollTop=option.offsetTop+option.offsetHeight-list.clientHeight;
 }
-
-const labels=['Flux Knot','Rose Loop','Infinity'];
-const alts=['蓝紫色光丝绕成的三叶结','红色的扭转环带','绿色的无穷曲线'];
-const canvas=$('mesh'), panel=canvas.parentElement;
-const motion=$('motion'), reduce=matchMedia('(prefers-reduced-motion:reduce)');
-let shape=0,draw,paused=reduce.matches,visible=true,started=0,raf=0,t=0,x=0,y=0;
-function render(now){
-  raf=0;
-  if(!visible||document.hidden||!draw)return;
-  if(!paused){
-    if(started&&now-started<32){raf=requestAnimationFrame(render);return}
-    if(started)t+=Math.min(.08,(now-started)/1000);
-    started=now;
+function suggest(){
+  const term = normalize(input.value);
+  const matches = directory.map(entry=>({entry,score:rank(entry,term)}))
+    .filter(item=>item.score).sort((a,b)=>b.score-a.score);
+  $('clear').hidden = !input.value;
+  list.replaceChildren(...matches.map(({entry})=>{
+    entry.option.setAttribute('aria-selected','false');
+    return entry.option;
+  }));
+  $('empty').hidden = matches.length>0;
+  $('matches').textContent = en ? matches.length+' results' : '找到 '+matches.length+' 项';
+  popup.hidden = false;
+  input.setAttribute('aria-expanded','true');
+  list.scrollTop=0;
+  highlight(term && matches.length ? 0 : -1);
+}
+input.addEventListener('input',()=>input.value.trim()?suggest():clearQuery());
+input.addEventListener('click',()=>{if(input.value.trim() && popup.hidden)suggest()});
+input.addEventListener('keydown',e=>{
+  if(e.isComposing)return;
+  if(e.key==='Escape'){hide();return}
+  if(e.key!=='ArrowDown' && e.key!=='ArrowUp')return;
+  e.preventDefault();
+  if(popup.hidden)suggest();
+  const count=list.childElementCount;
+  if(count)highlight(e.key==='ArrowDown' ? (cursor+1)%count : cursor<=0 ? count-1 : cursor-1);
+});
+function clearQuery(){
+  input.value='';
+  $('clear').hidden=true;
+  hide();
+}
+$('clear').onclick=()=>{clearQuery();input.focus()};
+form.onsubmit=e=>{
+  e.preventDefault();
+  if(!input.value.trim()){
+    input.focus();
+    if(popup.hidden || cursor<0){suggest();return}
   }
-  draw(shape,t,x,y);
-  panel.classList.add('ready');
-  if(!paused)raf=requestAnimationFrame(render);
-}
-function update(){
-  started=0;
-  if(!raf&&draw)raf=requestAnimationFrame(render);
-}
-function pause(value){
-  paused=value;
-  motion.classList.toggle('paused',value);
-  motion.setAttribute('aria-label',value?(en?'Play animation':'播放动画'):(en?'Pause animation':'暂停动画'));
-  update();
-}
-function choose(delta){
-  shape=(shape+delta+labels.length)%labels.length;
-  t=x=y=0;
-  $('poster').src='/assets/brand/form-'+shape+'.webp';
-  $('poster').alt=en?labels[shape]:alts[shape];
-  $('fig-id').textContent='FIG. 0'+(shape+1);
-  $('fig-name').textContent=labels[shape];
-  update();
-}
-$('prev').onclick=()=>choose(-1);
-$('next').onclick=()=>choose(1);
-motion.onclick=()=>pause(!paused);
-reduce.addEventListener('change',event=>pause(event.matches));
-new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;update()}).observe(panel);
-document.addEventListener('visibilitychange',update);
-let drag;
-canvas.onpointerdown=e=>{
-  if(!e.isPrimary||e.button!==0)return;
-  drag=[e.clientX,e.clientY,x,y];
-  canvas.setPointerCapture(e.pointerId);
+  if(popup.hidden)suggest();
+  list.children[cursor]?.querySelector('a').click();
 };
-canvas.onpointermove=e=>{
-  if(!drag||!e.isPrimary)return;
-  x=drag[2]+(e.clientX-drag[0])*.009;
-  y=drag[3]-(e.clientY-drag[1])*.009;
-  update();
-};
-canvas.onlostpointercapture=()=>{drag=null};
-canvas.onkeydown=e=>{
-  const step={ArrowLeft:[-.18,0],ArrowRight:[.18,0],ArrowUp:[0,.18],ArrowDown:[0,-.18]}[e.key];
-  if(!step)return;
-  e.preventDefault();x+=step[0];y+=step[1];update();
-};
-function size(){
-  const w=Math.min(1620,Math.round(panel.clientWidth*Math.min(2,devicePixelRatio)));
-  if(w>0&&canvas.width!==w){canvas.width=w;canvas.height=Math.round(w*.82);update()}
-}
-new ResizeObserver(size).observe(panel);
-function fallback(){
-  panel.classList.remove('ready');
-  draw=null;canvas.hidden=motion.hidden=true;
-}
-function start(){
-  try{
-    draw=createSculpture(canvas);
-    if(!draw)return fallback();
-    canvas.hidden=motion.hidden=false;
-    size();
-    pause(paused);
-  }catch{fallback()}
-}
-canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();fallback()});
-canvas.addEventListener('webglcontextrestored',start);
-start();
+list.addEventListener('click',hide);
+list.addEventListener('pointermove',e=>{
+  const item=e.target.closest('li');
+  if(item && e.pointerType==='mouse')highlight([...list.children].indexOf(item));
+});
+document.addEventListener('pointerdown',e=>{if(!form.contains(e.target))hide()});
+document.addEventListener('focusin',e=>{if(!form.contains(e.target))hide()});
+form.hidden=false;

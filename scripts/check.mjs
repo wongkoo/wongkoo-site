@@ -4,6 +4,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { detectInAppBrowser, townDownloadURL } from "../static/assets/go.js";
 import { calculateBpm, evaluateSrr, formatResultText } from "../static/assets/srr.js";
+import { normalize, rank } from "../static/assets/search.js";
 import { checkTown } from "../town/check.mjs";
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
@@ -48,11 +49,9 @@ const requiredFiles = [
   "assets/styles.css",
   "assets/go.js",
   "assets/srr.js",
-  "assets/brand/zw.svg", "assets/brand/zw-180.png", "assets/brand/zw-32.png",
-  "assets/brand/zhenhui-wang.jpg", "assets/fonts/OFL.txt",
-  "assets/studio.css", "assets/studio.js", "assets/sculpture.js",
-  "assets/brand/form-0.webp", "assets/brand/form-1.webp", "assets/brand/form-2.webp",
-  "assets/fonts/space-grotesk.woff2",
+  "assets/brand/initials-180.png", "assets/brand/initials-32.png",
+  "assets/brand/studio-cover.jpg", "assets/brand/story-off-duty.webp",
+  "assets/studio.css", "assets/studio.js", "assets/search.js",
   "assets/brand/petterdays-icon.png",
   "assets/brand/petterdays-touch-icon.png",
 ];
@@ -113,13 +112,31 @@ for (const file of htmlFiles) {
 
   const content = html.replace(/https?:\/\/[^"<>\s]+/g, "");
   assert.doesNotMatch(content, /WongKoo/i, "Unexpected old brand on "+rel);
-  assert.ok(html.includes('property="og:site_name" content="Zhenhui wang"'));
+  assert.ok(html.includes('property="og:site_name" content="ZhenHui Wang"'));
   if (rel === "index.html" || rel === "en/index.html") {
-    assert.ok(html.includes(`property="og:image" content="${config.origin}/assets/brand/zhenhui-wang.jpg"`));
+    assert.ok(html.includes(`property="og:image" content="${config.origin}/assets/brand/studio-cover.jpg"`));
     assert.ok(html.includes('name="twitter:card" content="summary_large_image"'));
     assert.ok(html.includes('src="/assets/studio.js"'));
-    for (const id of ["poster", "mesh", "motion", "prev", "next", "work", "lab", "about"]) {
+    assert.ok(html.includes('class="signature"'));
+    assert.doesNotMatch(html, /<canvas|sculpture|Zhenhui wang/);
+    assert.ok(html.includes('role="combobox"'));
+    for (const slug of ["join", "age", "court", "tailor", "coats", "spot", "food"]) {
+      assert.ok(html.includes(`href="/town/${slug}/"`));
+    }
+    for (const id of ["search", "q", "results", "directory", "work", "lab", "about"]) {
       assert.ok(html.includes(`id="${id}"`), `Missing ${id} in ${rel}`);
+    }
+  }
+  if (rel === 'index.html' || rel === 'en/index.html') {
+    const items = [...html.matchAll(/<li role="option" data-search="([^"]+)"[^>]*><a [^>]*href="([^"]+)"><span>([^<]+)<\/span><small>([^<]*)<\/small>/g)]
+      .map(([, keywords, url, title, note]) => ({ url, title: normalize(title), note: normalize(note), tags: keywords.split(' ').map(normalize) }));
+    const cases = rel === 'index.html'
+      ? [['换算年龄','/town/age/'],['相当于人类几岁？','/town/age/'],['给猫咪办工牌','/town/join/'],['量三围','/town/tailor/'],['当陪审员','/town/court/'],['数呼吸','/tools/srr/'],['找猫','/town/spot/']]
+      : [['Compare ages','/town/age/'],['Make a pet ID','/town/join/'],['breathing','/en/tools/srr/']];
+    for (const [term, url] of cases) {
+      const matches = items.map(item => ({url:item.url, score:rank(item, normalize(term))}))
+        .filter(m => m.score > 0).sort((a,b) => b.score - a.score);
+      assert.equal(matches[0]?.url, url, 'Unexpected search destination for ' + term);
     }
   }
   // No inline event handlers
@@ -233,7 +250,7 @@ assert.equal(townDownloadURL(wxDownload, "app", "join"), wxDownload);
   assert.equal(evaluateSrr(40, 20, "cat").band, "high");
 
   const zhText = formatResultText({ lang: "zh", species: "cat", bpm: 24, count: 12, durationSec: 30, timestamp: "22:15:00" });
-  assert.ok(zhText.includes("24 次/分") && zhText.includes("猫咪"), "Chinese result formatting failed");
+  assert.ok(zhText.includes(config.brandName) && zhText.includes("24 次/分") && zhText.includes("猫咪"), "Chinese result formatting failed");
   const enText = formatResultText({ lang: "en", species: "dog", bpm: 28, count: 14, durationSec: 30, timestamp: "22:15:00" });
   assert.ok(enText.includes("28 breaths/min") && enText.includes("Dog"), "English result formatting failed");
 }

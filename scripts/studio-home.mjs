@@ -1,156 +1,150 @@
-const shapes = {
-  arrow:'<path d="M5 19 19 5M6 5h13v13"/>',
-  down:'<path d="M12 3v17m-7-7 7 7 7-7"/>',
-  left:'<path d="M20 12H4m7-7-7 7 7 7"/>',
-  right:'<path d="M4 12h16m-7-7 7 7-7 7"/>',
-  pause:'<path d="M9 5v14M15 5v14" stroke-width="3.2"/>',
-  play:'<path d="m7 4 12 8-12 8z" fill="currentColor"/>',
-  language:'<circle cx="12" cy="12" r="9.6"/><ellipse cx="12" cy="12" rx="4" ry="9.6"/><path d="M2.5 12h19"/>',
-  github:'<path stroke="none" fill="currentColor" d="M12 .8a11.4 11.4 0 0 0-3.6 22.2c.57.1.78-.25.78-.55v-2.1c-3.17.7-3.84-1.36-3.84-1.36-.52-1.32-1.27-1.66-1.27-1.66-1.04-.7.08-.69.08-.69 1.15.08 1.75 1.18 1.75 1.18 1.02 1.74 2.67 1.24 3.32.95.1-.74.4-1.24.72-1.53-2.53-.29-5.2-1.27-5.2-5.64 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.02 0 0 .96-.31 3.14 1.17a10.96 10.96 0 0 1 5.72 0c2.17-1.48 3.13-1.17 3.13-1.17.63 1.57.24 2.73.12 3.02a4.42 4.42 0 0 1 1.17 3.07c0 4.38-2.67 5.34-5.21 5.63.41.36.77 1.05.77 2.12v3.11c0 .31.21.66.79.55A11.4 11.4 0 0 0 12 .8Z"/>',
-  copy:'<rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4a1 1 0 0 0-1 1v11h2"/>',
-  menu:'<path d="M3 8h18M3 16h18"/>',
-  close:'<path d="m5 5 14 14M19 5 5 19"/>',
+const paths = {
+  arrow: 'M5 12h14m-6-6 6 6-6 6',
+  out: 'M5 19 19 5M6 5h13v13',
+  menu: 'M3 8h18M3 16h18',
+  close: 'M5 5l14 14M5 19 19 5',
+  copy: 'M8 9q0-1 1-1h10q1 0 1 1v11q0 1-1 1H9q-1 0-1-1ZM4 15H3V3h12v1',
+  search: 'M17 10.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0Zm-2 4.6L21 21',
+  card: 'M5 4h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V6q0-2 2-2ZM10 8h4m-4 4a2 2 0 1 0 4 0 2 2 0 1 0-4 0Zm-2 5q4-4 8 0',
+  clock: 'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-9-5v5l3 2',
+  ruler: 'M2 16 16 2l6 6-14 14Zm5-5 2 2m1-5 3 3m0-6 2 2',
+  vote: 'M3 12h18v9H3zm4 0-3-4 9-6 5 7-4 3M8 16h8',
 };
-function icon(name,size=18){
-  return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${shapes[name]}</svg>`;
-}
+const icon = (name, size=18) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[name]}"/></svg>`;
 
-export function studioHome({lang,name,github,store,product,email,icp}){
-  const en=lang==="en";
-  const t=(zh,eng)=>en?eng:zh;
-  const root=en?"/en/":"/";
-  const tools=[
-    ['join',t('深夜开发部','Night shift'),t('给它找份工作','Make a pet ID')],
-    ['age',t('时间研究所','Time lab'),t('我们哪年同岁？','Compare ages')],
-    ['tailor',t('皇家裁缝铺','Pet tailor'),t('量三围，做报告','Measure your pet')],
-    ['court',t('宠物法庭','Pet court'),t('让朋友来评理','Invite the jury')],
+export function studioHome({lang, name, github, store, product, email, icp}) {
+  const en = lang === 'en';
+  const t = (zh,eng) => en ? eng : zh;
+  const root = en ? '/en/' : '/';
+  // The same small directory provides the visible links and the local search index.
+  const entries = {
+    app: [product+'/', 'Petter Days', t('养宠日记，适用于 iPhone 和 iPad','Pet care journal for iPhone and iPad'), '宠物日记 养宠记录 记录 喂食 体重 用药 多宠物 家庭共享 ios pet care journal app iphone ipad'],
+    download: [store,'App Store',t('下载 Petter Days','Download Petter Days'),'下载 安装 苹果 download install ios'],
+    timer: [root+'tools/srr/', t('呼吸计时器','Breathing timer'),t('测量猫狗的静息呼吸频率','Count your pet’s breaths at rest'),'呼吸 静息 每分钟 计数 测呼吸 srr breathing respiratory rate sleep counter'],
+    town: ['/town/',t('宠物小镇','Pet Town'),t('逛逛所有工具和游戏','Pet tools and games in Chinese'),'小镇 小游戏 好玩 好玩的 工具 游戏大全 pet town games tools'],
+    join: ['/town/join/',t('深夜开发部','The night shift'),t('帮它找工作，领工牌','Find a job for your pet and get an ID'),'办工牌 上班 打工 工作 职业 宠物招聘 测试 入职 招聘 面试 简历 罐头 job badge pet id petid work'],
+    age: ['/town/age/',t('年龄换算','Age calculator'),t('它相当于人类几岁？','How old is your pet in human years?'),'年龄 生日 人类年龄 猫龄 狗龄 同岁 多大 几岁 时间研究所 age birthday years old'],
+    tailor: ['/town/tailor/',t('量三围','Pet measurements'),t('量好颈围、胸围和背长','Measure neck, chest and back length'),'三围 量身 尺寸 尺码 衣服 皇家裁缝铺 胸围 颈围 背长 size tailor chest'],
+    court: ['/town/court/',t('宠物法庭','Pet court'),t('请朋友投票评理','Ask your friends for a verdict'),'陪审员 陪审团 案件 开庭 评理 投票 审判 朋友 jury verdict vote'],
+    coats: ['/town/coats/',t('猫咪花色图鉴','Cat coat guide'),t('对照花纹认一认','Explore coat colors and patterns'),'百科 图鉴 花色 花纹 三花 玳瑁 奶牛 橘猫 猫咪 cat coat patterns'],
+    spot: ['/town/spot/',t('哪只猫不一样？','Spot the cat'),t('五关眼力挑战','A five-round matching game'),'找猫 找不同 小游戏 眼力 挑战 游戏 spot cat game matching'],
+    food: ['/town/food/',t('猫粮狗粮比价','Food price comparison'),t('按重量算单价','Compare prices by weight'),'比价 单价 粮价 猫粮 狗粮 food price'],
+    guide: [product+'/guide/',t('使用指南','Guides'),'Petter Days','支持 帮助 教程 功能 使用说明 guide support help'],
+    story: [product+'/guide/our-story/',t('开发故事','Our story'),'Petter Days','故事 乔治 饼干 george biscuit story'],
+    nfc: [product+'/guide/nfc/',t('NFC 贴纸','NFC tags'),t('快速记录','Shortcuts for logging care'),'快捷 贴纸 标签 tag sticker nfc'],
+    about: ['#about',t('关于我','About'),name,'联系 开发者 关于 邮箱 about email contact developer'],
+  };
+  const chips = [
+    ['join','card',t('办工牌','Make a pet ID')],
+    ['age','clock',t('换算年龄','Compare ages')],
+    ['tailor','ruler',t('量三围','Measure')],
+    ['court','vote',t('当陪审员','Vote')],
   ];
-  const logo=`<img src="/assets/brand/zw.svg" alt="${name}" width="54" height="40">`;
-  const langControl=`<a href="${en?'/':'/en/'}" class="lang" hreflang="${en?'zh-Hans':'en'}" aria-label="${en?'简体中文':'English'}">${icon('language',17)} ${en?'中文':'EN'}</a>`;
+  for (const [key,,shortcut] of chips) entries[key][3] += ' ' + shortcut.replaceAll(' ', '');
+  const [app, appName, appNote] = entries.app;
+  const [timer, timerName, timerNote] = entries.timer;
+  const [join, joinName, joinNote] = entries.join;
+  const label = t('搜索作品、工具和小游戏','Search projects, tools and games');
+  const nav = `<a href="#work">${t('作品','Projects')}</a>
+          <a href="/town/">${t('宠物小镇','Pet Town')}</a>
+          <a href="#about">${t('关于我','About')}</a>`;
   return `<body>
-    <a href="#main" class="skip">${t('跳至正文','Skip to content')}</a>
+    <a class="skip" href="#main">${t('跳至正文','Skip to content')}</a>
     <header class="mast">
-      <div class="wrap mast-in">
-        <a href="${root}" class="logotype">${logo}</a>
-        <nav id="primary" aria-label="${t('主导航','Main')}">
-          <a href="#work">${t('作品','Work')}</a>
-          <a href="#lab">${t('实验室','Lab')}</a>
-          <a href="#about">${t('关于我','About')}</a>
-        </nav>
-        <div class="utility">
-          ${langControl}
-          <a class="contact" href="mailto:${email}">${t('联系我','Get in touch')}${icon('arrow',15)}</a>
-          <button type="button" id="menu" aria-label="${t('导航菜单','Menu')}" aria-expanded="false" aria-controls="primary">${icon('menu',24)}${icon('close',24)}</button>
-        </div>
-      </div>
+      <a class="signature" href="${root}">${name}</a>
+      <nav id="primary" aria-label="${t('主导航','Main')}">${nav}</nav>
+      <a href="${en?'/':'/en/'}" lang="${en?'zh-Hans':'en'}" hreflang="${en?'zh-Hans':'en'}" class="lang">${t('EN','中文')}</a>
+      <a class="contact" href="mailto:${email}">${t('联系我','Contact')}${icon('out',14)}</a>
+      <button type="button" id="menu" aria-label="${t('导航菜单','Menu')}" aria-expanded="false" aria-controls="primary">${icon('menu',23)}${icon('close',23)}</button>
     </header>
     <main id="main">
-      <section class="hero wrap" aria-label="${t('自我介绍','Introduction')}">
-        <div class="hero-copy">
-          <p class="kicker"><i></i>INDEPENDENT DEVELOPER</p>
-          <h1>${name.split(' ')[0]} <span>${name.split(' ')[1]}<b aria-hidden="true">.</b></span></h1>
-          <p class="intro">${t('独立开发者，做 iOS 应用和好玩的网页实验。','I build iOS apps and playful experiments for the web.')}</p>
-          <div class="actions">
-            <a href="#work" class="button">${t('查看作品','View work')}${icon('down',19)}</a>
-            <a class="github" href="${github}" rel="noopener">${icon('github',21)} GitHub ${icon('arrow',15)}</a>
+      <section class="welcome" aria-labelledby="question">
+        <h1 id="question">${t('今天想试试什么？','What would you like to try?')}</h1>
+        <form id="search" role="search" hidden>
+          <div class="query">
+            ${icon('search',22)}
+            <input id="q" type="text" autocomplete="off" enterkeyhint="search" spellcheck="false" maxlength="90" aria-label="${label}" placeholder="${label}" role="combobox" aria-autocomplete="list" aria-controls="results" aria-expanded="false">
+            <button id="clear" type="button" hidden aria-label="${t('清空','Clear')}">${icon('close',17)}</button>
+            <button class="submit" type="submit" aria-label="${t('搜索','Search')}">${icon('arrow',22)}</button>
           </div>
-        </div>
-        <figure class="exhibit" aria-label="${t('可交互的三维作品','Interactive 3D artwork')}">
-          <div class="visual">
-            <div class="field" aria-hidden="true"></div>
-            <svg class="orbit" viewBox="0 0 720 595" aria-hidden="true" fill="none">
-              <g transform="rotate(-28 360 297)">
-                <ellipse cx="360" cy="297" rx="372" ry="172"/>
-                <ellipse cx="360" cy="297" rx="390" ry="180" stroke-dasharray="1 7"/>
-                <circle cx="732" cy="297" r="3"/><circle cx="18" cy="365" r="3"/>
-              </g>
-              <path d="M106 106h12m-6-6v12M612 468h12m-6-6v12M624 94h8m-4-4v8M126 510h8m-4-4v8"/>
-            </svg>
-            <div class="sculpt">
-              <img id="poster" src="/assets/brand/form-0.webp" width="1600" height="1312" alt="${t('蓝紫色光丝绕成的三叶结','A trefoil of blue and violet filaments')}" fetchpriority="high">
-              <canvas hidden id="mesh" aria-label="${t('拖动或使用方向键旋转作品','Drag or use arrow keys to rotate')}" tabindex="0"></canvas>
-            </div>
+          <div class="suggestions" hidden>
+            <ul id="results" role="listbox" aria-label="${t('搜索结果','Search results')}"></ul>
+            <p id="empty" hidden>${t('没有找到。试试「工牌」「呼吸」或「找猫」。','No matches. Try “pet ID”, “breathing” or “cat”.')}</p>
           </div>
-          <figcaption>
-            <div class="figure-name" aria-live="polite"><span id="fig-id">FIG. 01</span><i></i><span id="fig-name">Flux Knot</span></div>
-            <div class="controls">
-              <button id="prev" aria-label="${t('上一件','Previous artwork')}">${icon('left',19)}</button>
-              <button id="motion" hidden aria-label="${t('暂停动画','Pause animation')}">${icon('pause',16)}${icon('play',16)}</button>
-              <button id="next" aria-label="${t('下一件','Next artwork')}">${icon('right',19)}</button>
-            </div>
-          </figcaption>
-        </figure>
+          <span id="matches" class="sr" role="status"></span>
+        </form>
+        <nav class="chips" aria-label="${t('快速开始','Quick links')}">
+          ${chips.map(([slug,symbol,title])=>`<a href="${entries[slug][0]}">${icon(symbol,16)}${title}</a>`).join('')}
+        </nav>
       </section>
-      <section class="wrap section" id="work" aria-labelledby="work-title">
-        <div class="section-title">
-          <h2 id="work-title">${t('精选作品','Selected work')}</h2><span>${t('SELECTED WORK','01')}</span>
-        </div>
-        <article class="feature">
-          <div class="product-copy">
-            <img class="app-icon" width="72" height="72" src="/assets/brand/petterdays-icon.png" alt="" loading="lazy">
-            <div><h3>Petter Days</h3><span class="platform">iPhone &amp; iPad</span></div>
-            <p>${t('今天谁喂过了？上次驱虫是哪天？给家里每只毛孩子一本日记，吃喝、体重和用药，和家人一起记。','Who fed the cat? When was the last checkup? A shared journal for each pet’s meals, weight and medication.')}</p>
-            <div class="actions">
-              <a href="${product}/" class="button">${t('产品官网','Visit site')}${icon('arrow',17)}</a>
-              <a href="${store}">App Store ${icon('arrow',16)}</a>
+      <section id="work" class="wrap" aria-label="${t('精选作品','Featured projects')}">
+        <article class="featured">
+          <a href="${app}">
+            <div class="cover"><img src="/assets/brand/story-off-duty.webp" data-asset-id="story-off-duty" width="1536" height="1024" fetchpriority="high" alt="${t('乔治和饼干在沙发上陪着主人','George and Biscuit on the sofa')}"></div>
+            <h2>${appName}${icon('out',17)}</h2>
+            <p>${appNote}</p>
+          </a>
+          <a class="download" href="${store}">App Store ${icon('out',14)}</a>
+        </article>
+        <article>
+          <a href="${timer}" class="timer">
+            <div class="cover breath" aria-hidden="true">
+              <svg viewBox="0 0 360 360" fill="none" stroke="#fff" stroke-width="1.3">
+                ${Array.from({length:64},(_,i)=>`<ellipse cx="180" cy="146" rx="79" ry="98" transform="rotate(${i*360/64} 180 180)"/>`).join('')}
+              </svg>
             </div>
-            <div class="guides">
-              <a href="${product}/guide/">${t('功能指南','Guides')}</a>
-              <a href="${product}/guide/nfc/">${t('NFC 贴纸','NFC tags')}</a>
-              <a href="${product}/guide/our-story/">${t('开发故事','Our story')}</a>
+            <h2>${timerName}</h2><p>${timerNote}</p>
+          </a>
+        </article>
+        <article>
+          <a href="${join}">
+            <div class="cover pass" aria-hidden="true">
+              <div class="badge">
+                <div class="clasp"></div>
+                <div class="portrait"><img src="/town/assets/cat-sitting-v3.svg" data-asset-id="cat-sitting-v3" width="1254" height="1254" alt=""></div>
+                <strong>George</strong><span>Petter Days</span>
+                <i></i>
+              </div>
             </div>
-          </div>
-          <div class="product-art">
-            <div class="halo"></div>
-            <img src="/town/assets/01-today.webp" alt="${t('Petter Days 今日记录界面','Today screen in Petter Days')}" width="660" height="1434" loading="lazy" class="screen">
-            <img src="/town/assets/cat-sitting-v3.svg" alt="" class="cat" width="300" height="300" loading="lazy">
-            <img src="/town/assets/dog-sitting.svg" alt="" class="dog" width="300" height="300" loading="lazy">
-          </div>
+            <h2>${joinName}</h2><p>${joinNote}</p>
+          </a>
         </article>
       </section>
-      <section class="wrap section" id="lab" aria-labelledby="lab-title">
-        <div class="section-title"><h2 id="lab-title">${t('实验室','Web lab')}</h2><span>${t('WEB LAB','02')}</span></div>
-        <div class="experiments">
-          <div class="town">
-            <a href="/town/" class="lab-head">
-              <span class="tiny">01 / PET TOWN</span>
-              <h3>${t('宠物小镇','Pet Town')} ${icon('arrow',24)}</h3>
-              <p>${t('给宠物办工牌、算年龄，还能当一回陪审员。','Make a pet ID, compare ages or join the jury. In Chinese.')}</p>
-            </a>
-            <div class="shops">${tools.map(([slug,label,subtitle])=>`<a href="/town/${slug}/"><strong>${label}</strong><span>${subtitle}</span>${icon('right',17)}</a>`).join('')}</div>
-          </div>
-          <a class="timer lab-head" href="${root}tools/srr/">
-            <span class="tiny">02 / SRR</span>
-            <h3>${t('呼吸计时器','Breathing timer')} ${icon('arrow',24)}</h3>
-            <p>${t('等它睡着，跟着呼吸轻点屏幕，算出每分钟的呼吸次数。','Tap along with each breath while your pet sleeps to count breaths per minute.')}</p>
-            <svg class="wave" viewBox="0 0 500 146" fill="none" aria-hidden="true">
-              ${Array.from({length:29},(_,i)=>`<path d="M0 ${65+i} Q50 ${22+i*4} 100 ${80-i} T200 ${49+i*2} C 259 ${182-i*2} 268 ${-103+i*4} 338 ${60+i*2} S440 ${105-i*3} 500 ${65+i}"/>`).join('')}
-            </svg>
-            <span class="tiny duration">15S &nbsp;/&nbsp; 30S &nbsp;/&nbsp; 60S</span>
-          </a>
+      <section class="wrap directory" id="lab">
+        <div class="section-top">
+          <h2>${entries.town[1]}</h2>
+          <a href="/town/">${t('全部玩法','Explore in Chinese')}${icon('arrow',17)}</a>
+        </div>
+        <div class="tools">
+          ${['age','tailor','court','spot','coats'].map(key=>{
+            const [url,title,detail]=entries[key];
+            return `<a href="${url}"><span>${title}</span><span>${detail}</span>${icon('arrow',21)}</a>`;
+          }).join('')}
         </div>
       </section>
-      <section id="about" class="wrap section">
-        <div class="about">
-          <div>
-            <p class="kicker"><i></i>${t('关于我','ABOUT ME')}</p>
-            <h2>${t('你好，我是','Hello, I’m')} <span>${name}.</span></h2>
-            <p>${t('我把养宠时总记不住的小事做成了 Petter Days。你有想聊的点子，或是在用的过程中遇到了问题，都可以写信给我。','I made Petter Days to keep track of the little things I kept forgetting about pet care. Have an idea or a question? Send me a note.')}</p>
-          </div>
+      <section class="wrap about" id="about">
+        <h2>${t('关于我','About me')}</h2>
+        <div>
+          <p>${t('我是 '+name+'，Petter Days 的独立开发者。养宠时有什么想用却找不到的小工具？欢迎写信告诉我。','I’m '+name+', the developer behind Petter Days. Is there a tool you wish you had for taking care of your pet? I’d love to hear about it.')}</p>
           <div class="email">
-            <a href="mailto:${email}">${email}${icon('arrow',18)}</a>
-            <button id="copy" aria-label="${t('复制邮箱','Copy email')}" data-email="${email}">${icon('copy',19)}</button>
+            <a href="mailto:${email}">${email}</a>
+            <button type="button" id="copy" hidden aria-label="${t('复制邮箱','Copy email')}">${icon('copy',17)}</button>
             <span id="copied" role="status"></span>
           </div>
         </div>
       </section>
+      <template id="directory">
+        ${Object.values(entries).map(([url,title,note,keys])=>`<li role="option" data-search="${keys}" aria-selected="false"><a tabindex="-1" href="${url}"><span>${title}</span><small>${note}</small>${icon('arrow')}</a></li>`).join('')}
+      </template>
     </main>
     <footer class="wrap foot">
-      <a href="#main" class="sign">${logo} <span>© 2026 ${name}</span></a>
-      <nav>
-        <a href="${github}">GitHub ${icon('arrow',14)}</a>
+      <span>© 2026 ${name}</span>
+      <nav aria-label="${t('更多链接','More links')}">
+        ${['guide','nfc','story'].map(k=>`<a href="${entries[k][0]}">${entries[k][1]}</a>`).join('')}
         <a href="${product}/privacy/">${t('隐私政策','Privacy')}</a>
-        <a href="${product}/support/">${t('使用帮助','Support')}</a>${icp?`<a href="https://beian.miit.gov.cn/">${icp}</a>`:''}
+        <a href="${product}/support/">${t('使用帮助','Support')}</a>
+        <a href="${github}">GitHub ${icon('out',14)}</a>
+        ${icp?`<a href="https://beian.miit.gov.cn/">${icp}</a>`:''}
       </nav>
     </footer>
   </body></html>`;

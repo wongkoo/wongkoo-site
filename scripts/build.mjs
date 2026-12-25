@@ -64,7 +64,7 @@ function headHtml({
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#06080e">
+  <meta name="theme-color" content="#ffffff">
   <meta name="apple-itunes-app" content="${esc(bannerContent)}">
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}">
@@ -84,9 +84,8 @@ function headHtml({
   <meta name="twitter:title" content="${esc(title)}">
   <meta name="twitter:description" content="${esc(description)}">
   <meta name="twitter:image" content="${esc(ogImage)}">
-  <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/zw-32.png">
-  <link rel="apple-touch-icon" href="/assets/brand/${moduleScript === '/assets/go.js' ? 'petterdays-touch-icon.png' : 'zw-180.png'}">
-  ${studio ? '<link rel="preload" href="/assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>' : ""}
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/initials-32.png">
+  <link rel="apple-touch-icon" href="/assets/brand/${moduleScript === '/assets/go.js' ? 'petterdays-touch-icon.png' : 'initials-180.png'}">
   <link rel="stylesheet" href="/assets/${studio ? 'studio' : 'styles'}.css">
   ${scriptTag}
   ${ldTag}
@@ -107,13 +106,12 @@ function headerHtml({ lang, current }) {
   <header class="site-header">
     <nav class="nav" aria-label="${isEn ? "Primary navigation" : "主导航"}">
       <a class="brand" href="${homeHref}">
-        <img class="brand-mark" src="/assets/brand/zw.svg" alt="" width="28" height="28">
         <span>${esc(brandName)}</span>
       </a>
       <div class="nav-links">
         <a href="${homeHref}"${current === "home" ? ' aria-current="page"' : ""}>${isEn ? "Home" : "首页"}</a>${townLink}
         <a href="${srrHref}"${current === "srr" ? ' aria-current="page"' : ""}>${isEn ? "SRR Timer" : "呼吸计时"}</a>
-        <a href="${esc(petterDays.siteOrigin)}/" rel="noopener">${esc(petterDays.name)} ↗</a>
+        <a href="${esc(petterDays.siteOrigin)}/${isEn ? "en/" : ""}" rel="noopener">${esc(petterDays.name)} ↗</a>
         <a class="lang-switch" href="${switchHref}" hreflang="${isEn ? "zh-Hans" : "en"}">${switchLabel}</a>
       </div>
     </nav>
@@ -130,7 +128,6 @@ function footerHtml({ lang }) {
     <div class="footer-inner">
       <div>
         <a class="brand" href="${isEn ? "/en/" : "/"}">
-          <img class="brand-mark" src="/assets/brand/zw.svg" alt="" width="24" height="24">
           <span>${esc(brandName)}</span>
         </a>
         <p class="footer-note">${isEn
@@ -198,7 +195,7 @@ function renderHome(lang) {
   const storeHref = campaignURL(homeCampaignToken);
   return headHtml({
     lang: isEn ? "en" : "zh-Hans", title, description, canonical, alternates,
-    jsonLd, studio: true, moduleScript: "/assets/studio.js", ogImage: `${origin}/assets/brand/zhenhui-wang.jpg`
+    jsonLd, studio: true, moduleScript: "/assets/studio.js", ogImage: `${origin}/assets/brand/studio-cover.jpg`
   }) + studioHome({
     lang, name:esc(brandName), github:esc(githubURL), store:esc(storeHref),
     product:esc(petterDays.siteOrigin) + (isEn ? "/en" : ""),

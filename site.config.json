@@ -1,6 +1,6 @@
 {
   "origin": "https://wongkoo.group",
-  "brandName": "Zhenhui wang",
+  "brandName": "ZhenHui Wang",
   "contactEmail": "petterdays.app@gmail.com",
   "githubURL": "https://github.com/wongkoo",
   "icpNumber": "",
@@ -34,7 +34,7 @@
       "campaignToken": "wk_wx",
       "labelZh": "来自微信",
       "labelEn": "From WeChat",
-      "noteZh": "微信内置浏览器不支持直接跳转 App Store，点击右上角 ⋯ 选择「在默认浏览器中打开」即可。",
+      "noteZh": "把每只宠物的吃喝、体重和用药，记在各自的日记里。",
       "noteEn": "WeChat cannot open the App Store directly. Tap the menu in the top-right corner and choose Open in Browser."
     },
     {
