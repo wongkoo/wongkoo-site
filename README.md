@@ -3,7 +3,7 @@
 `wongkoo.group` 工作室站点托管在 **Cloudflare Pages**，与阿里云上海 ECS 上的 App 服务分开部署。
 
 网站包含四个主要部分。
-1. **ZhenHui Wang 个人站**提供中英文首页、[Petter Days](https://petterdays.app/) 作品介绍、网页实验和联系方式。首页按作品、工具与小游戏提供本地搜索。搜索目录和快捷链接在 `scripts/studio-home.mjs` 中共用同一份数据，关键词只在浏览器内匹配。首页插画复用 Petter Days 的 `story-off-duty` 和 `cat-sitting-v3`。页面内嵌 `Person` / `WebSite` / `SoftwareApplication` JSON-LD，支持 Smart App Banner 与 `llms.txt`。
+1. **ZhenHui Wang 个人站**提供中英文首页、[Petter Days](https://petterdays.app/) 作品介绍、网页实验和联系方式。首页首屏提供产品介绍和下载入口。直接链接的工具与小游戏在 `scripts/studio-home.mjs` 中维护。首页插画复用 Petter Days 的 `story-off-duty`、`cat-sitting-v3` 和 `story-snack-mystery`。页面内嵌 `Person` / `WebSite` / `SoftwareApplication` JSON-LD，支持 Smart App Banner 与 `llms.txt`。
 2. **社媒推广短链 & 内置浏览器防拦截中转页**：支持自动识别微信、小红书、抖音、QQ、微博、支付宝内置浏览器并弹出右上角打开 Safari 引导；非内置 iOS 浏览器自动拉起 App Store，并统一带上 Apple Campaign 归因参数。
 3. **免费宠物静息呼吸频率（SRR）网页计时器**（`/tools/srr/` 与 `/en/tools/srr/`）：纯本地计算、支持 15/30/60 秒、支持深色模式与键盘空格键、零上传零 Cookie，底部自然引导下载 Petter Days。
 4. **[宠物小镇](https://wongkoo.group/town/)** 可从中文首页进入，也可以直接打开 [深夜开发部](https://wongkoo.group/town/join/)、[时间研究所](https://wongkoo.group/town/age/)、[皇家裁缝铺](https://wongkoo.group/town/tailor/) 和 [宠物法庭](https://wongkoo.group/town/court/)。
