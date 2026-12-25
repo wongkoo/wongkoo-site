@@ -1,3 +1,4 @@
+import { studioHome } from "./studio-home.mjs";
 import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -9,7 +10,6 @@ const config = JSON.parse(await readFile(join(root, "site.config.json"), "utf8")
 const {
   origin,
   brandName,
-  founder,
   contactEmail,
   githubURL,
   icpNumber,
@@ -47,6 +47,7 @@ function headHtml({
   ogImage = `${origin}/assets/brand/petterdays-icon.png`,
   jsonLd = null,
   moduleScript = "",
+  studio = false,
 }) {
   const altLinks = alternates
     .map((item) => `<link rel="alternate" hreflang="${esc(item.hreflang)}" href="${esc(item.href)}">`)
@@ -63,8 +64,7 @@ function headHtml({
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f8f5ef" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#06080e">
   <meta name="apple-itunes-app" content="${esc(bannerContent)}">
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}">
@@ -77,13 +77,17 @@ function headHtml({
   <meta property="og:description" content="${esc(description)}">
   <meta property="og:url" content="${esc(canonical)}">
   <meta property="og:image" content="${esc(ogImage)}">
-  <meta name="twitter:card" content="summary">
+  ${studio ? `<meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="${esc(title)}">` : ""}
+  <meta name="twitter:card" content="${studio ? 'summary_large_image' : 'summary'}">
   <meta name="twitter:title" content="${esc(title)}">
   <meta name="twitter:description" content="${esc(description)}">
   <meta name="twitter:image" content="${esc(ogImage)}">
-  <link rel="icon" type="image/svg+xml" href="/assets/brand/wongkoo-mark.svg">
-  <link rel="apple-touch-icon" href="/assets/brand/petterdays-touch-icon.png">
-  <link rel="stylesheet" href="/assets/styles.css">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/zw-32.png">
+  <link rel="apple-touch-icon" href="/assets/brand/${moduleScript === '/assets/go.js' ? 'petterdays-touch-icon.png' : 'zw-180.png'}">
+  ${studio ? '<link rel="preload" href="/assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>' : ""}
+  <link rel="stylesheet" href="/assets/${studio ? 'studio' : 'styles'}.css">
   ${scriptTag}
   ${ldTag}
 </head>`;
@@ -103,11 +107,11 @@ function headerHtml({ lang, current }) {
   <header class="site-header">
     <nav class="nav" aria-label="${isEn ? "Primary navigation" : "主导航"}">
       <a class="brand" href="${homeHref}">
-        <img class="brand-mark" src="/assets/brand/wongkoo-mark.svg" alt="" width="28" height="28">
+        <img class="brand-mark" src="/assets/brand/zw.svg" alt="" width="28" height="28">
         <span>${esc(brandName)}</span>
       </a>
       <div class="nav-links">
-        <a href="${homeHref}"${current === "home" ? ' aria-current="page"' : ""}>${isEn ? "Studio" : "工作室"}</a>${townLink}
+        <a href="${homeHref}"${current === "home" ? ' aria-current="page"' : ""}>${isEn ? "Home" : "首页"}</a>${townLink}
         <a href="${srrHref}"${current === "srr" ? ' aria-current="page"' : ""}>${isEn ? "SRR Timer" : "呼吸计时"}</a>
         <a href="${esc(petterDays.siteOrigin)}/" rel="noopener">${esc(petterDays.name)} ↗</a>
         <a class="lang-switch" href="${switchHref}" hreflang="${isEn ? "zh-Hans" : "en"}">${switchLabel}</a>
@@ -126,12 +130,12 @@ function footerHtml({ lang }) {
     <div class="footer-inner">
       <div>
         <a class="brand" href="${isEn ? "/en/" : "/"}">
-          <img class="brand-mark" src="/assets/brand/wongkoo-mark.svg" alt="" width="24" height="24">
+          <img class="brand-mark" src="/assets/brand/zw.svg" alt="" width="24" height="24">
           <span>${esc(brandName)}</span>
         </a>
         <p class="footer-note">${isEn
-          ? `Independent software studio founded by ${esc(founder)}. Zero cookies, zero analytics, and zero third-party tracking scripts on this site.`
-          : `由 ${esc(founder)} 创立的独立软件工作室。本网站不使用 Cookie、统计分析或第三方追踪脚本。`}<br>© 2026 ${esc(brandName)}${icpHtml}</p>
+          ? `Independent developer. No cookies or third-party trackers.`
+          : `独立开发者。本站不使用 Cookie 或第三方追踪脚本。`}<br>© 2026 ${esc(brandName)}${icpHtml}</p>
       </div>
       <nav class="footer-nav" aria-label="${isEn ? "Footer links" : "页脚导航"}">
         <a href="${esc(petterDays.siteOrigin)}/" rel="noopener">${isEn ? "Petter Days Site" : "Petter Days 官网"}</a>
@@ -145,62 +149,31 @@ function footerHtml({ lang }) {
   </footer>`;
 }
 
-function townEntry() {
-  return `
-    <section class="studio-town" aria-labelledby="town-title">
-      <div class="town-intro">
-        <div>
-          <h2 id="town-title">宠物小镇</h2>
-          <p>乔治和饼干喊你带毛孩子来玩。</p>
-        </div>
-        <div class="town-neighbors" aria-hidden="true">
-          <img src="/town/assets/cat-sitting-v3.svg" alt="" width="104" height="104">
-          <img src="/town/assets/dog-sitting.svg" alt="" width="104" height="104">
-        </div>
-        <a class="btn btn-primary" href="/town/" aria-label="逛逛宠物小镇">去逛逛 →</a>
-      </div>
-      <nav class="town-shops" aria-label="小镇快捷入口">
-        <a href="/town/join/"><strong>深夜开发部</strong>给它办张工牌</a>
-        <a href="/town/age/"><strong>时间研究所</strong>算算哪年同岁</a>
-        <a href="/town/tailor/"><strong>皇家裁缝铺</strong>给它量量三围</a>
-        <a href="/town/court/"><strong>宠物法庭</strong>请朋友来评理</a>
-      </nav>
-    </section>
-`;
-}
-
 function renderHome(lang) {
   const isEn = lang === "en";
   const canonical = isEn ? `${origin}/en/` : `${origin}/`;
-  const title = isEn
-    ? `${brandName} — Independent Studio Behind Petter Days`
-    : `${brandName} — 独立软件工作室 · Petter Days 出品方`;
+  const title = isEn ? `${brandName} · Independent Developer` : `${brandName} · 独立开发者`;
   const description = isEn
-    ? `${brandName} crafts quiet, local-first software for everyday life. Meet Petter Days, our privacy-first pet health and daily care app for iPhone and iPad.`
-    : `${brandName} 专注打造安静、本地优先、尊重隐私的日常工具。代表作品 Petter Days：为长期照护设计的 iOS 宠物健康与日常档案应用。`;
-
+    ? `iOS apps and web experiments by ${brandName}. Explore Petter Days, Pet Town and a browser-based breathing timer.`
+    : `独立开发者 ${brandName} 的作品与实验。了解 Petter Days 养宠记录 App，去宠物小镇玩，或者给熟睡的猫狗数一数呼吸。`;
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "Organization",
-        "@id": `${origin}/#organization`,
+        "@type": "Person",
+        "@id": `${origin}/#developer`,
         name: brandName,
         url: `${origin}/`,
-        logo: `${origin}/assets/brand/wongkoo-mark.svg`,
+        jobTitle: "Independent Developer",
         email: contactEmail,
-        founder: {
-          "@type": "Person",
-          name: founder,
-        },
-        sameAs: [githubURL, `${petterDays.siteOrigin}/`, storeBaseURL],
+        sameAs: [githubURL],
       },
       {
         "@type": "WebSite",
         "@id": `${origin}/#website`,
         url: `${origin}/`,
         name: brandName,
-        publisher: { "@id": `${origin}/#organization` },
+        publisher: { "@id": `${origin}/#developer` },
         inLanguage: ["zh-Hans", "en"],
       },
       {
@@ -211,7 +184,7 @@ function renderHome(lang) {
         applicationCategory: "LifestyleApplication",
         url: `${petterDays.siteOrigin}/`,
         downloadUrl: storeBaseURL,
-        publisher: { "@id": `${origin}/#organization` },
+        publisher: { "@id": `${origin}/#developer` },
       },
     ],
   };
@@ -223,123 +196,14 @@ function renderHome(lang) {
   ];
 
   const storeHref = campaignURL(homeCampaignToken);
-  const srrHref = isEn ? "/en/tools/srr/" : "/tools/srr/";
-
-  return `${headHtml({
-    lang: isEn ? "en" : "zh-Hans",
-    title,
-    description,
-    canonical,
-    alternates,
-    smartBannerArg: `${origin}/`,
-    jsonLd,
-  })}
-<body>
-  ${headerHtml({ lang, current: "home" })}
-  <main id="main" class="container">
-    <section class="hero">
-      <p class="eyebrow">${isEn ? "Independent Software Studio" : "独立软件工作室"}</p>
-      <h1>${isEn ? "Quiet, local-first tools built for real everyday care." : "专注打造安静、可靠、把数据还给用户的日常工具。"}</h1>
-      <p class="lead">${isEn
-        ? `${brandName} designs durable apps without dark patterns, forced accounts, or ad trackers. Our flagship app helps pet parents turn scattered daily moments into clear long-term health records.`
-        : `${brandName} 坚持无强制账号、无广告追踪、无冗余打扰的产品原则。我们的旗舰作品 Petter Days，帮助每一位铲屎官把零散的日常记录沉淀为清晰可靠的长期健康档案。`}</p>
-    </section>
-${isEn ? "" : townEntry()}
-    <section class="section" aria-labelledby="flagship-title">
-      <div class="card flagship-card">
-        <img class="app-icon" src="/assets/brand/petterdays-icon.png" alt="${esc(petterDays.name)}" width="96" height="96">
-        <div>
-          <div class="badge-row">
-            <span class="pill">${isEn ? "Flagship App" : "旗舰作品"}</span>
-            <span class="pill pill-sage">iPhone &amp; iPad</span>
-            <span class="pill pill-neutral">${isEn ? "Local-First" : "本地优先"}</span>
-          </div>
-          <h2 id="flagship-title">${esc(petterDays.name)}</h2>
-          <p class="flagship-copy">${isEn
-            ? "Track litter, weight, medications, vet visits, resting respiratory rate, walks, care schedules, and supply inventory in one calm archive. Core tracking works completely offline; optional iCloud sync lets subscribed family members collaborate."
-            : "将尿便、体重、用药、就诊、静息呼吸、遛弯、照护计划与用品库存整合在同一份清爽档案中。核心记录完全离线可用，备份、恢复与导出永久免费；需要多人协同时再按需开启私人 iCloud 同步。"}</p>
-          <ul class="feature-chips">
-            <li>${isEn ? "No developer account required" : "无需注册账号，打开即用"}</li>
-            <li>${isEn ? "Free full backup, restore & export" : "完整备份、恢复与导出永久免费"}</li>
-            <li>${isEn ? "NFC tap-to-log presets & custom types" : "支持自定义记录类型与 NFC 一碰速记"}</li>
-            <li>${isEn ? "Exportable vet summary PDF packs" : "就诊前一键整理趋势与兽医 PDF 资料包"}</li>
-          </ul>
-          <div class="actions">
-            <a class="btn btn-primary" href="${esc(storeHref)}" rel="noopener">${isEn ? "Download on App Store" : "前往 App Store 下载"}</a>
-            <a class="btn btn-secondary" href="${esc(petterDays.siteOrigin)}/" rel="noopener">${isEn ? "Visit petterdays.app" : "访问 Petter Days 官网"}</a>
-          </div>
-          <div class="sub-links">
-            <a href="${esc(petterDays.siteOrigin)}/guide/" rel="noopener">${isEn ? "Feature guide" : "探索功能指南"}</a>
-            <a href="${esc(petterDays.siteOrigin)}/guide/nfc/" rel="noopener">${isEn ? "NFC stickers guide" : "NFC 贴纸教程"}</a>
-            <a href="${esc(petterDays.siteOrigin)}/guide/our-story/" rel="noopener">${isEn ? "Developer story" : "开发者故事"}</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" aria-labelledby="tool-title">
-      <div class="tool-callout">
-        <div>
-          <p class="eyebrow">${isEn ? "Free Web Utility" : "免费网页小工具"}</p>
-          <h2 id="tool-title">${isEn ? "Pet Resting Respiratory Rate (SRR) Timer" : "宠物静息呼吸频率（SRR）30 秒计时器"}</h2>
-          <p>${isEn
-            ? "Count your sleeping cat or dog's breaths directly in the browser with one thumb. Supports 15s / 30s / 60s presets, dark mode for night checks, and zero data upload."
-            : "打开浏览器就能用大拇指轻点计数，支持 15 / 30 / 60 秒档位、夜间深色模式与本次会话均值，纯本地计算、不上传任何数据。"}</p>
-        </div>
-        <a class="btn btn-primary" href="${srrHref}">${isEn ? "Open Timer" : "立即使用"} →</a>
-      </div>
-    </section>
-
-    <section class="section" aria-labelledby="principles-title">
-      <div class="section-header">
-        <p class="eyebrow">${isEn ? "How We Build" : "产品原则"}</p>
-        <h2 id="principles-title">${isEn ? "Three commitments behind every release" : "我们坚持的三件事"}</h2>
-      </div>
-      <div class="grid-3">
-        <article class="mini-card">
-          <span class="index">01</span>
-          <h3>${isEn ? "Your data stays yours" : "数据首先属于你"}</h3>
-          <p>${isEn
-            ? "Private pet health records live on your device and optionally in your own iCloud—never sold, never used to train ads."
-            : "宠物健康档案保存在你的设备和私人 iCloud 中，核心备份与导出能力永远免费，不把用户数据锁进封闭后台。"}</p>
-        </article>
-        <article class="mini-card">
-          <span class="index">02</span>
-          <h3>${isEn ? "Honest boundaries" : "克制与清晰边界"}</h3>
-          <p>${isEn
-            ? "Observation tools are labeled clearly as non-medical helpers, with complete audit trails and timestamps on every entry."
-            : "辅助观察工具明确标注非医疗诊断边界；每条记录保留时间、来源和修改历史，减少焦虑、增强判断依据。"}</p>
-        </article>
-        <article class="mini-card">
-          <span class="index">03</span>
-          <h3>${isEn ? "Built for the long haul" : "为长期照护而设计"}</h3>
-          <p>${isEn
-            ? "Fast offline workflows, calm typography, and zero bloat—crafted to remain dependable years into your pet's life."
-            : "轻量、快速、离线可用，不靠堆砌指标博眼球，而是陪你稳定走过宠物相伴的很多年。"}</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="section" aria-labelledby="contact-title">
-      <div class="card contact-card">
-        <div>
-          <p class="eyebrow">${isEn ? "Contact & Press" : "联系与合作"}</p>
-          <h2 id="contact-title">${isEn ? "Get in touch with WongKoo" : "与 WongKoo 工作室联系"}</h2>
-          <p>${isEn
-            ? "Questions, media inquiries, app review coverage, or product feedback are welcome. For Petter Days data support, visit the official support page first."
-            : "欢迎产品交流、媒体评测、博主合作与反馈建议。如需 Petter Days 使用帮助，也可先查看官网支持页。"}</p>
-        </div>
-        <div class="contact-links">
-          <a class="btn btn-primary" href="mailto:${esc(contactEmail)}">${isEn ? "Send Email" : "发送邮件"}</a>
-          <a class="btn btn-secondary" href="${esc(githubURL)}" rel="noopener">GitHub</a>
-        </div>
-      </div>
-    </section>
-  </main>
-  ${footerHtml({ lang })}
-</body>
-</html>
-`;
+  return headHtml({
+    lang: isEn ? "en" : "zh-Hans", title, description, canonical, alternates,
+    jsonLd, studio: true, moduleScript: "/assets/studio.js", ogImage: `${origin}/assets/brand/zhenhui-wang.jpg`
+  }) + studioHome({
+    lang, name:esc(brandName), github:esc(githubURL), store:esc(storeHref),
+    product:esc(petterDays.siteOrigin) + (isEn ? "/en" : ""),
+    email:esc(contactEmail), icp:esc(icpNumber)
+  });
 }
 
 function renderSrr(lang) {
@@ -366,7 +230,7 @@ function renderSrr(lang) {
       priceCurrency: "USD",
     },
     publisher: {
-      "@type": "Organization",
+      "@type": "Person",
       name: brandName,
       url: `${origin}/`,
     },
@@ -558,7 +422,7 @@ function renderChannelPage(channel) {
       </div>
       <div class="go-meta">
         <a href="/tools/srr/">免费呼吸计时器</a>
-        <a href="/">WongKoo 工作室</a>
+        <a href="/">${esc(brandName)}</a>
         <a href="${esc(petterDays.siteOrigin)}/privacy/" rel="noopener">隐私设计</a>
       </div>
     </section>
@@ -582,7 +446,7 @@ function renderNotFound() {
     <section class="hero">
       <p class="eyebrow">404</p>
       <h1>这里没有找到你要的页面。</h1>
-      <p class="lead">链接地址可能已变更。你可以返回 WongKoo 首页、打开免费的静息呼吸计时器，或直接前往 Petter Days 下载入口。</p>
+      <p class="lead">链接地址可能已变更。你可以返回 ${esc(brandName)} 首页、打开免费的静息呼吸计时器，或直接前往 Petter Days 下载入口。</p>
       <div class="actions">
         <a class="btn btn-primary" href="/">返回首页</a>
         <a class="btn btn-secondary" href="/tools/srr/">呼吸计时器</a>
@@ -639,14 +503,15 @@ await writePage("sitemap.xml", sitemap);
 // 6. llms.txt
 const llmsTxt = `# ${brandName}
 
-> Independent software studio founded by ${founder}. We build quiet, local-first tools that respect user privacy.
+> Independent developer of iOS apps and small web tools.
 
 ## Flagship Product
 - [${petterDays.name}](${petterDays.siteOrigin}/): Local-first pet health & daily care tracking app for iPhone and iPad (no account required, free full backup/restore/export, optional iCloud family sync).
 - [App Store Download](${storeBaseURL}): Official iOS & iPadOS App Store listing (ID ${petterDays.appStoreAppleID}).
 - [Petter Days Full Documentation Index](${petterDays.siteOrigin}/llms.txt): Multilingual guides, NFC tutorials, privacy policy, and developer story.
 
-## Free Browser Utility
+## Free Browser Tools
+- [Pet Town](${origin}/town/) (中文) — pet ID cards, age comparison, measurements, voting and games.
 - [Pet Resting Respiratory Rate (SRR) Timer (中文)](${origin}/tools/srr/): Client-side breath counter for sleeping cats and dogs. Zero upload, zero cookies.
 - [Pet Resting Respiratory Rate (SRR) Timer (English)](${origin}/en/tools/srr/): English version of the sleeping respiratory rate counter.
 

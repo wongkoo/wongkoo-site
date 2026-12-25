@@ -27,9 +27,9 @@ export function formatResultText({ lang = "zh", species = "cat", bpm = 0, count 
   const speciesLabel = isEn ? (species === "dog" ? "Dog" : "Cat") : (species === "dog" ? "狗狗" : "猫咪");
   const stamp = timestamp ? ` (${timestamp})` : "";
   if (isEn) {
-    return `Pet Resting Respiratory Rate${stamp}: ${bpm} breaths/min (${speciesLabel}, ${count} taps in ${durationSec}s) — Measured via wongkoo.group/tools/srr/`;
+    return `Pet Resting Respiratory Rate${stamp}: ${bpm} breaths/min (${speciesLabel}, ${count} taps in ${durationSec}s) — Measured with the SRR timer by Zhenhui wang`;
   }
-  return `宠物静息呼吸频率${stamp}：${bpm} 次/分（${speciesLabel}，${durationSec} 秒内记录 ${count} 次）—— 由 wongkoo.group/tools/srr/ 辅助记录`;
+  return `宠物静息呼吸频率${stamp}：${bpm} 次/分（${speciesLabel}，${durationSec} 秒内记录 ${count} 次）—— 使用 Zhenhui wang 的呼吸计时器记录`;
 }
 
 function copyText(text) {

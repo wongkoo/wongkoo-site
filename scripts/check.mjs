@@ -48,7 +48,11 @@ const requiredFiles = [
   "assets/styles.css",
   "assets/go.js",
   "assets/srr.js",
-  "assets/brand/wongkoo-mark.svg",
+  "assets/brand/zw.svg", "assets/brand/zw-180.png", "assets/brand/zw-32.png",
+  "assets/brand/zhenhui-wang.jpg", "assets/fonts/OFL.txt",
+  "assets/studio.css", "assets/studio.js", "assets/sculpture.js",
+  "assets/brand/form-0.webp", "assets/brand/form-1.webp", "assets/brand/form-2.webp",
+  "assets/fonts/space-grotesk.woff2",
   "assets/brand/petterdays-icon.png",
   "assets/brand/petterdays-touch-icon.png",
 ];
@@ -107,6 +111,17 @@ for (const file of htmlFiles) {
   const rel = file.slice(dist.length + 1);
   const html = await readFile(file, "utf8");
 
+  const content = html.replace(/https?:\/\/[^"<>\s]+/g, "");
+  assert.doesNotMatch(content, /WongKoo/i, "Unexpected old brand on "+rel);
+  assert.ok(html.includes('property="og:site_name" content="Zhenhui wang"'));
+  if (rel === "index.html" || rel === "en/index.html") {
+    assert.ok(html.includes(`property="og:image" content="${config.origin}/assets/brand/zhenhui-wang.jpg"`));
+    assert.ok(html.includes('name="twitter:card" content="summary_large_image"'));
+    assert.ok(html.includes('src="/assets/studio.js"'));
+    for (const id of ["poster", "mesh", "motion", "prev", "next", "work", "lab", "about"]) {
+      assert.ok(html.includes(`id="${id}"`), `Missing ${id} in ${rel}`);
+    }
+  }
   // No inline event handlers
   assert.ok(!/\son[a-z]+\s*=/i.test(html), `Inline event handler found in ${rel}`);
   // No inline style attributes
