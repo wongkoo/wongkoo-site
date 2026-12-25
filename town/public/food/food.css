@@ -1,0 +1,108 @@
+.food.wrap {
+  --ink: #223b33;
+  --muted: #60726b;
+  --line: #dae0d6;
+  --green: #175c48;
+  --paper: #fffefa;
+  --label: 5.6rem;
+  --gap: 12px;
+  font-variant-numeric: tabular-nums;
+  max-width: 1020px;
+  padding-top: clamp(18px, 4vw, 48px);
+  padding-bottom: 64px;
+  color: var(--ink);
+}
+.food :where(h1,h2,p) { margin:0 }
+.food h1,.food h2,.food-grid b { font-family: var(--rounded); font-weight: 800; line-height: 1.25 }
+.food-intro,.food-tools,.food-ration,.food-input { display:flex; align-items:center }
+.food-intro { justify-content:space-between; margin-bottom: 24px }
+.food-intro h1 { font-size: clamp(36px, 5vw, 56px); letter-spacing:-.03em }
+.food-intro p { color:var(--muted); margin-top:8px; font-size:clamp(15px, 2vw, 18px); line-height:1.55 }
+.food-intro img { width:clamp(92px, 21vw, 170px); height:auto; flex:none; margin-right:2% }
+.food-layout { display:grid; grid-template-columns:minmax(0, 1.17fr) minmax(0, 1fr); gap:24px; align-items:start }
+.food-entry,.food-ticket { border:1px solid #e0e4dc; border-radius:26px; background:var(--paper); box-shadow:0 5px 0 #e8e9df; padding:28px; min-width:0 }
+.food-tools { gap:14px; margin-bottom:14px }
+.food-tools h2 { font-size:22px; margin-right:auto }
+.food-tools button { background:none; border:0; color:var(--green); font: inherit; font-size:14px; font-weight:600; padding:10px 0; cursor:pointer }
+.food-tools button:hover { text-decoration:underline }
+.food-grid,.food-ration { display:grid; grid-template-columns:var(--label) repeat(2,minmax(0, 1fr)); align-items:center; gap:var(--gap); font-size:15px; font-weight:600 }
+.food-grid b { text-align:center; font-size:17px; justify-self:center; border-radius:18px; padding:5px 16px; transform:rotate(-2deg) }
+.food-a { background:#ffe2c8; color:#873f1f }
+.food-grid .food-b { background:#d2ebdd; color:#175c48; transform:rotate(2deg) }
+.food-input { width:100%; height:47px; background:#fff; border:1px solid #ccd6ce; border-radius:13px; gap:4px; padding: 0 12px; color:var(--muted); font-size:14px; font-weight:500 }
+.food-input:focus-within { outline:2px solid var(--green); outline-offset:1px }
+.food-input:has([aria-invalid=true]) { outline:2px solid #aa4129; outline-offset:0 }
+.food-input input,.food-input select { background:none; outline:none; border:0; border-radius:0; font:inherit; font-size:16px; padding:0; height:100% }
+.food-input input { width:0; min-width:0; flex:1; font-weight:650; color:var(--ink) }
+.food-input input::placeholder { color:#82928b; font-size:14px; font-weight:400 }
+.food-input select { cursor:pointer; color:var(--green); font-weight:600; margin-right:-6px }
+.food-input select:focus-visible { text-decoration:underline }
+.food-ration { padding-top:18px; margin:18px 0 12px; border-top:1px dashed #c6cfc5 }
+.food-ration label { grid-column:span 2 }
+.food-ration label span { display:block; font-size:13px; color:var(--muted); font-weight:400; margin-top:4px }
+.food-note,.food #message,.food #share-state,.food-method p { font-size:13px; line-height:1.6; color:var(--muted) }
+.food #message { color:var(--green); min-height:1.6em; font-weight:600 }
+.food #message.error { color:#a13c21 }
+.food-note { margin-top:6px }
+.food-ticket { background:var(--green); padding:0; border:0; overflow:hidden }
+.food-decision { text-align:center; padding:28px 16px; color:white; position:relative; background:radial-gradient(circle at 16% 64%, #ffd17b 2px, transparent 3px),radial-gradient(circle at 85% 35%, #ffc18f 2px, transparent 3px) }
+.food-decision::before,.food-decision::after { content:'✦'; position:absolute; color:#ffd382; top:23%; left:10%; font-size:23px; transform: rotate(-10deg) }
+.food-decision::after { top:53%; right:10%; left:auto; transform:rotate(13deg) }
+.food-decision h2 { font-size:clamp(28px, 4vw, 36px); color:white }
+.food-decision p { margin-top:6px; color:#ffdfa7; font-size:18px; font-weight:650 }
+.food-summary { padding:24px 24px 18px; position:relative; background:#fffdf4 }
+.food-summary::before { content:''; position:absolute; top:-6px; left:0; right:0; height:7px; background:radial-gradient(circle at 50% 100%,#fffdf4 6px,transparent 6.5px) 0 0/14px 7px repeat-x }
+.food-summary .food-grid { --label:4.6rem; text-align:center; row-gap:16px }
+.food-summary .food-grid div { color:var(--muted); text-align:left; font-weight:500 }
+.food-summary .food-grid span { overflow-wrap:anywhere }
+.food-summary .food-grid #kgA,.food-summary .food-grid #kgB { color:var(--green); font-size:clamp(18px, 2.1vw, 23px); letter-spacing:-.03em; font-weight:800 }
+.food #share { display:flex; justify-content:center; align-items:center; gap:8px; margin:24px 0 8px; width:100% }
+.food #share:disabled { opacity:.45; cursor:default }
+.food #share-state { text-align:center; min-height:1.6em }
+.food-method { font-size:15px; margin:26px 0 0; padding:0 4px }
+.food-method summary { cursor:pointer; padding:8px 0; font-weight:600 }
+.food-method p { margin-top:6px; font-size:14px }
+@media(max-width:950px) {
+  .food.wrap { --gap:9px; --label:4.6rem }
+  .food-entry,.food-summary { padding:20px }
+  .food-layout { gap:16px }
+  .food-input { padding:0 9px }
+  .food-grid,.food-ration { font-size:14px }
+}
+@media(max-width:790px) {
+  .food.wrap { max-width:550px }
+  .food-intro { margin-bottom:16px }
+  .food-intro img { margin-right:0 }
+  .food-intro p { font-size:14px; margin-top:5px }
+  .food-layout { grid-template-columns:minmax(0,1fr); gap:20px }
+  .food-tools { margin-bottom:6px }
+  .food-tools h2 { font-size:19px }
+  .food-entry,.food-summary { padding:14px 16px 18px }
+  .food-entry,.food-ticket { border-radius:20px }
+  .food-grid b { font-size:16px; padding:4px 14px }
+  .food-ration { margin-top:14px; padding-top:14px }
+  .food-decision { padding:22px 16px }
+  .food-decision p { font-size:17px }
+  .food-summary { padding-top:20px }
+  .food-summary .food-grid #kgA,.food-summary .food-grid #kgB { font-size:20px }
+}
+@media(max-width:400px) {
+  .food.wrap { --label:3.9rem; --gap:8px }
+  .food-input { padding:0 7px; gap:1px }
+  .food-intro h1 { font-size:32px }
+  .food-intro img { width:85px }
+  .food-input select { font-size:14px }
+  .food-ration label span { font-size:12px }
+  .food-summary .food-grid { --label:4rem }
+}
+@media(max-width:355px) {
+  .food.wrap { --label:3.45rem; --gap:6px }
+  .food-entry,.food-summary { padding-left:10px; padding-right:10px }
+  .food-intro img { width:72px }
+  .food-tools { gap:10px }
+  .food-tools h2 { font-size:17px }
+  .food-input { padding:0 5px }
+  .food-input select { margin-right:-3px }
+  .food-grid,.food-ration { font-size:13px }
+  .food-summary .food-grid #kgA,.food-summary .food-grid #kgB { font-size:17px }
+}

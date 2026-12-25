@@ -1,0 +1,49 @@
+.game{margin-block:clamp(16px,4vw,50px);text-align:center;display:grid;align-items:center;justify-items:center}
+.match{width:min(100%,680px);border-radius:34px;background:#eae6fa;padding:46px 24px;box-shadow:0 7px 0 #ddd6f1}
+.match h1,.match h2{font-size:clamp(28px,5vw,40px);letter-spacing:-.025em}
+.match p{margin:16px 0 26px;color:#494e54;line-height:1.8;font-size:17px}
+.lineup{position:relative;display:flex;justify-content:center;align-items:end;max-width:380px;margin:0 auto 16px}
+.lineup>span{width:35%;position:relative}
+.lineup>span:first-child{transform:rotate(-14deg)}
+.lineup>span:last-child{transform:rotate(12deg)}
+.lineup>span:nth-child(2){width:44%;margin:0 -7%;z-index:1}
+.lineup::after,.winner::before,.winner::after{content:'';position:absolute;background:#ef9053;clip-path:polygon(50% 0,65% 38%,100% 50%,65% 62%,50% 100%,35% 62%,0 50%,35% 38%);width:23px;height:34px;top:0;right:21%}
+#rival{width:fit-content;margin:-8px auto 22px;font:700 17px/1.4 var(--rounded);color:#624796}
+#begin{gap:22px;font-size:18px;min-height:54px;padding-inline:34px}
+#play{width:min(100%,492px,calc(100svh - 198px));min-width:min(100%,288px);scroll-margin-top:22px}
+.round-top{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:18px}
+.round-top h2{font-size:24px}
+.round-top span{font-variant-numeric:tabular-nums;font-size:20px;font-weight:700;color:#674c99}
+.progress{display:flex;gap:6px;margin:14px 0 20px}
+.progress i{background:#dfded9;height:7px;border-radius:9px;flex:1}
+.progress .done{background:#8b75bb}
+#grid{background:#eae6fa;border-radius:26px;padding:clamp(9px,3vw,18px);box-shadow:0 6px 0 #dbd5f0;display:grid;grid-template-columns:repeat(var(--side),1fr);gap:3px}
+#grid button{aspect-ratio:1;display:grid;place-items:center;min-width:0;position:relative;border-radius:22%;transition:background .17s,transform .17s}
+#grid button:focus-visible{outline-offset:0}
+#grid svg{width:98%;pointer-events:none}
+#grid .miss{background:#ffc4ba}
+#grid .match-cat{background:#a4e2b2;transform:scale(1.05)}
+#grid .miss::after,#grid .match-cat::after{content:'×';position:absolute;right:0;bottom:1px;width:22px;height:22px;color:#fff;border-radius:50%;background:#a6402a;font:700 17px/22px system-ui}
+#grid .match-cat::after{content:'✓';background:#175c48;font-size:14px}
+#remark{min-height:28px;margin-top:22px;font:700 17px/1.4 var(--rounded)}
+#abandon{padding:10px 15px;color:#59695e;font-size:14px}
+.winner{width:132px;display:block;position:relative;margin:0 auto 4px}
+.winner::before{left:-26px;top:35px}
+.winner::after{right:-15px}
+.time{font:700 44px/1.3 var(--rounded);color:#694b9c;margin-block:10px}
+.match #record{margin:0 0 12px}
+#found{display:inline-block;padding:5px 0;font-weight:600;color:#235542;border-bottom:1px dashed}
+.repeat{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:26px}
+#message{font-size:14px;margin:12px auto 0}
+#message:empty{margin:0}
+@media(max-width:540px){
+  .game{margin:20px auto 32px;flex:0 0 auto}
+  .match{padding:45px 18px;border-radius:28px}
+  .match p{font-size:15px}
+  .lineup{margin-bottom:12px}
+  #finish{padding:28px 14px}
+  .repeat .btn{padding:12px 19px}
+  #found{font-size:15px}
+  .round-top h2{font-size:22px}
+}
+@media(hover:hover){#grid button:not(.miss,.match-cat):hover{background:#f8f6ff90}}

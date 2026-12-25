@@ -1,13 +1,14 @@
 # WongKoo Studio Site (`wongkoo.group`)
 
-`wongkoo.group` 的独立静态站点源码，托管目标为 **Cloudflare Pages**，与阿里云上海 ECS（仅用于 `pd-feedback.wongkoo.group` 及未来的 `pd-telemetry.wongkoo.group` 后端接口）彻底物理隔离。
+`wongkoo.group` 工作室站点托管在 **Cloudflare Pages**，与阿里云上海 ECS 上的 App 服务分开部署。
 
-包含三大核心模块：
+网站包含四个主要部分。
 1. **WongKoo 独立工作室门户首页**（中 / 英双语）：展示旗舰作品 [Petter Days](https://petterdays.app/)，内嵌 `Organization` / `WebSite` / `SoftwareApplication` JSON-LD、Smart App Banner 与 `llms.txt`。
 2. **社媒推广短链 & 内置浏览器防拦截中转页**：支持自动识别微信、小红书、抖音、QQ、微博、支付宝内置浏览器并弹出右上角打开 Safari 引导；非内置 iOS 浏览器自动拉起 App Store，并统一带上 Apple Campaign 归因参数。
 3. **免费宠物静息呼吸频率（SRR）网页计时器**（`/tools/srr/` 与 `/en/tools/srr/`）：纯本地计算、支持 15/30/60 秒、支持深色模式与键盘空格键、零上传零 Cookie，底部自然引导下载 Petter Days。
+4. **[宠物小镇](https://wongkoo.group/town/)** 可从中文首页进入，也可以直接打开 [深夜开发部](https://wongkoo.group/town/join/)、[时间研究所](https://wongkoo.group/town/age/)、[皇家裁缝铺](https://wongkoo.group/town/tailor/) 和 [宠物法庭](https://wongkoo.group/town/court/)。
 
-无任何外部 npm 依赖，无 Cookie、无第三方分析或字体 CDN，遵循严格 CSP。
+构建会把 `town/public/` 复制到 `dist/town/`。小镇各页的规范网址指向 `https://petterdays.app/town/` 下的对应页面，工作室站点地图只列出原有工作室页面。宠物法庭的投票使用同源 `/api/jury` 接口，静态预览服务不运行 Pages Functions。
 
 ---
 
@@ -23,9 +24,15 @@ npm run preview  # 启动本地预览（默认 http://127.0.0.1:4174/，支持 P
 
 ---
 
+## 同步小镇
+
+`town/` 与 `functions/api/jury/` 是从 App 仓库 `projects/website/` 导入的完整快照。功能与素材只维护一份。修改源站后在这里运行 `npm run sync:town`，也可以通过 `npm run sync:town -- /path/to/app/projects/website` 指定来源。导入前和构建检查时都验证 `town-snapshot.json`，防止覆盖本地编辑。快照和摘要一同提交，因此 Pages 构建不需要访问其他仓库。
+
+第一次部署前将两个项目的生产 D1 变量 `TOWN_JURY` 绑定到同一库，在该库执行 `town/jury-schema.sql`。路由清单仅开放两个法庭接口。与官网一起验收用源站的 `npm run preview:town`。工作室站下载来源为 wk_ 加玩法名，微信引导页为 wk_wx_ 加玩法名。原有无参数的微信引导页仍使用 wk_wx。
+
 ## 推广短链与 Apple Campaign 归因速查表
 
-所有下载链接均使用公开的 App Store Provider Token `117877977` 与 Apple ID `6802897091`，结果可在 **App Store Connect → 分析 → 用户获取 → 营销活动** 中查看。
+工作室首页、计时器和推广短链使用公开的 App Store Provider Token `117877977` 与 Apple ID `6802897091`，结果可在 **App Store Connect → 分析 → 用户获取 → 营销活动** 中查看。
 
 | 推广短链 | 重定向 / 页面 | Campaign Token (`ct`) | 适用场景 |
 | :--- | :--- | :--- | :--- |

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="script-src 'self'; connect-src 'self'">
+  <link rel="canonical" href="https://petterdays.app/town/join/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>深夜开发部招聘中 · Petter Days</title>
+  <meta name="description" content="替你家毛孩子面试三道题，领专属工牌。第一晚的任务是哄人类下班，工资按罐结算。">
+  <link rel="stylesheet" href="/town/assets/base.css">
+  <link rel="stylesheet" href="./join.css">
+  <script defer src="/town/assets/qr.js"></script>
+  <script defer src="/town/assets/links.js"></script>
+  <script defer src="/town/assets/base.js"></script>
+  <script defer src="/town/assets/poster.js"></script>
+  <script defer src="./join.js"></script>
+</head>
+<body data-page="join">
+<header id="site-header"></header>
+<main class="wrap" id="join">
+  <div class="office">
+    <div class="scene">
+      <img src="/town/assets/story-midnight-build.webp" alt="夜深了，乔治和饼干在台灯下守着键盘">
+      <span><i></i><b id="state-label">正在招聘</b></span>
+    </div>
+    <div class="intro">
+      <h1>深夜开发部招新啦！</h1>
+      <p>替它答三道题，领张工牌。今晚跟乔治和饼干一起，哄不肯下班的人类去睡觉。</p>
+    </div>
+  </div>
+  <section class="panel" id="apply">
+    <label for="pet">应聘者大名</label>
+    <input id="pet" type="text" placeholder="不填就让乔治来面试" maxlength="16" autocomplete="off" enterkeyhint="done">
+    <fieldset>
+      <legend>工牌用哪张照片？</legend>
+      <div class="portraits">
+        <button type="button" data-pet="cat" aria-pressed="true"><img id="cat" src="/town/assets/cat-sitting-v3.svg" alt="">乔治</button>
+        <button type="button" data-pet="dog" aria-pressed="false"><img id="dog" src="/town/assets/dog-sitting.svg" alt="">饼干</button>
+        <button type="button" id="choose" data-pet="photo" aria-pressed="false">
+          <span id="custom">
+            <svg viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 9h3l2-3h8l2 3h3a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V13a4 4 0 0 1 4-4Z"/><circle cx="16" cy="18" r="5"/>
+            </svg>
+          </span>
+          <img id="mine" alt="" hidden><span id="choose-label">选照片</span>
+        </button>
+      </div>
+    </fieldset>
+    <input type="file" id="upload" accept="image/*" hidden>
+    <p class="subtle" id="privacy" role="status">照片只在这台设备上处理，不会上传。</p>
+    <button class="btn" id="start">开始面试 <span aria-hidden="true">→</span></button>
+  </section>
+  <section class="panel" id="quiz" hidden>
+    <div id="stage"><span id="round"></span><div class="meter" aria-hidden="true"><i></i><i></i><i></i></div></div>
+    <h2 id="challenge" tabindex="-1"></h2>
+    <div id="choices"></div>
+    <button id="back" class="quiet">← 返回上一题</button>
+  </section>
+  <section class="panel" id="shift" hidden>
+    <div class="shift-info"><span id="shift-time"></span><span id="shift-position"></span></div>
+    <h2 id="shift-title" tabindex="-1"></h2>
+    <p id="brief"></p>
+    <div class="shift-actions" id="moves"></div>
+    <button class="quiet" id="step-back">← 回到工牌</button>
+  </section>
+  <section class="panel result" id="offer" hidden>
+    <h2 id="success" tabindex="-1">今晚就来上班！</h2>
+    <p class="subtle" id="offer-line">试用期三秒，已过。第一份任务已到。</p>
+    <img id="badge" class="poster-art" role="button" tabindex="0" aria-haspopup="dialog" alt="">
+    <p class="subtle poster-tip">点开大图，长按图片保存工牌</p>
+    <button class="btn" id="accept" disabled>领任务 · 哄人类下班 →</button>
+    <div class="controls">
+      <button class="btn secondary" id="save" disabled>查看大图</button>
+      <button class="btn secondary" id="share" disabled>邀请朋友面试</button>
+    </div>
+    <p class="subtle feedback" role="status" id="notice"></p>
+    <button class="quiet" id="again">再面试一次</button>
+    <aside class="pd-next"><a href="https://petterdays.app/guide/pet-stickers/" target="_blank" rel="noopener noreferrer">想把它的表情做成贴纸？<br><strong>看看 Petter Days 的贴纸玩法 ↗</strong></a></aside>
+  </section>
+  <section class="panel result" id="paid" hidden>
+    <h2 id="pay-title" tabindex="-1"></h2>
+    <p class="subtle" id="pay-line"></p>
+    <img id="pay" class="poster-art" role="button" tabindex="0" aria-haspopup="dialog" alt="">
+    <p class="subtle poster-tip">点开大图，长按图片保存工资单</p>
+    <button class="btn" id="relay">请朋友接班 →</button>
+    <p class="subtle feedback" role="status" id="relay-notice"></p>
+    <div class="controls">
+      <button class="btn secondary" id="save-pay">工资单大图</button>
+      <button class="btn secondary" id="promotion">看升级工牌</button>
+    </div>
+    <p class="subtle" id="handoff"></p>
+    <button id="restart" class="quiet">换一位应聘者</button>
+  </section>
+</main>
+<footer id="site-footer"></footer>
+</body>
+</html>

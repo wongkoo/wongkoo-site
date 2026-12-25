@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="script-src 'self'; connect-src 'self'">
+  <link rel="canonical" href="https://petterdays.app/town/coats/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>猫咪花色图鉴 · Petter Days</title>
+  <meta name="description" content="按毛色和花纹逛猫咪图鉴。看看三花和玳瑁怎么分，虎斑还有哪些不同的纹路。">
+  <link rel="icon" href="/town/assets/favicon.png">
+  <link rel="stylesheet" href="/town/assets/base.css">
+  <link rel="stylesheet" href="/town/coats/coats.css">
+  <script src="/town/assets/qr.js" defer></script>
+  <script defer src="/town/assets/links.js"></script>
+  <script src="/town/assets/base.js" defer></script>
+  <script src="/town/assets/poster.js" defer></script>
+  <script src="/town/coats/cats.js" defer></script>
+  <script src="/town/coats/coats.js" defer></script>
+</head>
+<body data-page="coats">
+  <header id="site-header"></header>
+  <main class="wrap atlas">
+    <div class="atlas-heading">
+      <h1>猫咪花色图鉴</h1>
+      <button id="surprise" type="button">
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(12 12 12)" fill="currentColor"><rect x="3" y="3" width="18" height="18" fill="none" rx="5" stroke="currentColor" stroke-width="1.8"/><circle cx="8" cy="8" r="1.6"/><circle cx="16" cy="16" r="1.6"/><circle cx="12" cy="12" r="1.6"/></g></svg>
+        随机遇见
+      </button>
+    </div>
+    <p class="atlas-intro">选个颜色，再看看身上的花纹。哪只最像你家那位？</p>
+    <section id="filters" aria-label="按特征筛选"></section>
+    <div class="atlas-count"><span id="results" role="status"></span><button type="button" id="reset" hidden>清空筛选</button></div>
+    <section class="atlas-grid" id="cards" aria-label="花色列表"></section>
+    <noscript>打开浏览器的 JavaScript 后，就可以看插画、按颜色和花纹找猫了。</noscript>
+    <details class="atlas-source">
+      <summary>花色怎么看？</summary>
+      <p>花色说的是毛的颜色和图案。像「橘猫」「奶牛猫」都是日常昵称，不能靠花色判断猫的品种和性格。</p>
+      <p>看图时也别忘了瞧瞧身上。比如两只虎斑的脸很像，身体两侧却可能一只带条纹，一只带漩涡。这里选了 15 个常见例子，同一只猫也可能符合多种描述。</p>
+      <p>资料参考（英文）</p>
+      <ul>
+        <li><a href="https://cfa.org/coat-color-descriptions/" target="_blank" rel="noopener noreferrer">CFA · 猫的毛色与图案 ↗</a></li>
+        <li><a href="https://cfa.org/cat-talk/domestic-cat-patterns-2-tabby/" target="_blank" rel="noopener noreferrer">CFA · 虎斑的四种纹路 ↗</a></li>
+        <li><a href="https://www.cats.org.uk/cats-blog/why-are-cats-different-colours" target="_blank" rel="noopener noreferrer">Cats Protection · 为什么猫有不同的颜色 ↗</a></li>
+      </ul>
+    </details>
+  </main>
+  <dialog id="profile" aria-labelledby="cat-title">
+    <button id="close-cat" aria-label="关闭详情" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+    <div id="profile-content"></div>
+    <div class="profile-actions">
+      <button class="btn secondary" id="another" type="button">再看一只</button>
+      <button class="btn" id="print-coat" type="button">生成图鉴卡</button>
+    </div>
+    <button type="button" class="pd-text-action" id="share-coat">分享这款花色的链接 ↗</button>
+    <p class="share-feedback" role="status"></p>
+  </dialog>
+  <footer id="site-footer"></footer>
+</body>
+</html>

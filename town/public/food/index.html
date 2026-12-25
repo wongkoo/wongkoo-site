@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="script-src 'self'; connect-src 'self'">
+  <link rel="canonical" href="https://petterdays.app/town/food/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>宠粮比价器 · 算单价、每天花费和能吃几天 | Petter Days</title>
+  <meta name="description" content="两款猫粮或狗粮，折后哪款更划算？计入同款赠粮，算出每公斤价格、每天花费和能吃几天。">
+  <link rel="stylesheet" href="/town/assets/base.css">
+  <link rel="stylesheet" href="./food.css">
+  <script src="/town/assets/qr.js" defer></script>
+  <script defer src="/town/assets/links.js"></script>
+  <script src="/town/assets/base.js" defer></script>
+  <script src="/town/assets/poster.js" defer></script>
+  <script src="./food.js" defer></script>
+</head>
+<body data-page="food">
+  <header id="site-header"></header>
+  <main class="wrap food">
+    <div class="food-intro">
+      <div><h1>宠粮比价器</h1><p>把赠粮也算上，看看哪袋更划算。</p></div>
+      <img src="./bags.svg" alt="" width="180" height="140">
+    </div>
+    <div class="food-layout">
+      <section class="food-entry" aria-labelledby="entry-label">
+        <div class="food-tools">
+          <h2 id="entry-label">填入两款价格</h2>
+          <button id="sample" type="button">填入示例</button>
+          <button id="clear" type="button">清空</button>
+        </div>
+        <div id="matrix" class="food-grid"></div>
+        <div class="food-ration">
+          <label for="ration">每天吃多少<span>选填，填家里每天用的总量</span></label>
+          <div class="food-input"><input id="ration" inputmode="decimal" maxlength="10" placeholder="选填" autocomplete="off"><span>克</span></div>
+        </div>
+        <p id="message" role="status"></p>
+        <p class="food-note">总价按优惠后实际付的钱填。赠粮只算同款，送了好几包就填合计克数。</p>
+      </section>
+      <section class="food-ticket" aria-labelledby="verdict">
+        <div class="food-decision" aria-live="polite" aria-atomic="true">
+          <h2 id="verdict">等待输入</h2><p id="gap"></p>
+        </div>
+        <div class="food-summary">
+          <div id="result" class="food-grid"></div>
+          <button id="share" type="button" class="btn" disabled>
+            <svg width="19" height="19" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m-5 5 5-5 5 5M5 12H3v9h18v-9h-2"/></svg>
+            分享比价结果
+          </button>
+          <button id="print-price" class="pd-text-action" type="button">生成比价小票</button>
+          <p id="share-state" role="status"></p>
+        </div>
+      </section>
+    </div>
+    <details class="food-method">
+      <summary>怎么算的？</summary>
+      <p>总克数 = 每包克数 × 包数 + 同款赠粮总克数。每公斤单价 = 实付总价 ÷ 总克数 × 1,000。</p>
+      <p>预计天数 = 总克数 ÷ 每天用量。每天花费 = 实付总价 ÷ 预计天数。计算用原始数值，显示时四舍五入。</p>
+      <p>两款都按你输入的同一用量估算，只比较价格。</p>
+    </details>
+    <aside class="pd-next" id="stock"><a href="https://petterdays.app/guide/#supplies" target="_blank" rel="noopener noreferrer">买好以后，记下这笔花销和家里还剩多少粮。<br><strong>看看 Petter Days 的用品管理 ↗</strong></a></aside>
+  </main>
+  <footer id="site-footer"></footer>
+</body>
+</html>

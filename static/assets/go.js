@@ -54,11 +54,38 @@ function copyText(text) {
   });
 }
 
+const townNotes = {
+  town: "乔治和饼干还做了一款 App。给每只毛孩子单独记下吃喝、体重和护理。",
+  age: "把生日和体重记进 Petter Days，看看它这一年长大了多少。",
+  tailor: "把颈围、胸围和背长设成自定义记录，下次买衣服前翻一翻。",
+  join: "它负责陪你下班，你负责记住它的下一次驱虫和体检。",
+  court: "今天谁又多喂了一顿？和家人一起记录，翻翻今天的喂食记录。",
+  coats: "给每只猫建一份小档案，把照片和成长记录放在一起。",
+  spot: "家里有好几只猫？给它们分开记下吃喝、体重和护理。",
+  food: "记下开封日期和余量，随时看看家里还剩多少粮。",
+};
+
+export function townDownloadURL(store, channel, via) {
+  if (channel !== "wx" || !Object.hasOwn(townNotes, via)) return store;
+  const url = new URL(store);
+  url.searchParams.set("ct", "wk_wx_" + via);
+  return url.href;
+}
+
 function initGoPage() {
   const root = document.getElementById("go-root");
   if (!root) return;
 
-  const storeUrl = root.getAttribute("data-store-url") || "";
+  const original = root.getAttribute("data-store-url") || "";
+  const via = new URL(location.href).searchParams.get("via");
+  const storeUrl = townDownloadURL(original, root.dataset.channel, via);
+  const fromTown = storeUrl !== original;
+  if (fromTown) {
+    root.querySelector(".go-note").textContent = townNotes[via];
+    for (const anchor of root.querySelectorAll('a[href]')) {
+      if (anchor.href === original) anchor.href = storeUrl;
+    }
+  }
   const lang = root.getAttribute("data-lang") || "zh";
   const statusEl = document.getElementById("go-status");
   const guideEl = document.getElementById("inapp-guide");
@@ -102,6 +129,8 @@ function initGoPage() {
       ? "Petter Days is available for iPhone and iPad. You can open the App Store page or visit our website below."
       : "Petter Days 适用于 iPhone 与 iPad。你可以点击打开 App Store 页面，或先浏览官网介绍。";
   }
+
+  if (fromTown && info.isInApp && statusEl) statusEl.hidden = true;
 
   if (copyBtn) {
     const defaultLabel = copyBtn.textContent || "";

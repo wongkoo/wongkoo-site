@@ -1,0 +1,82 @@
+.age.wrap { max-width:960px; padding:clamp(12px,2.6vw,40px) 0 58px }
+.age-intro,.age-top,.age-row,.age-box,.switch,.switch button,#save { display:flex; align-items:center }
+.age-intro { justify-content:space-between; margin:0 auto 22px }
+.age-stamp,.age-row,.switch,.age-summary,#save button { font-family:var(--rounded); font-weight:700 }
+.age-stamp { display:inline-block; font-size:15px; padding:3px 14px; background:#dae9e9; color:#285b68; border-radius:20px; transform:rotate(-2deg) }
+.age h1 { margin:10px 0 6px; font-size:clamp(32px, 5.2vw, 50px); letter-spacing:-.04em }
+.age-intro p:last-child { font-size:16px; color:var(--quiet) }
+.age-clock { width:clamp(126px,21vw,196px); flex:none; position:relative; overflow:clip }
+.age-clock svg { width:72%; display:block; transform:rotate(-8deg) }
+.age-clock img { width:63%; height:auto; position:absolute; left:37%; bottom:-10% }
+.age-layout { display:grid; grid-template-columns:minmax(0,1.08fr) minmax(0,1fr); align-items:start; gap:clamp(24px,5vw,68px) }
+#age-form { background:#fffefa; border-radius:27px; border:1px solid #e1e5da; box-shadow:0 5px 0 #e9ebe2; padding:20px 26px 18px }
+.age-top { gap:16px; margin-bottom:12px }
+.age-top h2 { margin-right:auto; font-size:23px }
+.age-top button,#mode,#enlarge { color:var(--green); line-height:1.4; font-family:inherit; font-size:14px; font-weight:600; padding:10px 0 }
+.switch { padding:4px; border-radius:18px; background:#f0f1eb; gap:4px; flex:1 }
+.switch button { flex:1; padding:5px 6px; border-radius:14px; min-height:38px; justify-content:center; gap:3px; color:#536860; font-size:15px }
+.switch button[aria-pressed=true] { background:#fff; color:var(--green); box-shadow:0 2px 5px #2d41371a,inset 0 0 0 1.5px #548476 }
+.switch.pets { margin-bottom:20px }
+.pets button { font-size:17px; padding:1px 6px }
+.pets img { width:46px; height:46px }
+.age-row { margin:15px 0; gap:10px; min-height:48px }
+.age-row> :first-child { width:6.3rem; flex:none }
+.age-row small,#mode { display:block; font:500 13px/1.5 -apple-system,system-ui,sans-serif; color:var(--quiet) }
+#mode { text-decoration:underline; text-underline-offset:3px; padding:4px 0; color:var(--green) }
+#pet-age { display:flex; gap:7px; flex:1; min-width:0 }
+.age-box,.age input[type=date] { border:1px solid #cbd4cf; background:#fff; border-radius:14px; height:48px; color:var(--quiet); font:500 15px/1.2 -apple-system,system-ui,sans-serif; flex:1; white-space:nowrap; min-width:0; padding:0 12px; gap:3px }
+.age input[type=date] { width:0; color:var(--ink); font-size:16px; appearance:none }
+.age-box input { flex:1; width:0; border:none; padding:0; font-size:16px; font-weight:600; color:var(--ink); height:100%; background:transparent; outline:none; border-radius:0 }
+.age-box input::placeholder { font-size:14px; color:#798780; font-weight:400 }
+.age-box:focus-within,.age input[type=date]:focus { outline:2px solid var(--green); outline-offset:1px }
+.age-box:has([aria-invalid=true]),.age input[aria-invalid=true][type=date] { border-color:#af4928 }
+.age #error,#hint,.private,#failed { font-size:14px; line-height:1.6; margin:14px 0 9px; color:var(--quiet) }
+.age #error,#failed { color:#993915; font-weight:500 }
+.age .btn { width:100% }
+.age .private { text-align:center; font-size:13px; margin:10px 0 0 }
+.age-about { margin:20px 2px 0; color:var(--quiet); font-size:14px }
+.age-about p { margin-bottom:8px }
+.age-about summary { padding:8px 0; cursor:pointer; font-weight:600; color:var(--ink) }
+.age-about a,.age-top button:hover,#enlarge { text-decoration:underline; text-underline-offset:3px; color:var(--green) }
+.age-result { text-align:center; scroll-margin-top:16px; outline:none }
+.age-summary h2 { text-wrap:balance; font-size:clamp(21px,2.2vw,25px); color:var(--green) }
+.age-summary p { text-wrap:balance; white-space:pre-line; font:400 15px/1.6 -apple-system,system-ui,sans-serif; margin:7px 0 16px; color:var(--quiet) }
+#age-card { width:100%; height:auto; border-radius:21px; cursor:zoom-in; box-shadow:0 6px 18px #39534112; -webkit-touch-callout:default; touch-action:manipulation }
+#save { gap:12px; justify-content:center; font-size:14px; color:var(--quiet); margin:4px 0 }
+#waiting { min-height:380px; display:grid; align-content:center; justify-items:center; color:var(--quiet); background:#e5efee; border-radius:28px }
+@media(max-width:830px) {
+  #age-form { padding:15px 18px }
+  .age-row> :first-child { width:5.25rem }
+  .age-box,.age input[type=date] { padding:0 8px }
+}
+@media(max-width:735px) {
+  .age.wrap { max-width:480px }
+  .age-intro { margin-bottom:18px; position:relative }
+  .age-clock { width:94px; position:absolute; right:0; top:0 }
+  .age h1 { font-size:clamp(23px,7.1vw,34px); margin:10px 0 4px }
+  .age-stamp { font-size:14px; padding:2px 11px }
+  .age-intro p:last-child { font-size:14px }
+  .age-layout { display:flex; flex-direction:column; gap:20px }
+  .age-editor { display:contents }
+  .age-about { order:3; margin:0 2px }
+  #age-form,.age-result { width:100% }
+  .age-top h2 { font-size:21px }
+  .age-top { margin-bottom:6px }
+  .switch.pets { margin-bottom:14px }
+  .age-row { margin:11px 0 }
+  .age-result:has(#waiting:not([hidden])) { display:none }
+  .age-summary p { font-size:14px }
+}
+@media(max-width:380px) {
+  #age-form { padding:10px 12px 14px; border-radius:21px }
+  .age-top { gap:10px }
+  .age-summary h2 { font-size:19px }
+  .age-clock { width:80px }
+  .age-row { font-size:15px; gap:6px }
+  .age-row> :first-child { width:4.45rem }
+  .age-box,.age input[type=date] { padding:0 6px; gap:2px }
+  .age-box { font-size:14px }
+  .switch button { padding-inline:2px }
+  .age .btn { font-size:15px; padding-inline:10px }
+  .age .private,.age #hint { font-size:12px }
+}

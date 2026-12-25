@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="script-src 'self'; connect-src 'self'">
+  <link rel="canonical" href="https://petterdays.app/town/court/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>宠物法庭 · Petter Days</title>
+  <meta name="description" content="零食失踪，床位被占，听听毛孩子的辩护。选个案子，发张传票，请朋友当陪审员。">
+  <link rel="stylesheet" href="/town/assets/base.css">
+  <link rel="stylesheet" href="./court.css">
+  <script defer src="/town/assets/qr.js"></script>
+  <script defer src="/town/assets/links.js"></script>
+  <script defer src="/town/assets/base.js"></script>
+  <script defer src="/town/assets/poster.js"></script>
+  <script defer src="/town/coats/cats.js"></script>
+  <script defer src="./court.js"></script>
+</head>
+<body data-page="court">
+<header id="site-header"></header>
+<main class="wrap" id="court">
+  <section id="wait" class="paper" role="status">
+    <h1 id="wait-title">正在调取卷宗…</h1>
+    <p id="reason"></p>
+    <button id="retry" class="btn secondary" hidden>重试</button>
+    <a href="/town/court/" class="btn" hidden id="reopen">另开一庭</a>
+  </section>
+  <div id="room" hidden>
+    <section class="file" aria-labelledby="title">
+      <div class="evidence">
+        <img id="photo" alt="" src="/town/assets/story-snack-mystery.webp">
+        <div id="portrait" hidden></div>
+        <div class="ribbon"><span class="seal" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M2 21h11m-9-2h7m-2-8 9-9 4 4-9 9zM11 9l4 4M16 4l4 4M3 21l8-8"/>
+          </svg>
+        </span><span id="caption">宠物法庭</span></div>
+      </div>
+      <h1 id="title" tabindex="-1"></h1>
+      <div class="plea"><strong>人类起诉</strong><p id="charge"></p></div>
+      <div class="plea answer"><strong>萌宠辩护</strong><p id="defense"></p></div>
+    </section>
+    <section class="paper" id="create" hidden>
+      <h2>今天审哪桩？</h2>
+      <div id="cases" aria-label="选择案情" role="group"></div>
+      <button id="open" class="btn wide">立案，签发传票 →</button>
+      <p class="note">发传票请朋友投票。匿名计票，案件保留 24 小时。</p>
+      <p class="feedback" id="create-warning" role="status"></p>
+    </section>
+    <section class="paper" id="jury" hidden>
+      <div class="row">
+        <h2 id="question">你来判！</h2>
+        <button id="refresh" class="small" type="button">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/>
+          </svg>刷新票数
+        </button>
+      </div>
+      <p id="tally" role="status"></p>
+      <div id="options" role="group" aria-label="陪审团投票"></div>
+      <p class="feedback" id="alert" role="status"></p>
+      <div class="actions">
+        <button class="btn" id="share">请朋友投票</button>
+        <button class="btn secondary" id="summons">传票大图</button>
+      </div>
+      <button class="btn secondary wide" id="verdict" hidden>查看判决书</button>
+      <p class="feedback" id="copy" role="status"></p>
+      <p class="note"><span class="save-note">点开大图，长按保存。</span>本案匿名计票，仅供娱乐。<br>立案 24 小时后失效。</p>
+      <a class="pd-text-action" href="/town/court/">我也要开一庭 →</a>
+    </section>
+  </div>
+</main>
+<footer id="site-footer"></footer>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="script-src 'self'; connect-src 'self'">
+  <link rel="canonical" href="https://petterdays.app/town/age/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>我们什么时候同岁？猫狗年龄换算 · Petter Days 时间研究所</title>
+  <meta name="description" content="把你和猫狗的年龄放在同一条时间线上，找找你们大约同岁的那段日子，再给彼此做张纪念卡。">
+  <link rel="icon" href="/town/assets/favicon.png">
+  <link rel="stylesheet" href="/town/assets/base.css">
+  <link rel="stylesheet" href="./age.css">
+  <script defer src="/town/assets/qr.js"></script>
+  <script defer src="/town/assets/links.js"></script>
+  <script defer src="/town/assets/base.js"></script>
+  <script defer src="/town/assets/poster.js"></script>
+  <script defer src="./age.js"></script>
+</head>
+<body data-page="age">
+<header id="site-header"></header>
+<main class="wrap age">
+  <div class="age-intro">
+    <div>
+      <p class="age-stamp">时间研究所</p>
+      <h1>我们什么时候同岁？</h1>
+      <p>你长大一岁，它可能已经长大好几岁了。</p>
+    </div>
+    <div class="age-clock" aria-hidden="true">
+      <svg viewBox="0 0 146 140" fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="round">
+        <circle cx="72" cy="73" r="56" fill="#ffab78"/><circle cx="72" cy="73" r="47" fill="#fffdf2"/>
+        <path d="M72 34v5m0 68v5M33 73h5m68 0h5M56 64l16 9 17-24" stroke-width="6"/>
+        <circle cx="72" cy="73" r="5" fill="#ff9954" stroke-width="2"/>
+        <path d="M24 8v16m-8-8h16m101 6v10m-5-5h10"/>
+      </svg>
+      <img id="mascot" src="/town/assets/cat-sitting-v3.svg" width="1254" height="1254" alt="">
+    </div>
+  </div>
+  <div class="age-layout">
+    <div class="age-editor">
+      <form id="age-form" autocomplete="off" novalidate>
+        <div class="age-top">
+          <h2>关于我们</h2>
+          <button id="example" type="button">填入示例</button>
+          <button id="clear" type="button">清空</button>
+        </div>
+        <div class="switch pets" role="group" aria-label="宠物种类">
+          <button type="button" data-animal="cat" aria-pressed="true"><img src="/town/assets/cat-sitting-v3.svg" alt="">猫咪</button>
+          <button type="button" data-animal="dog" aria-pressed="false"><img src="/town/assets/dog-sitting.svg" alt="">狗狗</button>
+        </div>
+        <div class="age-row" id="sizes" hidden>
+          <span>成年体型</span>
+          <div class="switch" role="group" aria-label="成年体型">
+            <button type="button" data-size="small" aria-pressed="true">中小型</button>
+            <button type="button" data-size="large" aria-pressed="false">大型</button>
+          </div>
+        </div>
+        <div class="age-row">
+          <div><span id="pet-label">它的年龄</span>
+            <button type="button" id="mode">改填生日</button>
+          </div>
+          <div id="pet-age">
+            <label class="age-box"><input id="years" aria-label="宠物周岁数" inputmode="numeric" placeholder="0">岁</label>
+            <label class="age-box"><input id="months" aria-label="宠物额外月龄" inputmode="numeric" placeholder="0">个月</label>
+          </div>
+          <input id="birth" type="date" aria-label="它的生日" hidden>
+        </div>
+        <div class="age-row">
+          <label for="owner">你的年龄</label>
+          <label class="age-box"><input id="owner" inputmode="numeric" aria-label="你的周岁数" placeholder="已满周岁">岁</label>
+        </div>
+        <div class="age-row">
+          <label for="met">初次见面<small>选填</small></label>
+          <input id="met" type="date">
+        </div>
+        <p role="alert" id="error" hidden></p>
+        <p id="hint">这里填了一组示例，可以直接改。</p>
+        <button class="btn" type="submit">看看我们的同龄纪念卡 <span aria-hidden="true">→</span></button>
+        <p class="private">只在这台设备上计算，卡片不展示生日。</p>
+      </form>
+      <details class="age-about">
+        <summary>同岁的时间是怎么算的？</summary>
+        <p>每过一年，你长一岁。它的成长速度会随年龄改变。我们按参考表换算它的年龄，找出你们最接近同岁的阶段。比如猫咪 2 岁约相当于人的 24 岁，3 岁约相当于 28 岁。</p>
+        <p>猫参考 <a href="https://catfriendly.com/wp-content/uploads/2025/09/FelineVMA_CatAgeToHumanAge.pdf" target="_blank" rel="noreferrer">FelineVMA 与 AAHA 的猫龄表</a>（1 个月至 25 岁）。狗参考 <a href="https://www.aaha.org/wp-content/uploads/globalassets/05-pet-health-resources/nutritionalresources/hills-resources/hills-nutritional-reference-manual.pdf#page=10" target="_blank" rel="noreferrer">Hill’s 犬龄表</a>（AAHA 收录，手册第 6 页）。狗从 3 个月起算，中小型犬算到 18 岁，大型犬算到 13 岁。</p>
+        <p>两档之间按时间比例估算。你的年龄按已满周岁算，所以只能估出大致阶段。品种、体型和个体差异都会影响结果，不能据此判断健康状况或寿命。</p>
+        <p>相伴天数按本地日期计算，见面当天算第 1 天。卡片会展示年龄和已填的相伴天数，分享前请先确认。</p>
+      </details>
+    </div>
+    <div class="age-result" id="result" tabindex="-1">
+      <div role="status" class="age-summary">
+        <h2 id="moment"></h2><p id="today"></p>
+      </div>
+      <img id="age-card" width="1080" height="1440" role="button" tabindex="0" alt="我们的同龄纪念卡，点击查看大图" hidden>
+      <div id="waiting" hidden><img src="/town/assets/cat-sitting-v3.svg" width="190" height="190" alt=""><p>等你填好我们的年龄。</p></div>
+      <div id="save" hidden><button type="button" id="enlarge">查看大图</button><span>长按图片保存到相册</span></div>
+      <button type="button" class="pd-text-action" data-invite="看看你和毛孩子哪年同岁。">把年龄换算发给朋友 ↗</button>
+      <p id="failed" hidden>纪念卡暂时没有生成，请刷新后重试。</p>
+    </div>
+  </div>
+</main>
+<footer id="site-footer"></footer>
+</body>
+</html>

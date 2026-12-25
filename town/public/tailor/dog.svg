@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="588" viewBox="0 0 460 294">
+  <title>垂耳狗的量身示意</title>
+  <ellipse cx="231" cy="264" rx="178" ry="8" fill="#603421" opacity=".09"/>
+  <g fill="#edab51" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M318 103Q367 100 368 59L363 60Q350 40 369 16C388 31 425 53 428 94L421 90Q421 133 356 141Z"/>
+    <path d="M364 61Q353 40 369 16Q395 38 404 44Q397 65 371 76L373 63Z" fill="#fff3d6"/>
+    <path d="M218 155L294 208Q309 220 323 210L278 256H228Q225 240 254 236L268 214L241 207Z" fill="#af693e"/>
+    <path d="M111 167L82 235Q56 239 57 258H101L153 176Z" fill="#bb7649"/>
+    <path d="M79 106Q63 162 111 198L145 211L149 240Q127 239 125 261H177L179 202Q223 217 264 183L312 209L340 239Q320 240 319 261H369L365 206L347 177Q386 114 333 99Q296 85 232 91Q166 99 141 64Z"/>
+    <path d="M101 137Q86 188 146 210L149 240H176L179 202Q218 218 262 183Q205 181 154 132Z" fill="#fff3d6"/>
+    <path d="M265 184Q235 153 250 138" fill="none" stroke="#d18e3f" stroke-width="4"/>
+    <path d="M337 237Q319 240 317 261H369L367 227Q343 228 332 226ZM144 228L149 240Q126 238 124 261H177L179 226Z" fill="#fff7e7"/>
+    <path d="M133 261Q132 254 138 251M327 261Q327 255 331 251" fill="none" stroke="#d4bfa5" stroke-width="3"/>
+    <path d="M34 110Q28 156 57 156Q72 155 65 127Z" fill="#ee796d"/>
+    <path d="M44 97Q49 26 106 26Q148 27 152 98Q131 112 101 125Q94 153 49 130Q16 135 17 89Z"/>
+    <path d="M43 96Q51 88 72 99Q99 111 91 132Q87 151 48 130Q20 138 17 92Z" fill="#fff5dc"/>
+    <path d="M90 51C76 77 87 134 112 130Q127 130 143 111Q160 97 134 51Q107 21 90 51Z" fill="#965335"/>
+    <path d="M12 88Q24 80 39 91Q40 106 22 108Q10 107 12 88Z" fill="#2e3030"/>
+    <path d="M23 108Q34 143 67 117" fill="none" stroke="#5e3825" stroke-width="4"/>
+    <ellipse cx="67" cy="78" rx="8" ry="10" fill="#302926"/>
+    <circle cx="65" cy="75" r="3.2" fill="white"/>
+    <ellipse cx="76" cy="101" rx="11" ry="5" fill="#f19972"/>
+    <path d="M57 56L65 52" stroke="#fff1bf" stroke-width="7"/>
+  </g>
+  <g stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M161 83Q159 150 85 165" stroke="#c04430" stroke-dasharray="7 7"/>
+    <path d="M194 91Q221 144 195 205" stroke="#107369" stroke-dasharray="7 7"/>
+    <path d="M157 60H333M166 52L157 60L166 68M324 52L333 60L324 68" stroke="#74529d" stroke-width="4"/>
+    <path d="M157 60V81M335 60V97" stroke="#74529d" stroke-dasharray="3 6" stroke-width="3"/>
+  </g>
+</svg>

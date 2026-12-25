@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="588" viewBox="0 0 460 294">
+  <title>奶牛猫的量身示意</title>
+  <ellipse cx="234" cy="264" rx="175" ry="8" fill="#603421" opacity=".09"/>
+  <g fill="#394047" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M341 119C420 121 426 62 401 38Q380 19 362 39" stroke="#394047" stroke-width="29" fill="none"/>
+    <path d="M387 30Q374 26 362 39" stroke="#fff9e8" stroke-width="29" fill="none"/>
+    <path d="M285 168Q291 207 266 235Q245 236 245 257H287Q302 237 321 204L331 169ZM105 168L99 237Q80 238 80 258H119Q131 235 139 185Z" fill="#bdc0bb"/>
+    <path d="M82 128Q62 173 109 197L136 204L143 239Q128 239 125 254Q124 263 136 263H169Q173 244 175 204Q215 208 280 192L326 227L333 241Q317 243 317 261H366L352 191Q384 146 344 103Q312 80 241 89Q191 96 153 83L124 55Z" fill="#fff9ec" stroke="#eadfc5" stroke-width="2.5"/>
+    <path d="M152 84Q189 96 241 88Q316 78 345 102Q383 138 357 184Q333 186 318 150C303 115 277 126 251 141C187 179 159 140 152 84Z"/>
+    <path d="M277 189Q250 170 265 146" stroke="#dbd1bc" fill="none" stroke-width="3"/>
+    <path d="M328 240L352 238L346 197Q325 192 318 212Z"/>
+    <path d="M43 65L55 12Q60 3 94 44Q100 41 111 44L144 18Q154 13 154 83Q147 125 99 144Q45 160 32 114Q21 103 29 93Z" fill="#fffaf1" stroke="#eadfc5" stroke-width="2.5"/>
+    <path d="M43 65L55 12Q60 4 94 44L112 43L145 17Q155 12 155 85Q152 103 126 115C95 128 105 70 83 69Q57 68 44 85Q31 90 29 93Z"/>
+    <path d="M112 65Q125 43 145 31Q146 56 138 70Z" fill="#ecab99"/>
+    <path d="M109 59Q103 66 112 74" stroke="#394047" fill="none" stroke-width="7"/>
+    <path d="M21 98Q19 90 32 92L42 96Q37 105 29 106Z" fill="#dc846e"/>
+    <path d="M30 106Q46 128 55 111" fill="none" stroke="#3d3735" stroke-width="3.7"/>
+    <ellipse cx="69" cy="87" rx="8" ry="10" fill="#252a2c"/>
+    <circle cx="66" cy="84" r="3" fill="white"/>
+    <ellipse cx="81" cy="107" rx="12" ry="5.5" fill="#f2ba9d"/>
+    <path d="M71 109L18 111M71 115L26 128M70 121L38 142" stroke="#70574a" stroke-width="2.2"/>
+    <path d="M134 262Q134 254 138 252M327 261Q327 254 330 251" fill="none" stroke="#d4bfa5" stroke-width="3"/>
+  </g>
+  <g stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M160 84Q158 150 82 165" stroke="#c04430" stroke-dasharray="7 7"/>
+    <path d="M194 91Q221 144 195 204" stroke="#107369" stroke-dasharray="7 7"/>
+    <path d="M157 62H336M166 54L157 62L166 70M327 54L336 62L327 70" stroke="#74529d" stroke-width="4"/>
+    <path d="M157 62V83M338 62V100" stroke="#74529d" stroke-dasharray="3 6" stroke-width="3"/>
+  </g>
+</svg>

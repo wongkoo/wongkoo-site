@@ -2,8 +2,9 @@ import assert from "node:assert/strict";
 import { readdir, readFile, stat } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { detectInAppBrowser } from "../static/assets/go.js";
+import { detectInAppBrowser, townDownloadURL } from "../static/assets/go.js";
 import { calculateBpm, evaluateSrr, formatResultText } from "../static/assets/srr.js";
+import { checkTown } from "../town/check.mjs";
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const dist = join(root, "dist");
@@ -76,7 +77,7 @@ assert.ok(llms.includes("https://petterdays.app/llms.txt"), "llms.txt missing pe
 
 const headers = await readFile(join(dist, "_headers"), "utf8");
 assert.ok(headers.includes("Content-Security-Policy:"), "_headers missing CSP");
-assert.ok(headers.includes("connect-src 'none'"), "_headers CSP must block external connect");
+assert.match(headers, /; connect-src 'self';/, "_headers CSP must allow only same-origin connections");
 for (const ch of config.channels) {
   assert.ok(headers.includes(`/${ch.slug}/*`), `_headers missing rule for /${ch.slug}/*`);
 }
@@ -85,9 +86,18 @@ const redirects = await readFile(join(dist, "_redirects"), "utf8");
 assert.ok(redirects.includes("/srr /tools/srr/ 301"), "_redirects missing /srr");
 assert.ok(redirects.includes("/download /app/ 301"), "_redirects missing /download");
 
-// 3. Scan every generated HTML file for CSP hygiene, JSON-LD validity, local links, and campaign URLs
+// 3. The town has its own campaign rules and shared cross-site checks.
+await checkTown(new URL("../dist/", import.meta.url), "wongkoo.group");
+const studioHome = await readFile(join(dist, "index.html"), "utf8");
+for (const path of ["/town/", "/town/join/", "/town/age/", "/town/tailor/", "/town/court/"]) {
+  assert.ok(studioHome.includes(`href="${path}"`), `Missing home link: ${path}`);
+  assert.ok(await exists(join(dist, path, "index.html")), `Missing town page: ${path}`);
+}
+assert.ok(!sitemap.includes(`${config.origin}/town/`), "Town canonical URLs belong to petterdays.app");
+
+// Scan studio pages for CSP hygiene, JSON-LD validity, local links, and campaign URLs
 const allFiles = await listFiles(dist);
-const htmlFiles = allFiles.filter((f) => f.endsWith(".html"));
+const htmlFiles = allFiles.filter((f) => f.endsWith(".html") && !f.startsWith(join(dist, "town", "/")));
 assert.ok(htmlFiles.length >= 5 + config.channels.length, "Unexpectedly low HTML page count");
 
 const channelRelSet = new Set(config.channels.map((ch) => `${ch.slug}/index.html`));
@@ -182,6 +192,14 @@ assert.ok(campaignLinkCount > config.channels.length, "Expected campaign links o
   assert.equal(macChrome.isIOS, false);
 }
 
+const wxDownload = "https://apps.apple.com/app/apple-store/id6802897091?pt=117877977&ct=wk_wx&mt=8";
+for (const via of ["town", "join", "age", "tailor", "court", "coats", "spot", "food"]) {
+  assert.equal(townDownloadURL(wxDownload, "wx", via), wxDownload.replace("wk_wx", "wk_wx_" + via));
+}
+assert.equal(townDownloadURL(wxDownload, "wx", "unknown"), wxDownload);
+assert.equal(townDownloadURL(wxDownload, "wx", null), wxDownload);
+assert.equal(townDownloadURL(wxDownload, "app", "join"), wxDownload);
+
 // 5. Unit test calculateBpm, evaluateSrr, formatResultText (srr.js)
 {
   assert.equal(calculateBpm(0, 30), 0);
@@ -205,4 +223,4 @@ assert.ok(campaignLinkCount > config.channels.length, "Expected campaign links o
   assert.ok(enText.includes("28 breaths/min") && enText.includes("Dog"), "English result formatting failed");
 }
 
-console.log(`Checks passed: ${htmlFiles.length} HTML files, ${campaignLinkCount} campaign links, CSP/JSON-LD/links clean, JS unit tests green.`);
+console.log(`Checks passed: ${htmlFiles.length} studio HTML files, ${campaignLinkCount} campaign links, CSP/JSON-LD/links clean, JS unit tests green.`);

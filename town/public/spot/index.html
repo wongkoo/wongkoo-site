@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="script-src 'self'; connect-src 'self'">
+  <link rel="canonical" href="https://petterdays.app/town/spot/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>哪只猫不一样？五关找猫游戏 · Petter Days</title>
+  <meta name="description" content="在一群长得很像的小猫里找出不同的那一只。闯过五关，发给朋友挑战同一组题！">
+  <link rel="icon" href="/town/assets/favicon.png">
+  <link rel="stylesheet" href="/town/assets/base.css">
+  <link rel="stylesheet" href="./spot.css">
+  <script src="/town/assets/qr.js" defer></script>
+  <script defer src="/town/assets/links.js"></script>
+  <script src="/town/assets/base.js" defer></script>
+  <script src="/town/assets/poster.js" defer></script>
+  <script src="/town/coats/cats.js" defer></script>
+  <script src="./spot.js" defer></script>
+</head>
+<body data-page="spot">
+<header id="site-header"></header>
+<main class="wrap game">
+  <section class="match" id="splash">
+    <div class="lineup" aria-hidden="true"></div>
+    <h1>哪只猫不一样？</h1>
+    <p>每一关都混进了一只不同花色的猫。<br>找齐五只就过关，点错一次加 2 秒。</p>
+    <div id="rival" hidden></div>
+    <button class="btn" id="begin">开始找猫 <span aria-hidden="true">→</span></button>
+  </section>
+  <section id="play" aria-label="找猫游戏" hidden>
+    <div class="round-top">
+      <h2 tabindex="-1" id="round"></h2>
+      <span id="clock" role="timer">0.0 秒</span>
+    </div>
+    <div class="progress" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <div id="grid" role="group" aria-label="找出花色不同的那只猫"></div>
+    <p id="remark" role="status"></p>
+    <button id="abandon" type="button">重新开始</button>
+  </section>
+  <section class="match" id="finish" hidden>
+    <span class="winner" aria-hidden="true"></span>
+    <h2 id="title" tabindex="-1"></h2>
+    <div class="time"></div>
+    <p id="record"></p>
+    <a id="found" href="/town/coats/"></a>
+    <div class="repeat">
+      <button class="btn" id="print-score">晒成绩单</button>
+      <button class="btn secondary" id="again">换一组</button>
+    </div>
+    <button class="pd-text-action" id="compete">发链接，挑战朋友 ↗</button>
+    <p id="message" role="status"></p>
+  </section>
+</main>
+<footer id="site-footer"></footer>
+</body>
+</html>

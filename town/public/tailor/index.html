@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="script-src 'self'; connect-src 'self'">
+  <link rel="canonical" href="https://petterdays.app/town/tailor/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>皇家裁缝铺 · Petter Days</title>
+  <meta name="description" content="跟着插画给猫狗量颈围、胸围和背长，做一张能发给裁缝的尺寸卡，也看看抱起它相当于抱着几瓶水。">
+  <link rel="icon" href="/town/assets/favicon.png">
+  <link rel="stylesheet" href="/town/assets/base.css">
+  <link rel="stylesheet" href="/town/tailor/tailor.css">
+  <script src="/town/assets/qr.js" defer></script>
+  <script defer src="/town/assets/links.js"></script>
+  <script src="/town/assets/base.js" defer></script>
+  <script src="/town/assets/poster.js" defer></script>
+  <script src="/town/tailor/tailor.js" defer></script>
+</head>
+<body data-page="tailor">
+<header id="site-header"></header>
+<main class="wrap tailor">
+  <section id="studio">
+    <h1>皇家裁缝铺 <svg viewBox="0 0 62 54" aria-hidden="true"><path d="M10 40L4 10L19 22L32 4L44 22L60 10L52 40Z" fill="#f7b435"/><path d="M14 47H49" stroke="#e7a12c" stroke-width="6" stroke-linecap="round"/></svg></h1>
+    <p class="tagline">趁它还愿意站着，给陛下量个身吧。</p>
+    <div class="studio-grid">
+      <section class="table" aria-label="量身示意">
+        <div class="top-row">
+          <div role="group" aria-label="宠物种类" class="species">
+            <button type="button" data-kind="cat" aria-pressed="true">猫咪</button>
+            <button type="button" data-kind="dog" aria-pressed="false">狗狗</button>
+          </div>
+          <button type="button" id="demo">试试示例 ↗</button>
+        </div>
+        <div class="guide">
+          <img src="/town/tailor/cat.svg" id="pet" width="460" height="294" alt="侧面量身图。红线是颈围，绿线是胸围，紫线是背长。">
+          <button type="button" data-hint="neck" aria-pressed="true">颈围</button>
+          <button type="button" data-hint="chest" aria-pressed="false">胸围</button>
+          <button type="button" data-hint="back" aria-pressed="false">背长</button>
+        </div>
+        <p id="hint" role="status">颈围 · 沿平时戴项圈的位置，用软尺轻轻绕一周，别勒紧。</p>
+      </section>
+      <form id="measure" novalidate autocomplete="off">
+        <label class="subject">陛下怎么称呼？<input id="name" type="text" maxlength="16" placeholder="例如 糯米（选填）" enterkeyhint="next"></label>
+        <div class="measures">
+          <label class="neck">颈围<span><input id="neck" aria-describedby="guide-neck" type="text" required inputmode="decimal" maxlength="8" placeholder="24">cm</span></label>
+          <label class="chest">胸围<span><input id="chest" aria-describedby="guide-chest" type="text" required inputmode="decimal" maxlength="8" placeholder="38">cm</span></label>
+          <label class="back">背长<span><input id="back" aria-describedby="guide-back" type="text" required inputmode="decimal" maxlength="8" placeholder="33">cm</span></label>
+        </div>
+        <details id="bonus">
+          <summary>再量量尾巴和体重<span>选填</span></summary>
+          <div class="extras">
+            <label>尾长<span><input id="tail" type="text" inputmode="decimal" maxlength="8" placeholder="26">cm</span></label>
+            <label>体重<span><input id="weight" type="text" inputmode="decimal" maxlength="8" placeholder="4.5">kg</span></label>
+          </div>
+          <p>尾长从尾根顺着尾巴量到尾尖，别拉直。不方便就跳过。</p>
+        </details>
+        <div id="message" role="alert"></div>
+        <button type="submit" class="btn" disabled id="create">生成身体研究报告 <span aria-hidden="true">→</span></button>
+        <p class="local">只在本机生成，不上传名字和尺寸。</p>
+      </form>
+    </div>
+    <details class="how">
+      <summary>量之前，先让它自然站好。</summary>
+      <p>用软尺贴着毛量，别勒紧。它想走就先休息，改天再试。</p>
+      <p id="guide-neck">颈围 · 沿平时戴项圈的位置，用软尺轻轻绕一周，别勒紧。</p>
+      <p id="guide-chest">胸围 · 在前腿后方，找到胸部最宽的位置，围着胸口量一圈。</p>
+      <p id="guide-back">背长 · 从脖子和背部交接处，沿背脊量到尾根，不算尾巴。</p>
+      <p>这里记录的是实测尺寸。买衣服时，请核对商家的量法和尺码表。</p>
+      <a href="https://www.akc.org/expert-advice/lifestyle/measure-dog-gear/" target="_blank" rel="noopener noreferrer">参考量法 · AKC 犬用服饰指南（英文）↗</a>
+    </details>
+  </section>
+  <section id="outcome" hidden>
+    <div class="poster-paper">
+      <img id="report" width="1080" height="1440" tabindex="0" role="button" alt="点开毛孩子身体研究报告大图">
+    </div>
+    <div class="share-panel">
+      <h2 id="success" tabindex="-1">陛下，量好了！</h2>
+      <p id="summary"></p>
+      <p class="tip"><span class="save-touch">长按图片保存到相册。</span>买衣服时，记得对照商家的量法和尺码表。</p>
+      <button type="button" class="btn" id="view">查看大图</button>
+      <button type="button" class="btn secondary" id="edit">改改尺寸</button>
+      <button type="button" class="pd-text-action" data-invite="给你家毛孩子也做一份身体研究报告。">邀请朋友来量身 ↗</button>
+    </div>
+  </section>
+</main>
+<footer id="site-footer"></footer>
+</body>
+</html>

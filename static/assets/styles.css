@@ -408,6 +408,152 @@ h3 {
   text-decoration-color: var(--ink);
 }
 
+/* Chinese home: Petter Days town */
+.hero:has(+ .studio-town) h1,
+.town-intro p {
+  text-wrap: balance;
+}
+
+.studio-town {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  background: linear-gradient(115deg, var(--surface), var(--sage-soft));
+  padding: 22px 32px;
+  box-shadow: var(--shadow-sm);
+}
+
+.town-intro {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.town-intro p {
+  margin: 6px 0 0;
+  color: var(--secondary);
+}
+
+.town-neighbors {
+  display: flex;
+  margin-left: auto;
+}
+
+.town-neighbors img + img {
+  margin-left: -38px;
+}
+
+.town-intro .btn {
+  flex-shrink: 0;
+}
+
+.town-shops {
+  border-top: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin-top: 14px;
+  padding-top: 14px;
+}
+
+.town-shops a {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px;
+  padding: 8px 12px;
+  font-size: 14px;
+  color: var(--secondary);
+  border-radius: var(--radius-md);
+}
+
+.town-shops strong {
+  grid-column: 1;
+  color: var(--ink);
+  font-size: 16px;
+}
+
+.town-shops a::after {
+  content: "→";
+  grid-area: 1 / 2 / 3;
+  align-self: center;
+  color: var(--amber-ink);
+  font-size: 18px;
+}
+
+.town-shops a:hover {
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+@media (max-width: 760px) {
+  .nav:has(.town-nav) {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    padding-block: 6px;
+  }
+
+  .nav-links:has(.town-nav) {
+    width: 100%;
+    gap: 0;
+    justify-content: space-between;
+  }
+
+  .nav-links:has(.town-nav) a {
+    padding-inline: 6px;
+    font-size: clamp(12.5px, 3.6vw, 14.5px);
+  }
+
+  .nav-links:has(.town-nav) .lang-switch {
+    position: absolute;
+    top: 8px;
+    right: 20px;
+    padding-inline: 12px;
+  }
+
+  .studio-town {
+    padding: 20px;
+    border-radius: var(--radius-lg);
+  }
+
+  .town-intro {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+  }
+
+  .town-intro p {
+    font-size: 15px;
+  }
+
+  .town-neighbors {
+    grid-area: 1 / 2 / 3;
+  }
+
+  .town-neighbors img {
+    width: clamp(60px, 20vw, 96px);
+    height: auto;
+  }
+
+  .town-neighbors img + img {
+    margin-left: clamp(-36px, -7.5vw, -22px);
+  }
+
+  .town-intro .btn {
+    justify-self: start;
+    min-height: 44px;
+    padding: 8px 18px;
+  }
+
+  .town-shops {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .town-shops a {
+    padding: 6px 3px;
+    font-size: 13px;
+  }
+}
+
 /* Tool Callout Card */
 .tool-callout {
   display: flex;

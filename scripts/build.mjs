@@ -95,6 +95,9 @@ function headerHtml({ lang, current }) {
   const srrHref = isEn ? "/en/tools/srr/" : "/tools/srr/";
   const switchHref = current === "srr" ? (isEn ? "/tools/srr/" : "/en/tools/srr/") : (isEn ? "/" : "/en/");
   const switchLabel = isEn ? "中文" : "EN";
+  const townLink = !isEn && current === "home"
+    ? '\n        <a class="town-nav" href="/town/">宠物小镇</a>'
+    : "";
 
   return `<a class="skip-link" href="#main">${isEn ? "Skip to content" : "跳至正文"}</a>
   <header class="site-header">
@@ -104,7 +107,7 @@ function headerHtml({ lang, current }) {
         <span>${esc(brandName)}</span>
       </a>
       <div class="nav-links">
-        <a href="${homeHref}"${current === "home" ? ' aria-current="page"' : ""}>${isEn ? "Studio" : "工作室"}</a>
+        <a href="${homeHref}"${current === "home" ? ' aria-current="page"' : ""}>${isEn ? "Studio" : "工作室"}</a>${townLink}
         <a href="${srrHref}"${current === "srr" ? ' aria-current="page"' : ""}>${isEn ? "SRR Timer" : "呼吸计时"}</a>
         <a href="${esc(petterDays.siteOrigin)}/" rel="noopener">${esc(petterDays.name)} ↗</a>
         <a class="lang-switch" href="${switchHref}" hreflang="${isEn ? "zh-Hans" : "en"}">${switchLabel}</a>
@@ -140,6 +143,30 @@ function footerHtml({ lang }) {
       </nav>
     </div>
   </footer>`;
+}
+
+function townEntry() {
+  return `
+    <section class="studio-town" aria-labelledby="town-title">
+      <div class="town-intro">
+        <div>
+          <h2 id="town-title">宠物小镇</h2>
+          <p>乔治和饼干喊你带毛孩子来玩。</p>
+        </div>
+        <div class="town-neighbors" aria-hidden="true">
+          <img src="/town/assets/cat-sitting-v3.svg" alt="" width="104" height="104">
+          <img src="/town/assets/dog-sitting.svg" alt="" width="104" height="104">
+        </div>
+        <a class="btn btn-primary" href="/town/" aria-label="逛逛宠物小镇">去逛逛 →</a>
+      </div>
+      <nav class="town-shops" aria-label="小镇快捷入口">
+        <a href="/town/join/"><strong>深夜开发部</strong>给它办张工牌</a>
+        <a href="/town/age/"><strong>时间研究所</strong>算算哪年同岁</a>
+        <a href="/town/tailor/"><strong>皇家裁缝铺</strong>给它量量三围</a>
+        <a href="/town/court/"><strong>宠物法庭</strong>请朋友来评理</a>
+      </nav>
+    </section>
+`;
 }
 
 function renderHome(lang) {
@@ -217,7 +244,7 @@ function renderHome(lang) {
         ? `${brandName} designs durable apps without dark patterns, forced accounts, or ad trackers. Our flagship app helps pet parents turn scattered daily moments into clear long-term health records.`
         : `${brandName} 坚持无强制账号、无广告追踪、无冗余打扰的产品原则。我们的旗舰作品 Petter Days，帮助每一位铲屎官把零散的日常记录沉淀为清晰可靠的长期健康档案。`}</p>
     </section>
-
+${isEn ? "" : townEntry()}
     <section class="section" aria-labelledby="flagship-title">
       <div class="card flagship-card">
         <img class="app-icon" src="/assets/brand/petterdays-icon.png" alt="${esc(petterDays.name)}" width="96" height="96">
@@ -579,6 +606,7 @@ async function writePage(relPath, content) {
 await rm(out, { recursive: true, force: true });
 await mkdir(out, { recursive: true });
 await cp(join(root, "static"), out, { recursive: true });
+await cp(join(root, "town", "public"), join(out, "town"), { recursive: true });
 
 // 2. Indexable pages
 await writePage("index.html", renderHome("zh"));

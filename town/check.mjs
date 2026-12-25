@@ -1,0 +1,63 @@
+import assert from 'node:assert/strict';
+import {readFile, readdir} from 'node:fs/promises';
+import {runInNewContext} from 'node:vm';
+import {townPaths} from './paths.mjs';
+
+export async function checkTown(dist, host) {
+  const local = 'https://' + host;
+  const studio = 'https://wongkoo.group';
+  const root = new URL('town/', dist);
+  const get = file => readFile(new URL(file, root), 'utf8');
+  const routes = JSON.parse(await readFile(new URL('_routes.json',dist), 'utf8'));
+  assert.deepEqual(routes, {version:1,include:['/api/jury','/api/jury/*'],exclude:[]});
+  const code = await get('assets/links.js');
+  const files = await readdir(root, {recursive:true});
+  assert.deepEqual(files.filter(f=>f.endsWith('.html')).sort(),townPaths.map(path=>path.slice(6)+'index.html').sort());
+  assert.match(await readFile(new URL('index.html',dist),'utf8'), /href="\/town\/"/);
+  for (const path of townPaths) {
+    const page = await get(path.slice(6)+'index.html');
+    assert.ok(page.includes('rel="canonical" href="https://petterdays.app'+path+'"'));
+    assert.ok(page.includes('name="description"') && page.includes('<title>'));
+    assert.match(page, /<meta name="referrer" content="no-referrer">/);
+    assert.match(page, /content="script-src 'self'; connect-src 'self'"/);
+    assert.doesNotMatch(page, /<script\b(?![^>]+\bsrc=)|\son\w+=|<base\b|javascript:/i);
+    const scripts = [...page.matchAll(/<script[^>]* src="([^"]+)"/g)].map(m=>m[1]);
+    assert.ok(scripts.every(src=>src.startsWith('/town/') || src.startsWith('./')));
+    assert.ok(scripts.indexOf('/town/assets/links.js') >= 0 && scripts.indexOf('/town/assets/base.js') > scripts.indexOf('/town/assets/links.js'));
+    if (path !== '/town/') {
+      assert.ok(scripts.includes('/town/assets/qr.js') && scripts.includes('/town/assets/poster.js'));
+    }
+    for (const [,href] of page.matchAll(/(?:href|src)="([^"]+)"/g)) {
+      const target = new URL(href, local+path);
+      if(target.origin !== local || !target.pathname.startsWith('/town/')) continue;
+      const file = target.pathname.slice(6) + (target.pathname.endsWith('/')?'index.html':'');
+      assert.ok(files.includes(file), path+' missing '+file);
+    }
+  }
+  function load(origin, lang='zh-CN', userAgent='', via='join') {
+    const context = {window:{}, URL, location:new URL(origin+'/town/?via='+via), document:{documentElement:{lang}},navigator:{userAgent}};
+    runInNewContext(code, context);
+    return context.window.pdTown;
+  }
+  const {shareURL,downloadURL} = load(local);
+  const samples = ['','age/','tailor/','join/#job-01','join/#relay-2105','coats/#blue-white',
+    'court/#a8db7efacc170246','spot/#v1-3218747856-321','food/#18900-2500-1-1-500-6900-1000-1-1-0-500'];
+  for(const suffix of samples) {
+    const [page,hash] = suffix.split('#');
+    const route = '/town/'+page;
+    for(const from of ['share','qr']){
+      assert.equal(shareURL(local+route+'?unrelated=name'+(hash?'#'+hash:''),from).href,
+        studio+route+'?from='+from+(hash?'#'+hash:''));
+    }
+  }
+  assert.throws(()=>shareURL('https://unrelated.example/town/age/', 'qr'));
+  assert.throws(()=>shareURL('/town/../support/', 'share'));
+  assert.equal(shareURL('/town/tailor/?age=2#private','qr').hash,'');
+  assert.equal(load('http://localhost:4173').shareURL('/town/age/','qr').origin,'http://localhost:4173');
+  assert.equal(load(local,'en').shareURL('/town/age/','share').origin,local);
+  const store = 'https://apps.apple.com/app/apple-store/id6802897091?pt=117877977&ct=web_town&mt=8';
+  assert.equal(new URL(downloadURL(store)).searchParams.get('ct'), local===studio?'wk_join':'web_join');
+  assert.equal(load(local,'zh-CN','MicroMessenger').downloadURL(store),studio+'/wx/?via=join');
+  assert.equal(load(local,'zh-CN','MicroMessenger','untrusted').downloadURL(store),studio+'/wx/?via=town');
+  console.log('Checked '+townPaths.length+' Pet Town routes and sharing on '+host);
+}
