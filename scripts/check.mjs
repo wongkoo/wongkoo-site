@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { readdir, readFile, stat } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -117,6 +118,13 @@ for (const file of htmlFiles) {
   assert.ok(html.includes('property="og:site_name" content="ZhenHui Wang"'));
   const home = rel === "index.html" || rel === "en/index.html";
   const srr = rel === "tools/srr/index.html" || rel === "en/tools/srr/index.html";
+  const js = home ? "studio.js" : srr ? "srr.js" : channelRelSet.has(rel) ? "go.js" : null;
+  for (const asset of [home ? "studio.css" : "styles.css", js].filter(Boolean)) {
+    const attr = asset.endsWith(".css") ? "href" : "src";
+    const bytes = await readFile(join(dist, "assets", asset));
+    const version = createHash("sha256").update(bytes).digest("hex").slice(0, 16);
+    assert.ok(html.includes(`${attr}="/assets/${asset}?v=${version}"`), `Missing or stale ${asset} on ${rel}`);
+  }
   if (home || srr) {
     const cover = home ? "studio-cover" : rel.startsWith("en/") ? "breath-cover-en" : "breath-cover-zh";
     const url = `${config.origin}/assets/editorial/${cover}.jpg`;
@@ -130,7 +138,6 @@ for (const file of htmlFiles) {
       assert.ok(html.includes(`src="${art}"`), `Missing ${art} on ${rel}`);
     }
     assert.doesNotMatch(html, /story-off-duty|story-snack-mystery|class="cover (?:pass|breath)"/);
-    assert.ok(html.includes('src="/assets/studio.js"'));
     assert.ok(html.includes('class="signature"'));
     assert.doesNotMatch(html, /<canvas|sculpture|Zhenhui wang/);
     assert.doesNotMatch(html, /role="search"|type="search"|id="search"|data-search=|assets\/search\.js/);

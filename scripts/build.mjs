@@ -1,4 +1,6 @@
 import { studioHome } from "./studio-home.mjs";
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
 import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -6,6 +8,13 @@ import { fileURLToPath } from "node:url";
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const out = join(root, "dist");
 const config = JSON.parse(await readFile(join(root, "site.config.json"), "utf8"));
+
+// The CDN and browsers cache /assets/ for a day. Change the URL with its bytes.
+function assetURL(path) {
+  const bytes = readFileSync(join(root, "static", path));
+  const version = createHash("sha256").update(bytes).digest("hex").slice(0, 16);
+  return `${path}?v=${version}`;
+}
 
 const {
   origin,
@@ -59,7 +68,7 @@ function headHtml({
   const bannerContent = smartBannerArg
     ? `app-id=${petterDays.appStoreAppleID}, app-argument=${smartBannerArg}`
     : `app-id=${petterDays.appStoreAppleID}`;
-  const scriptTag = moduleScript ? `<script type="module" src="${esc(moduleScript)}"></script>` : "";
+  const scriptTag = moduleScript ? `<script type="module" src="${esc(assetURL(moduleScript))}"></script>` : "";
   const ldTag = jsonLd ? jsonLdScript(jsonLd) : "";
 
   return `<!doctype html>
@@ -89,7 +98,7 @@ function headHtml({
   <meta name="twitter:image" content="${esc(ogImage)}">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/initials-32.png">
   <link rel="apple-touch-icon" href="/assets/brand/${moduleScript === '/assets/go.js' ? 'petterdays-touch-icon.png' : 'initials-180.png'}">
-  <link rel="stylesheet" href="/assets/${studio ? 'studio' : 'styles'}.css">
+  <link rel="stylesheet" href="${assetURL(studio ? '/assets/studio.css' : '/assets/styles.css')}">
   ${scriptTag}
   ${ldTag}
 </head>`;
