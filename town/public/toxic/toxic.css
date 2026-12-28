@@ -1,0 +1,47 @@
+.toxic.wrap { max-width:980px; padding:clamp(14px,3vw,42px) 0 60px }
+.toxic-intro { margin:0 auto 20px }
+.toxic-stamp { display:inline-block; font:700 15px/1.3 var(--rounded); padding:3px 14px; background:#fde4d8; color:#9c3d1e; border-radius:20px; transform:rotate(-2deg) }
+.toxic h1 { margin:10px 0 8px; font-size:clamp(28px,4.8vw,46px); letter-spacing:-.03em }
+.toxic-intro p:not(.toxic-stamp) { font-size:16px; color:var(--quiet); max-width:38rem }
+.toxic-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:16px }
+.toxic-alert { background:#fff3ea; border:1px solid #f0cab3; border-radius:18px; padding:14px 18px; font-size:14px; color:#6b3118; margin:0 0 20px; line-height:1.65 }
+.toxic-controls { background:#fffefa; border:1px solid #e1e5da; border-radius:24px; padding:18px 20px; box-shadow:0 5px 0 #e9ebe2; margin-bottom:20px }
+.sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
+.toxic-search { display:block; margin-bottom:12px }
+.toxic-search input { width:100%; height:46px; border-radius:14px; border:1px solid #cbd4cf; background:#fff; padding:0 15px; font-size:16px }
+.toxic-search input:focus { outline:2px solid var(--green); outline-offset:1px }
+.toxic-filters { display:flex; flex-wrap:wrap; gap:10px }
+.toxic-filters .switch { display:flex; gap:4px; padding:4px; border-radius:16px; background:#f0f1eb; flex:1 1 240px }
+.toxic-filters .switch button { flex:1; min-height:38px; border-radius:12px; font:700 14px/1.2 var(--rounded); color:#536860; padding:6px 8px; white-space:nowrap }
+.toxic-filters .switch button[aria-pressed=true] { background:#fff; color:var(--green); box-shadow:0 2px 5px #2d41371a,inset 0 0 0 1.5px #548476 }
+.toxic-count { font-size:13px; color:var(--quiet); margin:10px 2px 0 }
+.toxic-table-wrap { background:#fffefa; border:1px solid #e1e5da; border-radius:24px; overflow:hidden; box-shadow:0 5px 0 #e9ebe2 }
+.toxic-table { width:100%; border-collapse:collapse; font-size:15px }
+.toxic-table thead th { text-align:left; font:700 14px/1.4 var(--rounded); color:var(--green); background:#f4f7f2; padding:14px 16px; border-bottom:1px solid #e1e5da; white-space:nowrap }
+.toxic-table tbody th, .toxic-table tbody td { padding:14px 16px; border-bottom:1px solid #eef0e8; vertical-align:top; text-align:left }
+.toxic-table tbody th { font:700 15px/1.5 var(--rounded); color:var(--ink); width:24% }
+.toxic-table tbody tr:last-child th, .toxic-table tbody tr:last-child td { border-bottom:0 }
+.toxic-table tbody td:nth-child(2), .toxic-table tbody td:nth-child(3) { white-space:nowrap; width:13% }
+.badge { display:inline-block; padding:3px 10px; border-radius:999px; font:700 13px/1.4 var(--rounded) }
+.badge.danger { background:#fde4de; color:#a12c1a }
+.badge.caution { background:#fef0cf; color:#8a5508 }
+.badge.safe { background:#dff1e6; color:#186145 }
+.toxic-empty { text-align:center; color:var(--quiet); padding:28px 18px; font-size:15px }
+.toxic-faq { margin-top:28px }
+.toxic-faq h2 { font-size:22px; margin-bottom:12px }
+.toxic-faq details, .toxic-source { background:#fffefa; border:1px solid #e1e5da; border-radius:18px; padding:14px 18px; margin-bottom:10px }
+.toxic-faq summary, .toxic-source summary { cursor:pointer; font:700 16px/1.45 var(--rounded); color:var(--ink) }
+.toxic-faq p, .toxic-source p, .toxic-source ul { margin:10px 0 0; color:var(--quiet); font-size:14px; line-height:1.7 }
+.toxic-source { margin-top:18px }
+.toxic-source a { color:var(--green); text-decoration:underline; text-underline-offset:3px }
+@media(max-width:720px) {
+  .toxic-table thead { display:none }
+  .toxic-table, .toxic-table tbody, .toxic-table tr, .toxic-table th, .toxic-table td { display:block; width:100% }
+  .toxic-table tr { padding:14px 16px; border-bottom:1px solid #e8ebe2 }
+  .toxic-table tbody th, .toxic-table tbody td { padding:0; border:0; width:auto }
+  .toxic-table tbody th { font-size:17px; margin-bottom:8px }
+  .toxic-table tbody td:nth-child(2), .toxic-table tbody td:nth-child(3) { display:inline-flex; align-items:center; gap:6px; margin-right:12px; margin-bottom:8px; width:auto }
+  .toxic-table tbody td:nth-child(2)::before { content:"猫："; font-size:13px; color:var(--quiet) }
+  .toxic-table tbody td:nth-child(3)::before { content:"狗："; font-size:13px; color:var(--quiet) }
+  .toxic-table tbody td:nth-child(4) { font-size:14px; color:var(--quiet) }
+}

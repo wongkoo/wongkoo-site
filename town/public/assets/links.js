@@ -16,6 +16,8 @@
     '/town/spot/': /^#v1-\d{1,10}-\d{1,8}$/,
     '/town/coats/': /^#[a-z-]{1,32}$/,
     '/town/food/': /^#\d{1,7}(?:-\d{1,7}){10}$/,
+    '/town/toxic/': /^$/,
+    '/town/water/': /^$/,
   };
 
   function shareURL(target, source) {

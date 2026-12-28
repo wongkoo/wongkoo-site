@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="script-src 'self'; connect-src 'self'">
+  <link rel="canonical" href="https://petterdays.app/town/water/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="alternate" type="text/plain" title="llms.txt" href="https://petterdays.app/llms.txt">
+  <title>猫狗每日饮水量与喂食热量（RER/DER）计算器 · 一天喝多少水吃多少粮 | Petter Days</title>
+  <meta name="description" content="输入猫咪或狗狗体重与成长阶段，按 RER/DER 兽医营养公式估算每日参考饮水量（ml）、所需热量（kcal）与主粮克数，附常见体重对照表并可生成家庭备忘卡。">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Petter Days">
+  <meta property="og:title" content="猫狗每日饮水量与喂食热量计算器 · Petter Days">
+  <meta property="og:description" content="按体重与生命阶段估算猫咪和狗狗每天大概喝多少水、吃多少克粮，附静态对照表与备忘卡。">
+  <meta property="og:url" content="https://petterdays.app/town/water/">
+  <meta property="og:image" content="https://petterdays.app/town/assets/editorial/food.webp">
+  <meta property="og:image:width" content="1536">
+  <meta property="og:image:height" content="1024">
+  <meta property="og:image:alt" content="猫狗每日饮水量与喂食热量计算器 · Petter Days">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="猫狗每日饮水量与喂食热量计算器 · Petter Days">
+  <meta name="twitter:description" content="估算猫咪和狗狗每日饮水 ml、热量 kcal 与主粮克数，附常见体重速查表。">
+  <meta name="twitter:image" content="https://petterdays.app/town/assets/editorial/food.webp">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://petterdays.app/town/water/#tool","name":"猫狗每日饮水量与喂食热量（RER/DER）计算器","url":"https://petterdays.app/town/water/","description":"根据宠物体重与阶段计算静息能量需求 RER、每日维持热量 DER、建议主粮克数及每日总水分参考区间（40–60 ml/kg）。","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","isAccessibleForFree":true,"inLanguage":"zh-Hans","publisher":{"@id":"https://petterdays.app/#developer"}},{"@type":"FAQPage","@id":"https://petterdays.app/town/water/#faq","inLanguage":"zh-Hans","mainEntity":[{"@type":"Question","name":"猫咪一天大概需要喝多少水？","acceptedAnswer":{"@type":"Answer","text":"一般参考范围是每公斤体重每天 40 到 60 毫升总水分。例如一只 4 公斤的成年猫，每天总需水量大约在 160 到 240 毫升之间；如果吃湿粮或罐头，食物本身约含 70%–80% 水分，实际从水碗喝的量会相应少一些。"}},{"@type":"Question","name":"猫狗的 RER 和 DER 热量怎么算？","acceptedAnswer":{"@type":"Answer","text":"静息能量需求 RER = 70 × (体重 kg)^0.75（千卡/天），再乘以绝育状态、年龄和活动量对应的生命阶段系数，即得到每日维持热量估算值 DER。"}},{"@type":"Question","name":"包装袋上的代谢能怎么换算成每天喂多少克粮？","acceptedAnswer":{"@type":"Answer","text":"把每日参考热量 DER（kcal）除以每克粮的热量（包装标注的 kcal/kg 除以 1000），即可估算全天干粮克数。例如 DER 为 240 kcal、猫粮代谢能为 4000 kcal/kg，则全天约 60 克。"}},{"@type":"Question","name":"算出来的饮水量和食量可以直接当处方吗？","acceptedAnswer":{"@type":"Answer","text":"不可以。公式结果仅作健康成年/常规阶段起点参考，实际需求受品种、活动量、气温、怀孕哺乳及肾病/糖尿病等健康状况影响；请结合体况评分（BCS）与兽医建议调整。"}}]},{"@type":"BreadcrumbList","@id":"https://petterdays.app/town/water/#breadcrumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://petterdays.app/"},{"@type":"ListItem","position":2,"name":"宠物小镇","item":"https://petterdays.app/town/"},{"@type":"ListItem","position":3,"name":"饮水与食量计算器","item":"https://petterdays.app/town/water/"}]}]}</script>
+  <link rel="icon" href="/town/assets/favicon.png">
+  <link rel="stylesheet" href="/town/assets/base.css">
+  <link rel="stylesheet" href="./water.css">
+  <script src="/town/assets/qr.js" defer></script>
+  <script defer src="/town/assets/links.js"></script>
+  <script src="/town/assets/base.js" defer></script>
+  <script src="/town/assets/poster.js" defer></script>
+  <script src="./water.js" defer></script>
+</head>
+<body data-page="water">
+<header id="site-header"></header>
+<main class="wrap water">
+  <div class="pd-heading water-intro">
+    <div>
+      <p class="water-stamp">吃喝参考小算盘</p>
+      <h1>猫狗每日饮水量与食量计算器</h1>
+      <p>输入体重与阶段，用兽医常用 RER/DER 公式估算每天大概需要多少水、多少千卡热量，以及折合多少克主粮。</p>
+    </div>
+    <img src="/town/assets/editorial/food.webp" width="1536" height="1024" alt="猫狗饮水与食量计算插画">
+  </div>
+
+  <div class="water-layout">
+    <form id="water-form" class="water-card" autocomplete="off" novalidate>
+      <h2>毛孩子信息</h2>
+      <div class="switch pets" role="group" aria-label="宠物种类">
+        <button type="button" data-animal="cat" aria-pressed="true"><img src="/town/assets/cat-sitting-v3.svg" alt="">猫咪</button>
+        <button type="button" data-animal="dog" aria-pressed="false"><img src="/town/assets/dog-sitting.svg" alt="">狗狗</button>
+      </div>
+      <div class="w-row">
+        <label for="weight">当前体重</label>
+        <div class="w-box"><input id="weight" inputmode="decimal" value="4.5" placeholder="例如 4.5"><span>kg</span></div>
+      </div>
+      <div class="w-row">
+        <label for="stage">成长与状态</label>
+        <select id="stage">
+          <option value="neutered" selected>已绝育成年（标准）</option>
+          <option value="intact">未绝育成年</option>
+          <option value="young">幼年快速成长期</option>
+          <option value="weightloss">温和体重管理</option>
+          <option value="senior">老年 / 低活动量</option>
+        </select>
+      </div>
+      <div class="w-row">
+        <label for="kcal">主粮代谢能<small>看粮袋背面</small></label>
+        <div class="w-box"><input id="kcal" inputmode="numeric" value="3800" placeholder="3800"><span>kcal/kg</span></div>
+      </div>
+      <p id="w-err" class="w-err" role="alert" hidden></p>
+      <p class="w-note">只在本地浏览器计算，不上传任何数据。若吃罐头/湿粮，食物本身约含 70%–80% 水分，总需水量应把湿粮含水一并算入。</p>
+    </form>
+
+    <section class="water-card water-result" aria-live="polite">
+      <p class="w-kicker" id="res-label">猫咪 · 4.5 kg · 已绝育成年</p>
+      <div class="metric-grid">
+        <div class="metric highlight">
+          <span>每日总水分参考</span>
+          <strong id="res-water">180 – 270 ml</strong>
+          <small>按 40–60 ml / kg / 天估算</small>
+        </div>
+        <div class="metric">
+          <span>每日参考热量 (DER)</span>
+          <strong id="res-der">260 kcal</strong>
+          <small id="res-rer">基础静息 RER ≈ 216 kcal</small>
+        </div>
+        <div class="metric">
+          <span>全天主粮估算</span>
+          <strong id="res-grams">68 g / 天</strong>
+          <small id="res-meals">分两顿约 34 g / 顿</small>
+        </div>
+      </div>
+      <div class="w-actions">
+        <button id="print-water" class="btn" type="button">生成饮水食量备忘卡</button>
+        <button type="button" class="btn secondary" data-invite="测测你家毛孩子每天大概要喝多少水、吃多少克粮。">发给朋友测测 ↗</button>
+      </div>
+      <p class="w-disclaimer">非医疗建议：个体代谢与活动量差异很大，幼宠、孕期、减重或患肾病/糖尿病等情况请以兽医营养方案为准。</p>
+    </section>
+  </div>
+
+  <section class="ref-section" aria-labelledby="ref-title">
+    <h2 id="ref-title">常见体重参考速查表（已绝育成年）</h2>
+    <div class="ref-table-wrap">
+      <table class="ref-table">
+        <thead>
+          <tr>
+            <th scope="col">体重</th>
+            <th scope="col">每日总水分参考</th>
+            <th scope="col">猫咪 DER（×1.2）</th>
+            <th scope="col">狗狗 DER（×1.6）</th>
+            <th scope="col">按 3800 kcal/kg 估算干粮（猫 / 狗）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>2 kg</td><td>80 – 120 ml</td><td>141 kcal</td><td>188 kcal</td><td>37 g / 50 g</td></tr>
+          <tr><td>3 kg</td><td>120 – 180 ml</td><td>191 kcal</td><td>255 kcal</td><td>50 g / 67 g</td></tr>
+          <tr><td>4 kg</td><td>160 – 240 ml</td><td>238 kcal</td><td>317 kcal</td><td>63 g / 83 g</td></tr>
+          <tr><td>5 kg</td><td>200 – 300 ml</td><td>281 kcal</td><td>375 kcal</td><td>74 g / 99 g</td></tr>
+          <tr><td>6 kg</td><td>240 – 360 ml</td><td>322 kcal</td><td>429 kcal</td><td>85 g / 113 g</td></tr>
+          <tr><td>8 kg</td><td>320 – 480 ml</td><td>400 kcal</td><td>533 kcal</td><td>105 g / 140 g</td></tr>
+          <tr><td>10 kg</td><td>400 – 600 ml</td><td>—</td><td>630 kcal</td><td>— / 166 g</td></tr>
+          <tr><td>15 kg</td><td>600 – 900 ml</td><td>—</td><td>854 kcal</td><td>— / 225 g</td></tr>
+          <tr><td>20 kg</td><td>800 – 1200 ml</td><td>—</td><td>1060 kcal</td><td>— / 279 g</td></tr>
+          <tr><td>30 kg</td><td>1200 – 1800 ml</td><td>—</td><td>1436 kcal</td><td>— / 378 g</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="w-faq" aria-labelledby="w-faq-title">
+    <h2 id="w-faq-title">常见问题</h2>
+    <details>
+      <summary>猫咪一天大概需要喝多少水？</summary>
+      <p>一般参考范围是每公斤体重每天 40 到 60 毫升总水分。例如一只 4 公斤的成年猫，每天总需水量大约在 160 到 240 毫升之间；如果吃湿粮或罐头，食物本身约含 70%–80% 水分，实际从水碗喝的量会相应少一些。</p>
+    </details>
+    <details>
+      <summary>猫狗的 RER 和 DER 热量怎么算？</summary>
+      <p>静息能量需求 RER = 70 × (体重 kg)^0.75（千卡/天），再乘以绝育状态、年龄和活动量对应的生命阶段系数，即得到每日维持热量估算值 DER。</p>
+    </details>
+    <details>
+      <summary>包装袋上的代谢能怎么换算成每天喂多少克粮？</summary>
+      <p>把每日参考热量 DER（kcal）除以每克粮的热量（包装标注的 kcal/kg 除以 1000），即可估算全天干粮克数。例如 DER 为 240 kcal、猫粮代谢能为 4000 kcal/kg，则全天约 60 克。</p>
+    </details>
+    <details>
+      <summary>算出来的饮水量和食量可以直接当处方吗？</summary>
+      <p>不可以。公式结果仅作健康成年/常规阶段起点参考，实际需求受品种、活动量、气温、怀孕哺乳及肾病/糖尿病等健康状况影响；请结合体况评分（BCS）与兽医建议调整。</p>
+    </details>
+  </section>
+
+  <details class="w-source">
+    <summary>公式说明与参考资料</summary>
+    <p>RER（Resting Energy Requirement）= 70 × (体重 kg)^0.75。DER 阶段系数：猫（绝育 1.2、未绝育 1.4、幼年 2.0、体重管理 0.8、老年 1.1）；狗（绝育 1.6、未绝育 1.8、幼年 2.0、体重管理 1.0、老年 1.4）。</p>
+    <ul>
+      <li><a href="https://wsava.org/global-guidelines/global-nutrition-guidelines/" target="_blank" rel="noopener noreferrer">WSAVA · Global Nutrition Guidelines ↗</a></li>
+      <li><a href="https://vet.osu.edu/vmc/companion/our-services/nutrition-support-service/basic-calorie-calculator" target="_blank" rel="noopener noreferrer">OSU Veterinary Medical Center · Basic Calorie Calculator ↗</a></li>
+    </ul>
+  </details>
+
+  <aside class="pd-next"><a href="https://petterdays.app/guide/pet-care-records/" target="_blank" rel="noopener noreferrer">水碗旁贴个 NFC 标签，碰一下记录今天喝了多少水、吃了多少粮。<br><strong>看看 Petter Days 怎么记吃喝与体重 ↗</strong></a></aside>
+</main>
+<footer id="site-footer"></footer>
+</body>
+</html>

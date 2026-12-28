@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="script-src 'self'; connect-src 'self'">
+  <link rel="canonical" href="https://petterdays.app/town/toxic/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="alternate" type="text/plain" title="llms.txt" href="https://petterdays.app/llms.txt">
+  <title>猫狗禁食与安全食物速查表 · 猫不能吃什么 / 狗不能吃什么 | Petter Days</title>
+  <meta name="description" content="猫咪和狗狗能吃什么、绝对不能吃什么？收录葡萄、洋葱、巧克力、百合、木糖醇、水果与肉类等 24 种常见食物风险等级速查表，并可生成家庭冰箱贴速查卡。">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Petter Days">
+  <meta property="og:title" content="猫狗禁食与安全食物速查表 · Petter Days">
+  <meta property="og:description" content="收录 24 种常见人类食物对猫和狗的严禁、谨慎与安全风险等级，支持搜索筛选与生成冰箱贴速查卡。">
+  <meta property="og:url" content="https://petterdays.app/town/toxic/">
+  <meta property="og:image" content="https://petterdays.app/town/assets/editorial/food.webp">
+  <meta property="og:image:width" content="1536">
+  <meta property="og:image:height" content="1024">
+  <meta property="og:image:alt" content="猫狗禁食与安全食物速查表 · Petter Days">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="猫狗禁食与安全食物速查表 · Petter Days">
+  <meta name="twitter:description" content="猫咪和狗狗常见食物安全速查表：葡萄、洋葱、巧克力、百合、木糖醇等风险一目了然。">
+  <meta name="twitter:image" content="https://petterdays.app/town/assets/editorial/food.webp">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://petterdays.app/town/toxic/#tool","name":"猫狗禁食与安全食物速查表","url":"https://petterdays.app/town/toxic/","description":"按猫咪与狗狗区分严禁、谨慎与通常安全的常见人类食物与植物清单，参考 ASPCA 与 Pet Poison Helpline 公开资料整理，并支持导出家庭速查海报。","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","isAccessibleForFree":true,"inLanguage":"zh-Hans","publisher":{"@id":"https://petterdays.app/#developer"}},{"@type":"FAQPage","@id":"https://petterdays.app/town/toxic/#faq","inLanguage":"zh-Hans","mainEntity":[{"@type":"Question","name":"猫咪和狗狗绝对不能吃哪些常见食物？","acceptedAnswer":{"@type":"Answer","text":"最常见的高危项包括葡萄与葡萄干、洋葱/大蒜/韭菜等葱属植物、巧克力与咖啡因、含木糖醇的无糖食品、酒精、生酵母面团；此外百合花（包括花粉和花瓶水）对猫咪具有极高肾毒性。"}},{"@type":"Question","name":"猫咪可以闻或舔百合花吗？","acceptedAnswer":{"@type":"Answer","text":"不可以。真正百合属（Lilium）与萱草属（Hemerocallis）植物的全株、花粉甚至插花水对猫咪都可能引起急性肾损伤，养猫家庭应完全避免室内摆放百合。"}},{"@type":"Question","name":"猫狗可以喝纯牛奶吗？","acceptedAnswer":{"@type":"Answer","text":"多数成年猫狗存在不同程度的乳糖不耐受，饮用普通牛奶容易导致软便、腹泻或呕吐。如需补充乳制品，应选择宠物专用无乳糖羊奶或遵兽医建议。"}},{"@type":"Question","name":"如果毛孩子误食了禁食食物怎么办？","acceptedAnswer":{"@type":"Answer","text":"请立即联系附近宠物医院或 24 小时急诊兽医，记录误食的食物种类、大致克数、发生时间及宠物体重。切勿在未经兽医指导下自行催吐或喂偏方。"}}]},{"@type":"BreadcrumbList","@id":"https://petterdays.app/town/toxic/#breadcrumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://petterdays.app/"},{"@type":"ListItem","position":2,"name":"宠物小镇","item":"https://petterdays.app/town/"},{"@type":"ListItem","position":3,"name":"猫狗禁食速查表","item":"https://petterdays.app/town/toxic/"}]}]}</script>
+  <link rel="icon" href="/town/assets/favicon.png">
+  <link rel="stylesheet" href="/town/assets/base.css">
+  <link rel="stylesheet" href="./toxic.css">
+  <script src="/town/assets/qr.js" defer></script>
+  <script defer src="/town/assets/links.js"></script>
+  <script src="/town/assets/base.js" defer></script>
+  <script src="/town/assets/poster.js" defer></script>
+  <script src="./toxic.js" defer></script>
+</head>
+<body data-page="toxic">
+<header id="site-header"></header>
+<main class="wrap toxic">
+  <div class="pd-heading toxic-intro">
+    <div>
+      <p class="toxic-stamp">厨房安全备忘</p>
+      <h1>猫狗禁食与安全食物速查表</h1>
+      <p>餐桌掉下一口东西，先查一眼。分清猫咪和狗狗的风险差别，也可生成家里用的冰箱贴速查卡。</p>
+      <div class="toxic-actions">
+        <button id="print-fridge" class="btn" type="button">生成冰箱贴速查卡</button>
+        <button type="button" class="btn secondary" data-invite="这份猫狗禁食速查表挺实用，还能存冰箱贴。">发给家人备忘 ↗</button>
+      </div>
+    </div>
+    <img src="/town/assets/editorial/food.webp" width="1536" height="1024" alt="猫狗食物安全速查插画">
+  </div>
+
+  <p class="toxic-alert" role="note"><strong>紧急提示：</strong>本表仅供日常科普参考，不能替代兽医判断。若怀疑误食高危食物，请记下食物种类、大致分量与时间，立即联系宠物医院，<strong>不要自行催吐</strong>。</p>
+
+  <section class="toxic-controls" aria-label="筛选食物清单">
+    <label class="toxic-search">
+      <span class="sr-only">搜索食物名称</span>
+      <input id="query" type="search" placeholder="搜食物：葡萄、洋葱、巧克力、百合、牛奶、蓝莓…" autocomplete="off">
+    </label>
+    <div class="toxic-filters">
+      <div class="switch" role="group" aria-label="按宠物筛选">
+        <button type="button" data-pet="all" aria-pressed="true">猫狗同看</button>
+        <button type="button" data-pet="cat" aria-pressed="false">重点看猫</button>
+        <button type="button" data-pet="dog" aria-pressed="false">重点看狗</button>
+      </div>
+      <div class="switch" role="group" aria-label="按风险等级筛选">
+        <button type="button" data-level="all" aria-pressed="true">全部</button>
+        <button type="button" data-level="danger" aria-pressed="false">严禁</button>
+        <button type="button" data-level="caution" aria-pressed="false">谨慎</button>
+        <button type="button" data-level="safe" aria-pressed="false">通常安全</button>
+      </div>
+    </div>
+    <p id="count" class="toxic-count" role="status">共收录 24 项常见食物与植物</p>
+  </section>
+
+  <div class="toxic-table-wrap">
+    <table class="toxic-table" id="food-table">
+      <thead>
+        <tr>
+          <th scope="col">食物 / 植物</th>
+          <th scope="col">猫咪</th>
+          <th scope="col">狗狗</th>
+          <th scope="col">风险说明与注意</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr data-cat="danger" data-dog="danger" data-keys="葡萄 葡萄干 提子 酒石酸">
+          <th scope="row">葡萄 / 葡萄干</th>
+          <td><span class="badge danger">严禁</span></td>
+          <td><span class="badge danger">严禁</span></td>
+          <td>含酒石酸等致病成分，极少量也可能引发急性肾损伤，干果毒性更浓缩。</td>
+        </tr>
+        <tr data-cat="danger" data-dog="danger" data-keys="洋葱 大蒜 韭菜 大葱 葱属">
+          <th scope="row">洋葱 / 大蒜 / 韭菜 / 葱</th>
+          <td><span class="badge danger">严禁</span></td>
+          <td><span class="badge danger">严禁</span></td>
+          <td>葱属硫化物会破坏红细胞引发溶血性贫血，生熟、葱粉、高汤均危险，猫尤为敏感。</td>
+        </tr>
+        <tr data-cat="danger" data-dog="danger" data-keys="巧克力 可可 咖啡 茶叶 咖啡因 可可碱">
+          <th scope="row">巧克力 / 咖啡 / 浓茶</th>
+          <td><span class="badge danger">严禁</span></td>
+          <td><span class="badge danger">严禁</span></td>
+          <td>含可可碱与咖啡因，可导致呕吐、心率过快、抽搐；黑巧与烘焙可可粉毒性最高。</td>
+        </tr>
+        <tr data-cat="danger" data-dog="danger" data-keys="木糖醇 无糖口香糖 花生酱 代糖">
+          <th scope="row">木糖醇（无糖口香糖 / 烘焙）</th>
+          <td><span class="badge caution">严禁/避免</span></td>
+          <td><span class="badge danger">极高危</span></td>
+          <td>对狗会诱发胰岛素骤升导致急性低血糖与肝衰竭；部分无糖花生酱与牙膏含木糖醇，猫亦应完全避免。</td>
+        </tr>
+        <tr data-cat="danger" data-dog="caution" data-keys="百合 百合花 金针花 萱草 花粉">
+          <th scope="row">百合花 / 萱草（含花粉与花水）</th>
+          <td><span class="badge danger">剧毒致命</span></td>
+          <td><span class="badge caution">避免接触</span></td>
+          <td>百合属与萱草属对猫极度致命，舔到花粉或喝到插花水均可导致急性肾衰竭，养猫家庭勿摆。</td>
+        </tr>
+        <tr data-cat="danger" data-dog="danger" data-keys="酒精 白酒 啤酒 红酒 料酒 发酵">
+          <th scope="row">酒精饮品 / 含酒精食物</th>
+          <td><span class="badge danger">严禁</span></td>
+          <td><span class="badge danger">严禁</span></td>
+          <td>极易引发低血糖、低体温、中枢神经抑制与呼吸困难，甜味酒饮与酒心巧克力同样高危。</td>
+        </tr>
+        <tr data-cat="danger" data-dog="danger" data-keys="生面团 酵母 面包">
+          <th scope="row">含酵母生面团</th>
+          <td><span class="badge danger">严禁</span></td>
+          <td><span class="badge danger">严禁</span></td>
+          <td>在胃内继续发酵产气引起胃扩张，同时产生乙醇导致酒精中毒。</td>
+        </tr>
+        <tr data-cat="caution" data-dog="danger" data-keys="夏威夷果 澳洲坚果 坚果">
+          <th scope="row">夏威夷果（澳洲坚果）</th>
+          <td><span class="badge caution">不建议</span></td>
+          <td><span class="badge danger">严禁</span></td>
+          <td>可导致狗狗后肢无力、震颤、发热与呕吐；高脂肪坚果对猫同样易诱发胃肠不适或胰腺炎。</td>
+        </tr>
+        <tr data-cat="caution" data-dog="caution" data-keys="牛油果 鳄梨 果核">
+          <th scope="row">牛油果（鳄梨）</th>
+          <td><span class="badge caution">谨慎/避免</span></td>
+          <td><span class="badge caution">谨慎/避免</span></td>
+          <td>果皮、果核与叶片含 Persin，果肉脂肪含量高且果核有梗阻风险，不建议喂食。</td>
+        </tr>
+        <tr data-cat="danger" data-dog="danger" data-keys="熟骨头 鸡骨 鸭骨 鱼刺">
+          <th scope="row">煮熟的禽类骨头 / 尖锐鱼刺</th>
+          <td><span class="badge danger">严禁</span></td>
+          <td><span class="badge danger">严禁</span></td>
+          <td>加热后的鸡鸭骨极易碎裂成尖片，可能卡喉或刺伤食道、胃肠道。</td>
+        </tr>
+        <tr data-cat="danger" data-dog="danger" data-keys="樱桃 桃核 杏核 李子 苹果核 氰化物">
+          <th scope="row">樱桃 / 桃 / 杏 / 苹果果核与茎叶</th>
+          <td><span class="badge danger">严禁</span></td>
+          <td><span class="badge danger">严禁</span></td>
+          <td>核仁与茎叶含产氰苷类，且完整果核有误吞堵肠风险；苹果等水果须彻底去核去籽。</td>
+        </tr>
+        <tr data-cat="danger" data-dog="danger" data-keys="生鸡蛋 生蛋白 生猪肉">
+          <th scope="row">生蛋白 / 未经检疫生肉</th>
+          <td><span class="badge danger">避免</span></td>
+          <td><span class="badge danger">避免</span></td>
+          <td>存在沙门氏菌、大肠杆菌与寄生虫风险；生蛋白中的抗生物素蛋白会影响维生素 B7 吸收。</td>
+        </tr>
+        <tr data-cat="caution" data-dog="caution" data-keys="牛奶 酸奶 奶酪 乳制品 乳糖">
+          <th scope="row">普通牛奶 / 含糖酸奶</th>
+          <td><span class="badge caution">谨慎</span></td>
+          <td><span class="badge caution">谨慎</span></td>
+          <td>多数成年猫狗缺乏乳糖酶，易腹泻呕吐；如需喂奶请选宠物专用无乳糖奶。</td>
+        </tr>
+        <tr data-cat="caution" data-dog="caution" data-keys="柑橘 橙子 橘子 柠檬 柚子">
+          <th scope="row">柑橘类（橙子 / 柠檬 / 柚子）</th>
+          <td><span class="badge caution">谨慎/猫避免</span></td>
+          <td><span class="badge caution">少量谨慎</span></td>
+          <td>果皮与精油对猫刺激性强，大量摄入可能引起胃肠不适或中枢抑制，猫应避免接触果皮精油。</td>
+        </tr>
+        <tr data-cat="caution" data-dog="caution" data-keys="咸菜 腊肉 火腿肠 零食 调料 盐">
+          <th scope="row">人食火腿肠 / 腌制高盐高油食物</th>
+          <td><span class="badge caution">避免</span></td>
+          <td><span class="badge caution">避免</span></td>
+          <td>高钠、高脂且常含葱蒜粉与亚硝酸盐，易加重肾脏负担或诱发急性胰腺炎。</td>
+        </tr>
+        <tr data-cat="caution" data-dog="caution" data-keys="生土豆 生番茄 青番茄 茄碱">
+          <th scope="row">发芽土豆 / 生土豆 / 青番茄及茎叶</th>
+          <td><span class="badge danger">严禁</span></td>
+          <td><span class="badge danger">严禁</span></td>
+          <td>含龙葵碱（茄碱），可能引发胃肠与神经症状；完全去皮煮熟的普通土豆才不含生茄碱风险。</td>
+        </tr>
+        <tr data-cat="caution" data-dog="caution" data-keys="金枪鱼 罐头 人用鱼罐头">
+          <th scope="row">人用金枪鱼罐头</th>
+          <td><span class="badge caution">仅偶发极少量</span></td>
+          <td><span class="badge caution">谨慎</span></td>
+          <td>人用罐头常含盐油调料，长期以金枪鱼为主易造成营养失衡及汞蓄积风险。</td>
+        </tr>
+        <tr data-cat="safe" data-dog="safe" data-keys="鸡胸肉 水煮鸡肉 瘦肉">
+          <th scope="row">白水煮熟无骨鸡胸肉</th>
+          <td><span class="badge safe">通常安全</span></td>
+          <td><span class="badge safe">通常安全</span></td>
+          <td>不加盐、油及葱姜蒜，彻底煮熟去骨切小块，适合作为加餐或训练奖励（不替代主粮）。</td>
+        </tr>
+        <tr data-cat="safe" data-dog="safe" data-keys="三文鱼 熟鱼 去刺">
+          <th scope="row">彻底煮熟无刺三文鱼</th>
+          <td><span class="badge safe">通常安全</span></td>
+          <td><span class="badge safe">通常安全</span></td>
+          <td>富含 Omega-3，须完全煮熟并仔细挑净鱼刺，避免生食寄生虫风险。</td>
+        </tr>
+        <tr data-cat="safe" data-dog="safe" data-keys="熟鸡蛋 蛋黄 水煮蛋">
+          <th scope="row">彻底煮熟的鸡蛋 / 蛋黄</th>
+          <td><span class="badge safe">通常安全</span></td>
+          <td><span class="badge safe">通常安全</span></td>
+          <td>无盐白水煮熟，少量喂食即可；注意控制热量，蛋黄每周适量。</td>
+        </tr>
+        <tr data-cat="safe" data-dog="safe" data-keys="南瓜 蒸南瓜 膳食纤维">
+          <th scope="row">纯蒸熟无调味南瓜</th>
+          <td><span class="badge safe">通常安全</span></td>
+          <td><span class="badge safe">通常安全</span></td>
+          <td>温和膳食纤维，少量可作为辅食；注意必须是纯南瓜，不含派馅里的糖与肉豆蔻。</td>
+        </tr>
+        <tr data-cat="safe" data-dog="safe" data-keys="蓝莓 水果">
+          <th scope="row">洗净的新鲜蓝莓</th>
+          <td><span class="badge safe">少量安全</span></td>
+          <td><span class="badge safe">通常安全</span></td>
+          <td>低糖抗氧化小水果，一次几颗即可；糖尿病或特殊处方粮宠物请遵医嘱。</td>
+        </tr>
+        <tr data-cat="safe" data-dog="safe" data-keys="胡萝卜 熟胡萝卜">
+          <th scope="row">煮熟切小块的胡萝卜</th>
+          <td><span class="badge safe">少量安全</span></td>
+          <td><span class="badge safe">通常安全</span></td>
+          <td>煮软切丁更易消化、减少卡喉风险；猫为纯肉食动物，只需极少量尝鲜。</td>
+        </tr>
+        <tr data-cat="safe" data-dog="safe" data-keys="西瓜 去籽 黄瓜">
+          <th scope="row">去皮去籽西瓜 / 黄瓜</th>
+          <td><span class="badge safe">少量安全</span></td>
+          <td><span class="badge safe">少量安全</span></td>
+          <td>含水量高，西瓜务必去除瓜籽和硬瓜皮，糖分不低，少量补水尝鲜即可。</td>
+        </tr>
+      </tbody>
+    </table>
+    <p id="empty" class="toxic-empty" hidden>没有匹配的食物。若不确定某个食材是否安全，请先不要喂食并咨询兽医。</p>
+  </div>
+
+  <section class="toxic-faq" aria-labelledby="faq-title">
+    <h2 id="faq-title">常见问题</h2>
+    <details>
+      <summary>猫咪和狗狗绝对不能吃哪些常见食物？</summary>
+      <p>最常见的高危项包括葡萄与葡萄干、洋葱/大蒜/韭菜等葱属植物、巧克力与咖啡因、含木糖醇的无糖食品、酒精、生酵母面团；此外百合花（包括花粉和花瓶水）对猫咪具有极高肾毒性。</p>
+    </details>
+    <details>
+      <summary>猫咪可以闻或舔百合花吗？</summary>
+      <p>不可以。真正百合属（Lilium）与萱草属（Hemerocallis）植物的全株、花粉甚至插花水对猫咪都可能引起急性肾损伤，养猫家庭应完全避免室内摆放百合。</p>
+    </details>
+    <details>
+      <summary>猫狗可以喝纯牛奶吗？</summary>
+      <p>多数成年猫狗存在不同程度的乳糖不耐受，饮用普通牛奶容易导致软便、腹泻或呕吐。如需补充乳制品，应选择宠物专用无乳糖羊奶或遵兽医建议。</p>
+    </details>
+    <details>
+      <summary>如果毛孩子误食了禁食食物怎么办？</summary>
+      <p>请立即联系附近宠物医院或 24 小时急诊兽医，记录误食的食物种类、大致克数、发生时间及宠物体重。切勿在未经兽医指导下自行催吐或喂偏方。</p>
+    </details>
+  </section>
+
+  <details class="toxic-source">
+    <summary>资料来源与免责说明</summary>
+    <p>人类零食与辅食热量一般不应超过每日总热量的 10%，有慢性病、过敏或处方粮需求的宠物请严格遵兽医饮食方案。</p>
+    <p>公开毒理参考（英文）</p>
+    <ul>
+      <li><a href="https://www.aspca.org/pet-care/animal-poison-control/people-foods-avoid-feeding-your-pets" target="_blank" rel="noopener noreferrer">ASPCA · People Foods to Avoid Feeding Your Pets ↗</a></li>
+      <li><a href="https://www.petpoisonhelpline.com/poisons/" target="_blank" rel="noopener noreferrer">Pet Poison Helpline · Pet Poisons Library ↗</a></li>
+    </ul>
+  </details>
+
+  <aside class="pd-next"><a href="https://petterdays.app/guide/pet-care-records/" target="_blank" rel="noopener noreferrer">平时记下它的饮食、过敏和肠胃反应，复诊时一目了然。<br><strong>了解 Petter Days 日常记录 ↗</strong></a></aside>
+</main>
+<footer id="site-footer"></footer>
+</body>
+</html>

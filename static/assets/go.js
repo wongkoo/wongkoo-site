@@ -63,6 +63,8 @@ const townNotes = {
   coats: "给每只猫建一份小档案，把照片和成长记录放在一起。",
   spot: "家里有好几只猫？给它们分开记下吃喝、体重和护理。",
   food: "记下开封日期和余量，随时看看家里还剩多少粮。",
+  toxic: "记下宠物的饮食禁忌和过敏观察，全家人随时对照。",
+  water: "按宠物记录每天的饮水、进食和体重变化，异常早发现。",
 };
 
 export function townDownloadURL(store, channel, via) {

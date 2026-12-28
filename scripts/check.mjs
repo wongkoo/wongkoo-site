@@ -149,7 +149,7 @@ for (const file of htmlFiles) {
     assert.ok(html.includes(`href="${config.petterDays.siteOrigin}${prefix}"`));
     assert.ok(html.includes(`href="${prefix}tools/srr/"`));
     assert.ok(html.includes(`ct=${config.homeCampaignToken}&amp;mt=8`));
-    for (const slug of ["join", "age", "court", "tailor", "coats", "spot", "food"]) {
+    for (const slug of ["join", "age", "court", "tailor", "coats", "spot", "food", "toxic", "water"]) {
       assert.ok(html.includes(`href="/town/${slug}/"`));
     }
     for (const id of ["work", "product", "lab", "about"]) {
@@ -242,7 +242,7 @@ assert.ok(campaignLinkCount > config.channels.length, "Expected campaign links o
 }
 
 const wxDownload = "https://apps.apple.com/app/apple-store/id6802897091?pt=117877977&ct=wk_wx&mt=8";
-for (const via of ["town", "join", "age", "tailor", "court", "coats", "spot", "food"]) {
+for (const via of ["town", "join", "age", "tailor", "court", "coats", "spot", "food", "toxic", "water"]) {
   assert.equal(townDownloadURL(wxDownload, "wx", via), wxDownload.replace("wk_wx", "wk_wx_" + via));
 }
 assert.equal(townDownloadURL(wxDownload, "wx", "unknown"), wxDownload);

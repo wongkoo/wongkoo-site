@@ -9,6 +9,7 @@
     "build": "node scripts/build.mjs",
     "sync:town": "node scripts/import-town.mjs",
     "check": "node scripts/import-town.mjs --check && node scripts/check.mjs",
+    "indexnow": "node scripts/ping-indexnow.mjs",
     "preview": "node scripts/preview.mjs"
   }
 }

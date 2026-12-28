@@ -3,7 +3,8 @@
   const links = [
     ['home','/town/','宠物小镇'], ['join','/town/join/','深夜开发部'],
     ['age','/town/age/','时间研究所'], ['tailor','/town/tailor/','皇家裁缝铺'], ['court','/town/court/','宠物法庭'],
-    ['coats','/town/coats/','花色图鉴'], ['spot','/town/spot/','找猫游戏'], ['food','/town/food/','宠粮比价']
+    ['coats','/town/coats/','花色图鉴'], ['spot','/town/spot/','找猫游戏'], ['food','/town/food/','宠粮比价'],
+    ['toxic','/town/toxic/','禁食速查'], ['water','/town/water/','饮水食量']
   ];
   const header = document.querySelector('#site-header');
   const footer = document.querySelector('#site-footer');
@@ -14,13 +15,13 @@
   }
   header.innerHTML = '<div class="wrap pd-top pd-shared">'+
     '<a class="pd-mark" href="/town/" aria-label="Petter Days 宠物小镇"><img width="41" height="41" src="/town/assets/mark.png" alt="">Petter Days</a>'+
-    '<nav class="pd-nav" aria-label="探索网站" id="pd-nav">'+links.map(([id,url,label])=>'<a class="'+( ['coats','spot','food'].includes(id)?'pd-extra':'' )+'" href="'+url+'"'+(current===id?' aria-current="page"':'')+'>'+label+'</a>').join('')+'</nav>'+
+    '<nav class="pd-nav" aria-label="探索网站" id="pd-nav">'+links.map(([id,url,label])=>'<a class="'+( ['coats','spot','food','toxic','water'].includes(id)?'pd-extra':'' )+'" href="'+url+'"'+(current===id?' aria-current="page"':'')+'>'+label+'</a>').join('')+'</nav>'+
     '<div class="pd-more"><a class="pd-app" href="/town/#app">App 介绍 '+icon('M6 10l6 6 6-6')+'</a>'+
     '<button type="button" class="pd-menu" aria-controls="pd-nav" aria-expanded="false" aria-label="打开菜单">'+icon('M4 6.5h16M4 12h16M4 17.5h16',23,'pd-menu-open')+icon('M5 5L19 19M5 19L19 5',23,'pd-menu-close')+'</button></div></div>';
   const related = current === 'home' ? '' : '<nav aria-label="其他体验" class="pd-related wrap pd-shared"><span>再逛逛</span>'+
     links.filter(([id])=>id!==current&&id!=='home').slice(0,3).map(([,url,label])=>'<a href="'+url+'">'+label+icon('M5 12h14M13 6l6 6-6 6')+'</a>').join('')+'</nav>';
   footer.innerHTML = related+'<div class="wrap pd-bottom"><span>© 2026 Petter Days</span>'+
-    '<nav aria-label="网站信息"><a href="/town/food/">宠粮比价</a><a href="https://petterdays.app/guide/our-story/">开发者故事</a><a href="https://petterdays.app/privacy/">隐私政策</a><a href="https://petterdays.app/support/">需要帮忙？</a></nav></div>';
+    '<nav aria-label="网站信息"><a href="/town/food/">宠粮比价</a><a href="/town/toxic/">禁食速查</a><a href="/town/water/">饮水食量</a><a href="https://petterdays.app/guide/our-story/">开发者故事</a><a href="https://petterdays.app/privacy/">隐私政策</a><a href="https://petterdays.app/support/">需要帮忙？</a></nav></div>';
   const app = header.querySelector('.pd-app');
   if (current !== 'home') app.href = '/town/?via=' + current + '#app';
   const menu = header.querySelector('button'), nav = header.querySelector('nav');

@@ -17,6 +17,8 @@ export function studioHome({lang, name, github, store, product, email, icp}) {
     ['coats', t('猫咪花色图鉴','Cat coat guide'), t('对照花纹认一认','Explore coat colors and patterns')],
     ['spot', t('哪只猫不一样？','Spot the cat'), t('五关眼力挑战','A five-round matching game')],
     ['food', t('宠粮比价器','Food price comparison'), t('算算一袋粮能吃几天','See how long a bag will last')],
+    ['toxic', t('猫狗禁食速查表','Toxic food reference'), t('24 种常见食物风险一目了然','Check 24 common foods for cats & dogs')],
+    ['water', t('饮水与食量计算器','Water & calorie estimator'), t('算算每天喝多少水、吃多少克粮','Estimate daily water ml and food grams')],
   ];
   const nav = `<a href="${product}/">Petter Days</a>
           <a href="#lab">${t('工具与游戏','Tools &amp; games')}</a>
