@@ -131,7 +131,11 @@ for (const file of htmlFiles) {
     assert.ok(html.includes(`property="og:image" content="${url}"`), `Unexpected share image on ${rel}`);
     assert.ok(html.includes(`name="twitter:image" content="${url}"`));
     assert.ok(html.includes('name="twitter:card" content="summary_large_image"'));
+    assert.ok(html.includes('rel="alternate" type="text/plain" title="llms.txt" href="https://wongkoo.group/llms.txt"'));
     assert.ok(html.includes('src="/assets/editorial/breath.webp"'));
+  }
+  if (srr) {
+    assert.ok(html.includes('"@type":"FAQPage"'), `SRR page ${rel} missing FAQPage schema`);
   }
   if (home) {
     for (const art of ["/assets/editorial/meal.webp", "/town/assets/editorial/night.webp", "/town/assets/editorial/court.webp"]) {

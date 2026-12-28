@@ -64,7 +64,9 @@ function headHtml({
   const altLinks = alternates
     .map((item) => `<link rel="alternate" hreflang="${esc(item.hreflang)}" href="${esc(item.href)}">`)
     .join("");
-  const robotsMeta = robots ? `<meta name="robots" content="${esc(robots)}">` : "";
+  const robotsMeta = robots
+    ? `<meta name="robots" content="${esc(robots)}">`
+    : `<meta name="robots" content="index, follow, max-image-preview:large">\n  <link rel="alternate" type="text/plain" title="llms.txt" href="${origin}/llms.txt">`;
   const bannerContent = smartBannerArg
     ? `app-id=${petterDays.appStoreAppleID}, app-argument=${smartBannerArg}`
     : `app-id=${petterDays.appStoreAppleID}`;
@@ -175,7 +177,7 @@ function renderHome(lang) {
         url: `${origin}/`,
         jobTitle: "Independent Developer",
         email: contactEmail,
-        sameAs: [githubURL],
+        sameAs: [githubURL, `${petterDays.siteOrigin}/`],
       },
       {
         "@type": "WebSite",
@@ -193,6 +195,7 @@ function renderHome(lang) {
         applicationCategory: "LifestyleApplication",
         url: `${petterDays.siteOrigin}/`,
         downloadUrl: storeBaseURL,
+        author: { "@id": `${origin}/#developer` },
         publisher: { "@id": `${origin}/#developer` },
       },
     ],
@@ -225,24 +228,88 @@ function renderSrr(lang) {
     ? "Free browser-based sleeping respiratory rate counter for cats and dogs. Tap each breath for 15, 30, or 60 seconds to estimate breaths per minute privately."
     : "免费、免登录的猫狗静息呼吸频率（SRR）网页计时器。支持 15 / 30 / 60 秒轻点计数，纯本地计算次/分并附参考区间说明。";
 
+  const faqs = isEn
+    ? [
+        [
+          "What is a typical sleeping respiratory rate (SRR) for cats and dogs?",
+          "In quiet deep sleep, healthy adult cats and dogs commonly breathe below 30 breaths per minute. Individual baselines vary, so track several calm readings and ask your veterinarian what range applies to your pet.",
+        ],
+        [
+          "Why measure during deep sleep instead of when awake or purring?",
+          "Activity, heat, excitement, dreaming, and purring all temporarily raise or obscure breathing counts. Waiting 10+ minutes into calm, quiet sleep produces consistent numbers you can compare across days.",
+        ],
+        [
+          "Should I use the 15s, 30s, or 60s timer?",
+          "30 seconds (count × 2) balances speed and accuracy for most pets. Choose 60 seconds when you want a full-minute count without multiplying, or 15 seconds if your pet wakes easily.",
+        ],
+        [
+          "What should I do if the reading looks high?",
+          "This counter is for everyday observation only and is not a veterinary diagnosis. If your pet shows open-mouth breathing, strong abdominal effort, distress, or persistently elevated sleeping rates above their normal baseline, contact a veterinarian promptly.",
+        ],
+      ]
+    : [
+        [
+          "猫咪和狗狗正常的静息呼吸频率（SRR）大概是多少？",
+          "成年健康猫狗在安静熟睡状态下，静息呼吸频率通常低于 30 次/分。每只宠物的个体基线不同，建议连续多天在相似状态下记录，并与兽医确认适合自家宠物的参考区间。",
+        ],
+        [
+          "为什么一定要在熟睡时测，不能在清醒或打呼噜时测？",
+          "刚活动完、环境闷热、紧张、做梦或猫咪打呼噜都会让胸腹起伏变快或难以分辨。安静熟睡 10 分钟后再测量，才能得到可横向对比的稳定基线。",
+        ],
+        [
+          "15 秒、30 秒和 60 秒计时选哪个更合适？",
+          "30 秒（次数 × 2）兼顾速度与准确度，适合大多数情况；想要免换算的完整分钟数可选 60 秒；如果宠物特别容易惊醒，可先用 15 秒快速估算。",
+        ],
+        [
+          "测出来偏高怎么办？这个工具能代替看医生吗？",
+          "不能。本工具仅用于日常观察辅助，不构成医疗诊断。如果宠物出现张口呼吸、腹部用力起伏、精神萎靡或静息呼吸连续多日高于平时基线，请及时联系兽医检查。",
+        ],
+      ];
+
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "WebApplication",
-    name: isEn ? "Pet Resting Respiratory Rate Timer" : "宠物静息呼吸频率计时器",
-    url: canonical,
-    applicationCategory: "UtilitiesApplication",
-    operatingSystem: "Any",
-    isAccessibleForFree: true,
-    offers: {
-      "@type": "Offer",
-      price: "0",
-      priceCurrency: "USD",
-    },
-    publisher: {
-      "@type": "Person",
-      name: brandName,
-      url: `${origin}/`,
-    },
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": `${canonical}#app`,
+        name: isEn ? "Pet Resting Respiratory Rate Timer" : "宠物静息呼吸频率计时器",
+        url: canonical,
+        description,
+        inLanguage: isEn ? "en" : "zh-Hans",
+        applicationCategory: "UtilitiesApplication",
+        operatingSystem: "Any",
+        isAccessibleForFree: true,
+        offers: {
+          "@type": "Offer",
+          price: "0",
+          priceCurrency: "USD",
+        },
+        publisher: {
+          "@type": "Person",
+          "@id": `${origin}/#developer`,
+          name: brandName,
+          url: `${origin}/`,
+        },
+      },
+      {
+        "@type": "FAQPage",
+        "@id": `${canonical}#faq`,
+        inLanguage: isEn ? "en" : "zh-Hans",
+        mainEntity: faqs.map(([q, a]) => ({
+          "@type": "Question",
+          name: q,
+          acceptedAnswer: { "@type": "Answer", text: a },
+        })),
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${canonical}#breadcrumbs`,
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: isEn ? "Home" : "首页", item: isEn ? `${origin}/en/` : `${origin}/` },
+          { "@type": "ListItem", position: 2, name: isEn ? "SRR Timer" : "呼吸计时器", item: canonical },
+        ],
+      },
+    ],
   };
 
   const alternates = [
@@ -377,6 +444,12 @@ function renderSrr(lang) {
               ? "A steady upward trend over several days matters more to your vet than one isolated reading."
               : "比起单次数字，连续几天是否较平时基线明显升高，对兽医更有参考价值。"}</p>
           </article>
+        </div>
+      </section>
+      <section class="section">
+        <h2>${isEn ? "Frequently asked questions" : "常见问题"}</h2>
+        <div class="srr-faq-list">
+          ${faqs.map(([q, a]) => `<details class="srr-faq"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("\n          ")}
         </div>
       </section>
     </div>
@@ -519,12 +592,14 @@ const llmsTxt = `# ${brandName}
 ## Flagship Product
 - [${petterDays.name}](${petterDays.siteOrigin}/): Local-first pet health & daily care tracking app for iPhone and iPad (no account required, free full backup/restore/export, optional iCloud family sync).
 - [App Store Download](${storeBaseURL}): Official iOS & iPadOS App Store listing (ID ${petterDays.appStoreAppleID}).
-- [Petter Days Full Documentation Index](${petterDays.siteOrigin}/llms.txt): Multilingual guides, NFC tutorials, privacy policy, and developer story.
+- [Petter Days Documentation Index](${petterDays.siteOrigin}/llms.txt): Multilingual guides, NFC tutorials, pet stickers, privacy policy, and developer story.
+- [Petter Days English Full Documentation](${petterDays.siteOrigin}/llms-en.txt): Compact English-only full text for AI assistants.
+- [Petter Days Multilingual Full Documentation](${petterDays.siteOrigin}/llms-full.txt): All five languages in one document.
 
 ## Free Browser Tools
-- [Pet Town](${origin}/town/) (中文) — pet ID cards, age comparison, measurements, voting and games.
 - [Pet Resting Respiratory Rate (SRR) Timer (中文)](${origin}/tools/srr/): Client-side breath counter for sleeping cats and dogs. Zero upload, zero cookies.
 - [Pet Resting Respiratory Rate (SRR) Timer (English)](${origin}/en/tools/srr/): English version of the sleeping respiratory rate counter.
+- [Pet Town (宠物小镇)](${petterDays.siteOrigin}/town/): Canonical home for pet age comparison, measurements, food price comparator, coat guide, and jury games (also mirrored at ${origin}/town/).
 
 ## Contact
 - Website: ${origin}/

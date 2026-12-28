@@ -1,13 +1,29 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-Hans">
 <head>
   <meta charset="utf-8">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="script-src 'self'; connect-src 'self'">
   <link rel="canonical" href="https://petterdays.app/town/age/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="alternate" type="text/plain" title="llms.txt" href="https://petterdays.app/llms.txt">
   <title>我们什么时候同岁？猫狗年龄换算 · Petter Days 时间研究所</title>
   <meta name="description" content="把你和猫狗的年龄放在同一条时间线上，找找你们大约同岁的那段日子，再给彼此做张纪念卡。">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Petter Days">
+  <meta property="og:title" content="我们什么时候同岁？猫狗年龄换算 · Petter Days">
+  <meta property="og:description" content="把你和猫狗的年龄放在同一条时间线上，找找你们大约同岁的那段日子，再给彼此做张纪念卡。">
+  <meta property="og:url" content="https://petterdays.app/town/age/">
+  <meta property="og:image" content="https://petterdays.app/town/assets/editorial/age.webp">
+  <meta property="og:image:width" content="1536">
+  <meta property="og:image:height" content="1024">
+  <meta property="og:image:alt" content="猫狗年龄换算 · Petter Days 时间研究所">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="我们什么时候同岁？猫狗年龄换算 · Petter Days">
+  <meta name="twitter:description" content="把你和猫狗的年龄放在同一条时间线上，找找你们大约同岁的那段日子，再给彼此做张纪念卡。">
+  <meta name="twitter:image" content="https://petterdays.app/town/assets/editorial/age.webp">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://petterdays.app/town/age/#tool","name":"猫狗年龄换算 · 时间研究所","url":"https://petterdays.app/town/age/","description":"按 FelineVMA/AAHA 猫龄表与 Hill's 犬龄表换算猫狗对应人类年龄，找出你与宠物最接近同岁的阶段并生成纪念卡。","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","isAccessibleForFree":true,"inLanguage":"zh-Hans","publisher":{"@id":"https://petterdays.app/#developer"}},{"@type":"BreadcrumbList","@id":"https://petterdays.app/town/age/#breadcrumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://petterdays.app/"},{"@type":"ListItem","position":2,"name":"宠物小镇","item":"https://petterdays.app/town/"},{"@type":"ListItem","position":3,"name":"猫狗年龄换算","item":"https://petterdays.app/town/age/"}]}]}</script>
   <link rel="icon" href="/town/assets/favicon.png">
   <link rel="stylesheet" href="/town/assets/base.css">
   <link rel="stylesheet" href="./age.css">
@@ -48,18 +64,21 @@
           </div>
         </div>
         <div class="age-row">
-          <div><span id="pet-label">它的年龄</span>
-            <button type="button" id="mode">改填生日</button>
+          <div><span id="pet-label">它的生日</span>
+            <button type="button" id="mode">改填年龄</button>
           </div>
-          <div id="pet-age">
+          <div id="pet-age" hidden>
             <label class="age-box"><input id="years" aria-label="宠物周岁数" inputmode="numeric" placeholder="0">岁</label>
             <label class="age-box"><input id="months" aria-label="宠物额外月龄" inputmode="numeric" placeholder="0">个月</label>
           </div>
-          <input id="birth" type="date" aria-label="它的生日" hidden>
+          <input id="birth" type="date" aria-label="它的生日">
         </div>
         <div class="age-row">
-          <label for="owner">你的年龄</label>
-          <label class="age-box"><input id="owner" inputmode="numeric" aria-label="你的周岁数" placeholder="已满周岁">岁</label>
+          <div><span id="owner-label">你的生日</span>
+            <button type="button" id="owner-mode">改填年龄</button>
+          </div>
+          <label class="age-box" id="owner-age" hidden><input id="owner" inputmode="numeric" aria-label="你的周岁数" placeholder="已满周岁">岁</label>
+          <input id="owner-birth" type="date" aria-label="你的生日">
         </div>
         <div class="age-row">
           <label for="met">初次见面<small>选填</small></label>
@@ -68,19 +87,25 @@
         <p role="alert" id="error" hidden></p>
         <p id="hint">这里填了一组示例，可以直接改。</p>
         <button class="btn" type="submit">看看我们的同龄纪念卡 <span aria-hidden="true">→</span></button>
-        <p class="private">只在这台设备上计算，卡片不展示生日。</p>
+        <p class="private">只在这台设备上计算，卡片不展示具体生日。</p>
       </form>
       <details class="age-about">
         <summary>同岁的时间是怎么算的？</summary>
         <p>每过一年，你长一岁。它的成长速度会随年龄改变。我们按参考表换算它的年龄，找出你们最接近同岁的阶段。比如猫咪 2 岁约相当于人的 24 岁，3 岁约相当于 28 岁。</p>
         <p>猫参考 <a href="https://catfriendly.com/wp-content/uploads/2025/09/FelineVMA_CatAgeToHumanAge.pdf" target="_blank" rel="noreferrer">FelineVMA 与 AAHA 的猫龄表</a>（1 个月至 25 岁）。狗参考 <a href="https://www.aaha.org/wp-content/uploads/globalassets/05-pet-health-resources/nutritionalresources/hills-resources/hills-nutritional-reference-manual.pdf#page=10" target="_blank" rel="noreferrer">Hill’s 犬龄表</a>（AAHA 收录，手册第 6 页）。狗从 3 个月起算，中小型犬算到 18 岁，大型犬算到 13 岁。</p>
-        <p>两档之间按时间比例估算。你的年龄按已满周岁算，所以只能估出大致阶段。品种、体型和个体差异都会影响结果，不能据此判断健康状况或寿命。</p>
-        <p>相伴天数按本地日期计算，见面当天算第 1 天。卡片会展示年龄和已填的相伴天数，分享前请先确认。</p>
+        <p>两档之间按时间比例估算。填生日时按实际月龄与日历年计算，填年龄时按已满周岁估算，结果均为大致参考。品种、体型和个体差异都会影响结果，不能据此判断健康状况或寿命。</p>
+        <p>相伴天数按本地日期计算，见面当天算第 1 天。卡片不会展示具体出生日期，分享前请先确认画面内容。</p>
       </details>
     </div>
     <div class="age-result" id="result" tabindex="-1">
       <div role="status" class="age-summary">
         <h2 id="moment"></h2><p id="today"></p>
+      </div>
+      <div class="tpl-bar" id="templates" role="group" aria-label="选择纪念卡模板" hidden>
+        <button type="button" data-template="same" aria-pressed="true">同岁纪念</button>
+        <button type="button" data-template="timeline" aria-pressed="false">成长时间轴</button>
+        <button type="button" data-template="profile" aria-pressed="false">人类档案</button>
+        <button type="button" data-template="letter" aria-pressed="false">陪伴明信片</button>
       </div>
       <img id="age-card" width="1080" height="1440" role="button" tabindex="0" alt="我们的同龄纪念卡，点击查看大图" hidden>
       <div id="waiting" hidden><img src="/town/assets/cat-sitting-v3.svg" width="190" height="190" alt=""><p>等你填好我们的年龄。</p></div>

@@ -1,13 +1,30 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-Hans">
 <head>
   <meta charset="utf-8">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="script-src 'self'; connect-src 'self'">
   <link rel="canonical" href="https://petterdays.app/town/court/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>宠物法庭 · Petter Days</title>
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="alternate" type="text/plain" title="llms.txt" href="https://petterdays.app/llms.txt">
+  <title>宠物法庭 · 这事儿谁的错？ | Petter Days</title>
   <meta name="description" content="零食失踪，床位被占，听听毛孩子的辩护。选个案子，发张传票，请朋友当陪审员。">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Petter Days">
+  <meta property="og:title" content="宠物法庭 · 这事儿谁的错？ | Petter Days">
+  <meta property="og:description" content="零食失踪，床位被占，听听毛孩子的辩护。选个案子，发张传票，请朋友当陪审员。">
+  <meta property="og:url" content="https://petterdays.app/town/court/">
+  <meta property="og:image" content="https://petterdays.app/town/assets/editorial/court.webp">
+  <meta property="og:image:width" content="1536">
+  <meta property="og:image:height" content="1024">
+  <meta property="og:image:alt" content="乔治举起法槌，饼干嘴边还沾着碎屑">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="宠物法庭 · 这事儿谁的错？ | Petter Days">
+  <meta name="twitter:description" content="零食失踪，床位被占，听听毛孩子的辩护。选个案子，发张传票，请朋友当陪审员。">
+  <meta name="twitter:image" content="https://petterdays.app/town/assets/editorial/court.webp">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://petterdays.app/town/court/#tool","name":"宠物法庭 · Petter Days","url":"https://petterdays.app/town/court/","description":"从零食失踪案、半夜跑酷案、枕头侵占案等六桩日常案件中立案，发传票请朋友匿名投票裁决。","applicationCategory":"GameApplication","operatingSystem":"Any","isAccessibleForFree":true,"inLanguage":"zh-Hans","publisher":{"@id":"https://petterdays.app/#developer"}},{"@type":"BreadcrumbList","@id":"https://petterdays.app/town/court/#breadcrumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://petterdays.app/"},{"@type":"ListItem","position":2,"name":"宠物小镇","item":"https://petterdays.app/town/"},{"@type":"ListItem","position":3,"name":"宠物法庭","item":"https://petterdays.app/town/court/"}]}]}</script>
+  <link rel="icon" href="/town/assets/favicon.png">
   <link rel="stylesheet" href="/town/assets/base.css">
   <link rel="stylesheet" href="./court.css">
   <script defer src="/town/assets/qr.js"></script>
@@ -20,7 +37,7 @@
 <header id="site-header"></header>
 <main class="wrap" id="court">
   <section id="wait" class="paper" role="status">
-    <h1 id="wait-title">正在调取卷宗…</h1>
+    <p id="wait-title" class="wait-title">正在调取卷宗…</p>
     <p id="reason"></p>
     <button id="retry" class="btn secondary" hidden>重试</button>
     <a href="/town/court/" class="btn" hidden id="reopen">另开一庭</a>
@@ -35,9 +52,9 @@
           </svg>
         </span><span id="caption">宠物法庭</span></div>
       </div>
-      <h1 id="title" tabindex="-1"></h1>
-      <div class="plea"><strong>人类起诉</strong><p id="charge"></p></div>
-      <div class="plea answer"><strong>萌宠辩护</strong><p id="defense"></p></div>
+      <h1 id="title" tabindex="-1">宠物法庭：这事儿谁的错？</h1>
+      <div class="plea"><strong>人类起诉</strong><p id="charge">柜子里少了三包，嘴上还有渣。</p></div>
+      <div class="plea answer"><strong>萌宠辩护</strong><p id="defense">我赶到的时候，袋子已经空了！</p></div>
     </section>
     <section class="paper" id="create" hidden>
       <h2>今天审哪桩？</h2>
